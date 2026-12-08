@@ -237,3 +237,24 @@ Place fires reach Dart through the same `action_journal` as notification buttons
 - UUIDs + `updated_at` + `device_id` + soft deletes on every row → sync can be added without migrations of identity.
 - `isFeatureEnabled(feature)` gate around every cloud feature (D1).
 - Alert stages already carry `channels`; email is ignored until v1.1 (`ALR-8`).
+
+---
+
+## 10. Pro seat counter (server, D1 2026-12-09)
+The app's first and only backend. It exists only to keep the early-bird ladder honest: count real Pro sales, publish the spots left, and raise the Play price when a step fills. It never sees reminders, accounts, emails or purchase tokens from the app.
+
+**Where:** a small Google Cloud project linked to the Play Console (service account with *View financial data* + *Manage store presence* only). One Cloud Run function (TypeScript), one Pub/Sub topic, one Firestore document.
+
+**Flow**
+1. Play sends a Real-time Developer Notification (`ONE_TIME_PRODUCT_PURCHASED`) to the Pub/Sub topic.
+2. The function checks it with the Play Developer API (`purchases.products.get`): product is `pro_lifetime`, state *purchased*, not a test/license-tester purchase. Only then it counts it.
+3. In one Firestore transaction it records the purchase token (hash only) so a repeated notification is never counted twice, and adds 1 to `sold`. **Refunds don't give a spot back** — a sale is a sale (user decision 2026-12-09).
+4. When `sold` reaches the end of a step (25, 50, … 175), the same run raises the `pro_lifetime` price through the Play Developer API (`monetization.onetimeproducts`) to the next step (+$1, Play converts local prices) and stores the new step. From buyer 176 the price is the regular $9.99 and the counter stops changing the price. Every raise is logged; if the API call fails it retries and emails the owner.
+5. A public read-only endpoint `GET /pro/ladder` returns `{ step, priceUsd, nextPriceUsd, spotsLeft, stepSize }` (cached ≤ 60 s). No query parameters, no cookies, no IDs.
+
+**In the app**
+- The Pro screen calls `/pro/ladder` when it opens (timeout 3 s, plain `dart:io` `HttpClient`, no new package). On any failure, or offline, the *spots left* line is hidden. The app keeps no copy of the count, so it never shows an old or guessed number.
+- Prices on the button come from Play, never from the server: current price from `pro_lifetime`, the crossed-out regular price from a second, never-sold product `pro_lifetime_regular` ($9.99) so both show in the buyer's currency. The server's prices are only for the website and logs. When `spotsLeft` is 0 (a raise is in progress), the spots line is hidden.
+- Ownership never depends on the server: Pro is unlocked only from the Play purchase (§3).
+
+**Privacy:** the request carries nothing but the app's IP address, which the function does not log. Privacy policy gets one line about it.
