@@ -29,6 +29,7 @@ Future<void> main() => runWithCrashReporting(() async {
   LicenseRegistry.addLicense(() async* {
     yield LicenseEntryWithLineBreaks(['Inter'], await rootBundle.loadString('assets/fonts/Inter-OFL.txt'));
     yield LicenseEntryWithLineBreaks(['Phosphor Icons'], await rootBundle.loadString('assets/fonts/Phosphor-MIT.txt'));
+    yield LicenseEntryWithLineBreaks(['Cinzel'], await rootBundle.loadString('assets/fonts/Cinzel-OFL.txt'));
   });
   // S-19 maps in a TextureView: Flutter keeps them alive under other screens (a SurfaceView falls
   // back to virtual-display mode, which drops the map whenever a route covers it).

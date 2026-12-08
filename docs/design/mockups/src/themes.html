@@ -8,7 +8,7 @@
   chrome --headless=new --hide-scrollbars --window-size=390,844 --force-device-scale-factor=2
          --virtual-time-budget=4000 --screenshot=out.png "file:///C:/dev/reminder-app/docs/design/mockups/src/themes.html?s=home&t=christmas&m=light"
   s=home (t=christmas|sakura|medieval|night, m=light|dark) · s=picker · s=bells
-  s=pro · s=thanks · s=preview / s=previewEnd / s=clear (with t, m) · s=icons
+  s=pro · s=thanks · s=preview / s=previewEnd / s=clear / s=scene (with t, m) · s=icons
 -->
 <html>
 <head>
@@ -790,7 +790,14 @@ function icons() {
 
 const root = document.getElementById('root');
 const MODE = THEMES[T][M] ? M : 'dark';
-root.innerHTML = S === 'home' ? home(T, MODE) : S === 'picker' ? picker() : S === 'pro' ? pro() : S === 'thanks' ? thanks()
+/* s=scene: the header scene + edge alone, 390 × 250, for the app assets (tool/themes/render_scenes.sh). */
+function sceneOnly(tk, mode) {
+  const p = THEMES[tk][mode]; setVars(p);
+  document.documentElement.style.cssText += ';width:390px;height:250px'; document.body.style.height = '250px';
+  return `<div class="scene"><svg width="390" height="250">${uniq(SCENES[tk][mode]())}${edge(tk, mode, p.bg)}</svg></div>`;
+}
+
+root.innerHTML = S === 'home' ? home(T, MODE) : S === 'scene' ? sceneOnly(T, MODE) : S === 'picker' ? picker() : S === 'pro' ? pro() : S === 'thanks' ? thanks()
   : S === 'preview' ? preview(T, MODE) : S === 'previewEnd' ? previewEnd(T, MODE) : S === 'clear' ? clear(T, MODE) : S === 'icons' ? icons() : bells();
 </script>
 </body>

@@ -15,8 +15,11 @@ import '../features/month/month_view.dart';
 import '../features/schedule/schedule_page.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../ui/format.dart';
+import '../ui/theme_backdrop.dart';
+import '../ui/themes.dart';
 import '../ui/tokens.dart';
 import '../ui/widgets.dart';
+import 'pro_providers.dart';
 import 'providers.dart';
 import '../ui/icons.dart';
 import '../ui/motion.dart';
@@ -44,6 +47,15 @@ class HomeShell extends ConsumerStatefulWidget {
 }
 
 class _HomeShellState extends ConsumerState<HomeShell> {
+  /// Schedule list offset, for the theme's header scene (THM-3).
+  final _scroll = ValueNotifier<double>(0);
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
   @override
   void initState() {
     super.initState();
@@ -61,13 +73,24 @@ class _HomeShellState extends ConsumerState<HomeShell> {
     final today = ref.watch(todayProvider);
     final notifier = ref.read(homeProvider.notifier);
     final schedule = home.view == HomeView.schedule;
+    // THM-3: on the Schedule view a Pro theme draws its scene behind a see-through top bar.
+    final art = ThemeArt.of(context);
+    final backdrop = schedule && art.themed;
+    final c = AppColors.of(context);
+    final barIcon = backdrop ? art.palette?.headerText : null;
 
-    return Scaffold(
+    final scaffold = Scaffold(
+      backgroundColor: backdrop ? Colors.transparent : null,
       appBar: AppBar(
+        backgroundColor: backdrop
+            ? WidgetStateColor.resolveWith(
+                (s) => s.contains(WidgetState.scrolledUnder) ? c.bgGrouped : Colors.transparent,
+              )
+            : null,
         leading: Builder(
           builder: (context) => IconButton(
             tooltip: MaterialLocalizations.of(context).openAppDrawerTooltip,
-            icon: const Icon(AppIcons.menu),
+            icon: Icon(AppIcons.menu, color: barIcon),
             onPressed: () => Scaffold.of(context).openDrawer(),
           ),
         ),
@@ -77,7 +100,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
           if (schedule) ...[
             IconButton(
               tooltip: l10n.topSearch,
-              icon: const Icon(AppIcons.search),
+              icon: Icon(AppIcons.search, color: barIcon),
               onPressed: () => context.push('/search'),
             ),
           ] else
@@ -95,24 +118,30 @@ class _HomeShellState extends ConsumerState<HomeShell> {
       drawer: const _Drawer(),
       body: SafeArea(
         top: false,
-        child: Column(
-          children: [
-            const _Banners(),
-            // Views cross-fade with a small slide in the direction of the menu order.
-            Expanded(
-              child: SwapFade(
-                slide: const Offset(0, 0.015),
-                child: KeyedSubtree(
-                  key: ValueKey(home.view),
-                  child: switch (home.view) {
-                    HomeView.schedule => const SchedulePage(),
-                    HomeView.day => const DayView(),
-                    HomeView.month => const MonthView(),
-                  },
+        child: NotificationListener<ScrollNotification>(
+          onNotification: (n) {
+            if (schedule && n.depth == 0 && n.metrics.axis == Axis.vertical) _scroll.value = n.metrics.pixels;
+            return false;
+          },
+          child: Column(
+            children: [
+              const _Banners(),
+              // Views cross-fade with a small slide in the direction of the menu order.
+              Expanded(
+                child: SwapFade(
+                  slide: const Offset(0, 0.015),
+                  child: KeyedSubtree(
+                    key: ValueKey(home.view),
+                    child: switch (home.view) {
+                      HomeView.schedule => const SchedulePage(),
+                      HomeView.day => const DayView(),
+                      HomeView.month => const MonthView(),
+                    },
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
       floatingActionButton: FloatingActionButton(
@@ -121,6 +150,16 @@ class _HomeShellState extends ConsumerState<HomeShell> {
             showCaptureSheet(context, day: home.view == HomeView.schedule || home.date == today ? null : home.date),
         child: const Icon(AppIcons.add, size: 30),
       ),
+    );
+    if (!backdrop) return scaffold;
+    return Stack(
+      children: [
+        Positioned.fill(child: ColoredBox(color: c.bgGrouped)),
+        Positioned.fill(
+          child: ThemeBackdrop(scroll: _scroll, particles: ref.watch(fallingEffectsProvider)),
+        ),
+        scaffold,
+      ],
     );
   }
 }
@@ -173,7 +212,7 @@ class _ViewPill extends StatelessWidget {
         height: 36,
         padding: const EdgeInsets.fromLTRB(Space.m, 0, Space.s + 2, 0),
         decoration: BoxDecoration(
-          color: c.surface,
+          color: ThemeArt.of(context).palette?.pill ?? c.surface, // THM-3
           borderRadius: BorderRadius.circular(18),
           boxShadow: [
             BoxShadow(color: Colors.black.withValues(alpha: 0.05), blurRadius: 6, offset: const Offset(0, 1)),

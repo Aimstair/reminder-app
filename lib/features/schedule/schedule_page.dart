@@ -20,6 +20,7 @@ import '../../ui/money_format.dart';
 import '../../ui/art.dart';
 import '../../ui/icons.dart';
 import '../../ui/motion.dart';
+import '../../ui/themes.dart';
 import '../../ui/tokens.dart';
 import '../../ui/widgets.dart';
 import '../actions/occurrence_actions.dart';
@@ -213,6 +214,7 @@ class _Header extends ConsumerWidget {
     final today = ref.watch(todayProvider);
     final hour = DateTime.now().hour;
     final greeting = hour < 12 ? l10n.greetingMorning : (hour < 18 ? l10n.greetingAfternoon : l10n.greetingEvening);
+    final art = ThemeArt.of(context); // THM-3: header text sits on the theme's scene
     return Padding(
       padding: const EdgeInsets.fromLTRB(Space.l, Space.m, Space.l, Space.m),
       child: Row(
@@ -232,11 +234,20 @@ class _Header extends ConsumerWidget {
                     f.dayLong(today).toUpperCase(),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: text.bodySmall?.copyWith(color: c.accent, fontWeight: FontWeight.w600, letterSpacing: 0.4),
+                    style: text.bodySmall?.copyWith(
+                      color: art.palette?.headerDate ?? c.accent,
+                      fontWeight: FontWeight.w600,
+                      letterSpacing: 0.4,
+                    ),
                   ),
                 ),
                 const SizedBox(height: 2),
-                Text(greeting, style: text.displaySmall, maxLines: 1, overflow: TextOverflow.ellipsis),
+                Text(
+                  greeting,
+                  style: text.displaySmall?.copyWith(color: art.palette?.headerText, fontFamily: art.headingFamily),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
               ],
             ),
           ),
@@ -257,6 +268,7 @@ class _ProgressRing extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final c = AppColors.of(context);
     final text = Theme.of(context).textTheme;
+    final pal = ThemeArt.of(context).palette;
     return Semantics(
       label: l10n.progressDone(done, total),
       excludeSemantics: true,
@@ -265,6 +277,12 @@ class _ProgressRing extends StatelessWidget {
         child: Stack(
           alignment: Alignment.center,
           children: [
+            // On a theme's scene the ring gets a soft disc so it stays readable (T01–T07).
+            if (pal != null)
+              DecoratedBox(
+                decoration: BoxDecoration(shape: BoxShape.circle, color: pal.bg.withValues(alpha: 0.72)),
+                child: const SizedBox.expand(),
+              ),
             SizedBox.square(
               dimension: 54,
               child: TweenAnimationBuilder<double>(
@@ -275,7 +293,7 @@ class _ProgressRing extends StatelessWidget {
                   value: v,
                   strokeWidth: 5,
                   strokeCap: StrokeCap.round,
-                  color: c.success,
+                  color: pal?.ring ?? c.success,
                   backgroundColor: c.separator.withValues(alpha: 0.35),
                 ),
               ),
@@ -784,7 +802,8 @@ class _GroupHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = AppColors.of(context);
     final text = Theme.of(context).textTheme;
-    final color = danger ? c.danger : c.textPrimary;
+    final art = ThemeArt.of(context);
+    final color = danger ? c.danger : (art.palette?.sectionText ?? c.textPrimary);
     final badge = danger ? c.danger : c.textSecondary;
     return Padding(
       padding: const EdgeInsets.fromLTRB(Space.l, Space.xl, Space.l, Space.s),
@@ -800,7 +819,11 @@ class _GroupHeader extends StatelessWidget {
                     title,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: text.headlineSmall?.copyWith(color: color, fontWeight: FontWeight.w700),
+                    style: text.headlineSmall?.copyWith(
+                      color: color,
+                      fontWeight: FontWeight.w700,
+                      fontFamily: art.headingFamily,
+                    ),
                   ),
                 ),
                 const SizedBox(width: Space.s),

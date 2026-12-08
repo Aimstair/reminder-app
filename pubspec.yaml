@@ -80,8 +80,10 @@ flutter:
   assets:
     - assets/sounds/
     - assets/map/ # S-19 map styles (DS17), built by docs/design/map-style/build-styles.mjs
+    - assets/themes/ # THM-3 header scenes, built by tool/themes/render_scenes.sh
     - assets/fonts/Inter-OFL.txt
     - assets/fonts/Phosphor-MIT.txt
+    - assets/fonts/Cinzel-OFL.txt
   fonts:
     - family: Inter # design-direction.md §3, SIL OFL 1.1 (assets/fonts/Inter-OFL.txt)
       fonts:
@@ -98,6 +100,9 @@ flutter:
     - family: PhosphorFill
       fonts:
         - asset: assets/fonts/Phosphor-Fill.ttf
+    - family: Cinzel # Medieval theme headings (THM-3), SIL OFL 1.1 (assets/fonts/Cinzel-OFL.txt)
+      fonts:
+        - asset: assets/fonts/Cinzel-Variable.ttf
 
   # To add assets to your application, add an assets section, like this:
   # assets:

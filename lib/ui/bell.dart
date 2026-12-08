@@ -6,12 +6,17 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import 'themes.dart';
+
 enum BellMood { calm, happy, ringing, thinking, party }
 
 class Bell extends StatefulWidget {
-  const Bell({super.key, this.size = 96, this.mood = BellMood.calm});
+  const Bell({super.key, this.size = 96, this.mood = BellMood.calm, this.costume});
   final double size;
   final BellMood mood;
+
+  /// THM-3: the active theme's costume unless given (the theme picker shows each one).
+  final Costume? costume;
 
   @override
   State<Bell> createState() => _BellState();
@@ -58,6 +63,7 @@ class _BellState extends State<Bell> with SingleTickerProviderStateMixin {
               t: reduceMotion ? 0 : _c.value,
               mood: widget.mood,
               dark: Theme.of(context).brightness == Brightness.dark,
+              costume: widget.costume ?? ThemeArt.of(context).costume,
             ),
           ),
         ),
@@ -67,10 +73,14 @@ class _BellState extends State<Bell> with SingleTickerProviderStateMixin {
 }
 
 class _BellPainter extends CustomPainter {
-  _BellPainter({required this.t, required this.mood, required this.dark});
+  _BellPainter({required this.t, required this.mood, required this.dark, this.costume = Costume.none});
   final double t;
   final BellMood mood;
   final bool dark;
+  final Costume costume;
+
+  /// Night Sky's bell sleeps unless something is happening (design T09).
+  bool get _sleepy => costume == Costume.nightcap && (mood == BellMood.calm || mood == BellMood.thinking);
 
   static const _gold = Color(0xFFFFC53D);
   static const _goldDark = Color(0xFFF2A007);
@@ -102,15 +112,17 @@ class _BellPainter extends CustomPainter {
     canvas.rotate(swing);
     canvas.translate(-s * 0.5, -s * 0.12);
 
-    // Hanger loop
-    canvas.drawCircle(
-      Offset(s * 0.5, s * 0.12),
-      s * 0.055,
-      Paint()
-        ..color = _goldDark
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = s * 0.03,
-    );
+    // Hanger loop (hats cover it; the sakura flower sits beside it)
+    if (costume == Costume.none || costume == Costume.sakura) {
+      canvas.drawCircle(
+        Offset(s * 0.5, s * 0.12),
+        s * 0.055,
+        Paint()
+          ..color = _goldDark
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = s * 0.03,
+      );
+    }
 
     // Clapper (swings opposite)
     final clapX = s * 0.5 - swing * s * 0.25;
@@ -154,7 +166,162 @@ class _BellPainter extends CustomPainter {
     );
 
     _face(canvas, s);
+    if (costume != Costume.none) _costume(canvas, s);
     canvas.restore();
+  }
+
+  /// Costumes from the approved designs (T09, themes.html bell()), drawn in the design's 100-unit
+  /// bell space mapped onto this bell.
+  void _costume(Canvas canvas, double s) {
+    const k = 0.0115;
+    canvas
+      ..save()
+      ..translate(s * (0.5 - 50 * k), s * (0.16 - 21 * k))
+      ..scale(s * k);
+    Paint fill(int c) => Paint()..color = Color(c);
+    switch (costume) {
+      case Costume.santa:
+        canvas
+          ..drawPath(
+            Path()
+              ..moveTo(29, 27)
+              ..quadraticBezierTo(36, 6, 62, 6)
+              ..quadraticBezierTo(80, 6, 86, 18)
+              ..lineTo(80, 22)
+              ..quadraticBezierTo(74, 14, 66, 16)
+              ..quadraticBezierTo(70, 22, 71, 27)
+              ..close(),
+            fill(0xFFD7263D),
+          )
+          ..drawPath(
+            Path()
+              ..moveTo(66, 16)
+              ..quadraticBezierTo(74, 14, 80, 22),
+            Paint()
+              ..color = const Color(0xFFA8172B)
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 2,
+          )
+          ..drawRRect(RRect.fromLTRBR(25, 23, 75, 33, const Radius.circular(5)), fill(0xFFFFFFFF))
+          ..drawCircle(const Offset(84, 21), 5.5, fill(0xFFFFFFFF));
+      case Costume.sakura:
+        canvas
+          ..save()
+          ..translate(70, 31);
+        for (var a = 0; a < 5; a++) {
+          canvas
+            ..save()
+            ..rotate(a * 2 * math.pi / 5)
+            ..drawOval(Rect.fromCenter(center: const Offset(0, -6.5), width: 9.2, height: 13.6), fill(0xFFFFB7CC))
+            ..restore();
+        }
+        canvas
+          ..drawCircle(Offset.zero, 3, fill(0xFFE0457B))
+          ..restore()
+          ..drawPath(
+            Path()
+              ..moveTo(58, 26)
+              ..quadraticBezierTo(63, 22, 66, 26)
+              ..quadraticBezierTo(62, 30, 58, 26)
+              ..close(),
+            fill(0xFF7FB069),
+          );
+      case Costume.knight:
+        canvas
+          ..drawPath(
+            Path()
+              ..moveTo(27, 46)
+              ..lineTo(27, 34)
+              ..quadraticBezierTo(27, 15, 50, 14)
+              ..quadraticBezierTo(73, 15, 73, 34)
+              ..lineTo(73, 46)
+              ..lineTo(66, 46)
+              ..lineTo(66, 40)
+              ..lineTo(34, 40)
+              ..lineTo(34, 46)
+              ..close(),
+            fill(0xFF9AA3AF),
+          )
+          ..drawPath(
+            Path()
+              ..moveTo(27, 34)
+              ..quadraticBezierTo(27, 15, 50, 14)
+              ..quadraticBezierTo(60, 14, 66, 19)
+              ..quadraticBezierTo(50, 18, 40, 26)
+              ..quadraticBezierTo(33, 32, 32, 40)
+              ..lineTo(27, 40)
+              ..close(),
+            fill(0xFFC3CAD3),
+          )
+          ..drawRRect(RRect.fromLTRBR(47.5, 38, 52.5, 49, const Radius.circular(2)), fill(0xFF7D8693))
+          ..drawCircle(const Offset(31, 38), 1.6, fill(0xFF6B7380))
+          ..drawCircle(const Offset(69, 38), 1.6, fill(0xFF6B7380))
+          ..drawPath(
+            Path()
+              ..moveTo(50, 14)
+              ..quadraticBezierTo(60, 0, 78, 4)
+              ..quadraticBezierTo(66, 8, 62, 16)
+              ..close(),
+            fill(0xFFB3122B),
+          )
+          ..drawPath(
+            Path()
+              ..moveTo(52, 13)
+              ..quadraticBezierTo(58, 4, 70, 5),
+            Paint()
+              ..color = const Color(0xFFE04A5E)
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 2,
+          );
+      case Costume.nightcap:
+        canvas
+          ..drawPath(
+            Path()
+              ..moveTo(27, 32)
+              ..quadraticBezierTo(30, 10, 52, 10)
+              ..quadraticBezierTo(72, 10, 80, 28)
+              ..quadraticBezierTo(84, 40, 90, 44)
+              ..lineTo(84, 48)
+              ..quadraticBezierTo(78, 38, 72, 34)
+              ..lineTo(73, 34)
+              ..quadraticBezierTo(50, 26, 27, 32)
+              ..close(),
+            fill(0xFF3B4A9C),
+          )
+          ..drawRRect(RRect.fromLTRBR(25, 27, 75, 36, const Radius.circular(4.5)), fill(0xFFE6E9FF))
+          ..drawPath(_star(87, 47.5, 5.2, 2.4), fill(0xFFFFD24A));
+        if (_sleepy) {
+          // Floating "z z", drifting up with the breathing cycle.
+          final drift = math.sin(t * 2 * math.pi) * 1.5;
+          for (final (x, y, size) in [(78.0, 4.0 + drift, 11.0), (86.0, -2.0 + drift, 8.0)]) {
+            (TextPainter(
+              text: TextSpan(
+                text: 'z',
+                style: TextStyle(
+                  fontFamily: 'Inter',
+                  fontWeight: FontWeight.w700,
+                  fontSize: size,
+                  color: const Color(0xFF9DB2FF),
+                ),
+              ),
+              textDirection: TextDirection.ltr,
+            )..layout()).paint(canvas, Offset(x, y));
+          }
+        }
+      case Costume.none:
+    }
+    canvas.restore();
+  }
+
+  static Path _star(double cx, double cy, double outer, double inner) {
+    final p = Path();
+    for (var i = 0; i < 10; i++) {
+      final r = i.isEven ? outer : inner;
+      final a = -math.pi / 2 + i * math.pi / 5;
+      final o = Offset(cx + r * math.cos(a), cy + r * math.sin(a));
+      i == 0 ? p.moveTo(o.dx, o.dy) : p.lineTo(o.dx, o.dy);
+    }
+    return p..close();
   }
 
   void _face(Canvas canvas, double s) {
@@ -173,6 +340,15 @@ class _BellPainter extends CustomPainter {
           Rect.fromCenter(center: Offset(x, eyeY + s * 0.01), width: s * 0.07, height: s * 0.06),
           math.pi,
           math.pi,
+          false,
+          stroke,
+        );
+      } else if (_sleepy) {
+        // Closed, sleeping eyes (design T09).
+        canvas.drawArc(
+          Rect.fromCenter(center: Offset(x, eyeY - s * 0.005), width: s * 0.07, height: s * 0.05),
+          0.1,
+          math.pi - 0.2,
           false,
           stroke,
         );
@@ -242,5 +418,5 @@ class _BellPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_BellPainter old) => old.t != t || old.mood != mood || old.dark != dark;
+  bool shouldRepaint(_BellPainter old) => old.t != t || old.mood != mood || old.dark != dark || old.costume != costume;
 }

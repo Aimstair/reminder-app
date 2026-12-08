@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:reminder_app/app/pro_providers.dart';
+import 'package:reminder_app/ui/bell.dart';
 import 'package:reminder_app/ui/theme.dart';
 import 'package:reminder_app/ui/themes.dart';
 import 'package:reminder_app/ui/tokens.dart';
@@ -53,5 +54,21 @@ void main() {
     expect(c.read(previewProvider).theme, ThemeId.sakura);
     n.clear();
     expect(c.read(previewProvider).theme, isNull);
+  });
+
+  testWidgets('THM-3 every bell costume paints in every mood', (tester) async {
+    for (final costume in Costume.values) {
+      for (final mood in BellMood.values) {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Center(
+              child: Bell(size: 120, mood: mood, costume: costume),
+            ),
+          ),
+        );
+        await tester.pump(const Duration(milliseconds: 500));
+        expect(tester.takeException(), isNull, reason: '$costume $mood');
+      }
+    }
   });
 }
