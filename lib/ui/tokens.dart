@@ -123,6 +123,37 @@ class AppColors extends ThemeExtension<AppColors> {
     PlaceColor.grey => grey,
   };
 
+  /// THM-3: a Pro theme re-colors backgrounds, text, separators and the accent; type colors stay.
+  AppColors themed({
+    required Color bg,
+    required Color surface,
+    required Color text,
+    required Color text2,
+    required Color separator,
+    required Color accent,
+  }) => AppColors(
+    bgGrouped: bg,
+    surface: surface,
+    surfaceElevated: surface,
+    textPrimary: text,
+    textSecondary: text2,
+    separator: separator,
+    accent: accent,
+    danger: danger,
+    success: success,
+    warning: warning,
+    task: task,
+    meeting: meeting,
+    event: event,
+    occasion: occasion,
+    purple: purple,
+    bill: bill,
+    anniversary: anniversary,
+    holiday: holiday,
+    memorial: memorial,
+    grey: grey,
+  );
+
   @override
   AppColors copyWith() => this;
 

@@ -32,6 +32,14 @@ abstract final class PrefKeys {
   static const showCompleted = 'show_completed'; // VW-6
   static const theme = 'theme'; // system | light | dark
 
+  // Pro & themes (PRO-*, THM-*)
+  static const appTheme = 'app_theme'; // PRF-14: ThemeId name
+  static const fallingEffects = 'falling_effects'; // PRF-15
+  static const iconMatchesTheme = 'icon_matches_theme'; // PRF-16
+  static const appIcon = 'app_icon'; // THM-8 when PRF-16 is off: ThemeId name
+  static const proOwned = 'pro_owned'; // PRO-2: local flag, re-checked with Play at start
+  static const proSince = 'pro_since'; // PRO-8: purchase month, yyyy-MM
+
   // Drawer filters (VW-2): lists of hidden values
   static const hiddenKinds = 'hidden_kinds';
   static const hiddenContexts = 'hidden_contexts';

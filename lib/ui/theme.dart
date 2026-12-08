@@ -9,6 +9,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import 'icons.dart';
+import 'themes.dart';
 import 'tokens.dart';
 
 /// Inter's size-dependent tracking (rsms.me/inter/dynmetrics), which brings it close to SF Pro's
@@ -58,8 +59,22 @@ class AppScrollBehavior extends MaterialScrollBehavior {
   Widget buildOverscrollIndicator(BuildContext context, Widget child, ScrollableDetails details) => child;
 }
 
-ThemeData buildTheme(Brightness brightness) {
-  final c = brightness == Brightness.light ? AppColors.light : AppColors.dark;
+/// [id] is the active theme (THM-1); Classic keeps the app's normal tokens.
+ThemeData buildTheme(Brightness brightness, [ThemeId id = ThemeId.classic]) {
+  if (id.darkOnly) brightness = Brightness.dark; // THM-2
+  final plain = brightness == Brightness.light ? AppColors.light : AppColors.dark;
+  final pal = paletteOf(id, brightness);
+  final c = pal == null
+      ? plain
+      : plain.themed(
+          bg: pal.bg,
+          surface: pal.surface,
+          text: pal.text,
+          text2: pal.text2,
+          separator: pal.separator,
+          accent: pal.accent,
+        );
+  final art = ThemeArt(id: id, dark: brightness == Brightness.dark, palette: pal);
   final scheme = ColorScheme.fromSeed(seedColor: c.accent, brightness: brightness).copyWith(
     primary: c.accent,
     surface: c.surface,
@@ -75,7 +90,7 @@ ThemeData buildTheme(Brightness brightness) {
   return base.copyWith(
     scaffoldBackgroundColor: c.bgGrouped,
     textTheme: text,
-    extensions: [c],
+    extensions: [c, art],
     splashFactory: NoSplash.splashFactory,
     highlightColor: pressGrey,
     splashColor: Colors.transparent,
@@ -181,7 +196,7 @@ ThemeData buildTheme(Brightness brightness) {
     ),
     floatingActionButtonTheme: FloatingActionButtonThemeData(
       backgroundColor: c.accent,
-      foregroundColor: Colors.white,
+      foregroundColor: pal?.onAccent ?? Colors.white,
       elevation: 6,
       highlightElevation: 2,
       shape: const CircleBorder(),

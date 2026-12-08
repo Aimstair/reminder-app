@@ -9,6 +9,7 @@ import 'package:go_router/go_router.dart';
 import 'package:maplibre_gl/maplibre_gl.dart';
 
 import 'app/app_services.dart';
+import 'app/pro_providers.dart';
 import 'app/providers.dart';
 import 'app/router.dart';
 import 'data/prefs_repository.dart';
@@ -52,7 +53,8 @@ class _ReminderAppState extends ConsumerState<ReminderApp> {
   @override
   void initState() {
     super.initState();
-    _lifecycle = AppLifecycleListener(onResume: _onResume);
+    // THM-5: leaving the app ends a theme preview.
+    _lifecycle = AppLifecycleListener(onResume: _onResume, onHide: () => ref.read(previewProvider.notifier).clear());
     final s = ref.read(servicesProvider);
     final p = s.platform;
     if (p != null) {
@@ -150,13 +152,15 @@ class _ReminderAppState extends ConsumerState<ReminderApp> {
   @override
   Widget build(BuildContext context) {
     final theme = ref.watch(prefsRepoProvider).string(PrefKeys.theme) ?? 'system';
+    final look = ref.watch(activeThemeProvider); // THM-1, THM-5
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appName,
       debugShowCheckedModeBanner: false,
       scrollBehavior: const AppScrollBehavior(),
-      theme: buildTheme(Brightness.light),
-      darkTheme: buildTheme(Brightness.dark),
+      theme: buildTheme(Brightness.light, look),
+      darkTheme: buildTheme(Brightness.dark, look),
       themeMode: switch (theme) {
+        _ when look.darkOnly => ThemeMode.dark, // THM-2
         'light' => ThemeMode.light,
         'dark' => ThemeMode.dark,
         _ => ThemeMode.system,
