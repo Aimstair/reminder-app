@@ -3777,6 +3777,354 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{mi} mi'**
   String distanceMiles(String mi);
+
+  /// copy.md §8b S-50b Settings row (not Pro)
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder App Pro'**
+  String get proSettingsTitle;
+
+  /// copy.md §8b S-50b
+  ///
+  /// In en, this message translates to:
+  /// **'Themes, icons and every future Pro feature'**
+  String get proSettingsSub;
+
+  /// copy.md §8b PRO-8 badge; month = "December 2026"
+  ///
+  /// In en, this message translates to:
+  /// **'Supporter since {month}'**
+  String proSupporterSince(String month);
+
+  /// copy.md §8b S-59 title / Settings row
+  ///
+  /// In en, this message translates to:
+  /// **'Themes'**
+  String get themesTitle;
+
+  /// copy.md §8b S-59 season card
+  ///
+  /// In en, this message translates to:
+  /// **'THEME OF THE SEASON'**
+  String get themesSeasonKicker;
+
+  /// copy.md §8b S-59 season card
+  ///
+  /// In en, this message translates to:
+  /// **'{theme} is here'**
+  String themesSeasonTitle(String theme);
+
+  /// copy.md §8b S-59 season card
+  ///
+  /// In en, this message translates to:
+  /// **'Preview for 30 seconds'**
+  String get themesPreview;
+
+  /// copy.md §8b S-59 season card (Pro)
+  ///
+  /// In en, this message translates to:
+  /// **'Use it'**
+  String get themesUseIt;
+
+  /// copy.md §8b S-59 season card (Pro, theme in use)
+  ///
+  /// In en, this message translates to:
+  /// **'In use'**
+  String get themesInUse;
+
+  /// copy.md §8b S-59 grid heading
+  ///
+  /// In en, this message translates to:
+  /// **'ALL THEMES'**
+  String get themesAll;
+
+  /// copy.md §8b S-59 card tag
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get themesFree;
+
+  /// copy.md §8b S-59 chip
+  ///
+  /// In en, this message translates to:
+  /// **'PRO'**
+  String get themesProChip;
+
+  /// copy.md §8b S-59 dashed card
+  ///
+  /// In en, this message translates to:
+  /// **'More themes every season'**
+  String get themesMore;
+
+  /// copy.md §8b S-59 note
+  ///
+  /// In en, this message translates to:
+  /// **'Pro themes are yours forever, including every new theme we add. Light and dark follow your phone.'**
+  String get themesNote;
+
+  /// copy.md §8b PRF-15
+  ///
+  /// In en, this message translates to:
+  /// **'Falling effects'**
+  String get fallingEffects;
+
+  /// copy.md §8b PRF-15
+  ///
+  /// In en, this message translates to:
+  /// **'Snow, petals and stars on the home screen.'**
+  String get fallingEffectsDesc;
+
+  /// copy.md §8b theme name
+  ///
+  /// In en, this message translates to:
+  /// **'Classic'**
+  String get themeClassic;
+
+  /// copy.md §8b theme name
+  ///
+  /// In en, this message translates to:
+  /// **'Christmas'**
+  String get themeChristmas;
+
+  /// copy.md §8b theme name
+  ///
+  /// In en, this message translates to:
+  /// **'Sakura'**
+  String get themeSakura;
+
+  /// copy.md §8b theme name
+  ///
+  /// In en, this message translates to:
+  /// **'Medieval'**
+  String get themeMedieval;
+
+  /// copy.md §8b theme name
+  ///
+  /// In en, this message translates to:
+  /// **'Night Sky'**
+  String get themeNightSky;
+
+  /// copy.md §8b S-72 bar
+  ///
+  /// In en, this message translates to:
+  /// **'Previewing {theme}'**
+  String previewTitle(String theme);
+
+  /// copy.md §8b S-72 bar
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Classic in {n} s'**
+  String previewBackIn(int n);
+
+  /// copy.md §8b S-72 sheet
+  ///
+  /// In en, this message translates to:
+  /// **'That was {theme}'**
+  String previewEndedTitle(String theme);
+
+  /// copy.md §8b S-72 sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it with Pro, along with every other theme. One payment, yours forever.'**
+  String get previewEndedBody;
+
+  /// copy.md §8b S-72 sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Classic'**
+  String get previewBackToClassic;
+
+  /// copy.md §8b S-70
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchase'**
+  String get proRestore;
+
+  /// copy.md §8b S-70
+  ///
+  /// In en, this message translates to:
+  /// **'Make it yours'**
+  String get proTitle;
+
+  /// copy.md §8b S-70
+  ///
+  /// In en, this message translates to:
+  /// **'Pay once. Pro is yours forever.'**
+  String get proSub;
+
+  /// copy.md §8b S-70 benefit
+  ///
+  /// In en, this message translates to:
+  /// **'Pro themes'**
+  String get proBenThemes;
+
+  /// copy.md §8b S-70 benefit
+  ///
+  /// In en, this message translates to:
+  /// **'Christmas, Sakura, Medieval, Night Sky…'**
+  String get proBenThemesSub;
+
+  /// copy.md §8b S-70 benefit
+  ///
+  /// In en, this message translates to:
+  /// **'Matching app icons'**
+  String get proBenIcons;
+
+  /// copy.md §8b S-70 benefit
+  ///
+  /// In en, this message translates to:
+  /// **'Your home screen dresses up too'**
+  String get proBenIconsSub;
+
+  /// copy.md §8b S-70 benefit
+  ///
+  /// In en, this message translates to:
+  /// **'Every future Pro feature'**
+  String get proBenFuture;
+
+  /// copy.md §8b S-70 benefit
+  ///
+  /// In en, this message translates to:
+  /// **'Included. No subscription, no ads, ever'**
+  String get proBenFutureSub;
+
+  /// copy.md §8b S-70 benefit
+  ///
+  /// In en, this message translates to:
+  /// **'Support a small team'**
+  String get proBenSupport;
+
+  /// copy.md §8b S-70 benefit
+  ///
+  /// In en, this message translates to:
+  /// **'And get a supporter badge in Settings'**
+  String get proBenSupportSub;
+
+  /// copy.md §8b S-70 card
+  ///
+  /// In en, this message translates to:
+  /// **'Early-bird price'**
+  String get proEarlyTitle;
+
+  /// copy.md §8b S-70 card
+  ///
+  /// In en, this message translates to:
+  /// **'It goes up a little as more people join. You keep Pro forever at the price you paid.'**
+  String get proEarlyBody;
+
+  /// copy.md §8b S-70 button, S-72
+  ///
+  /// In en, this message translates to:
+  /// **'Get Pro'**
+  String get proGetPro;
+
+  /// copy.md §8b S-70 button line 2 (PRO-6)
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {total} spots left at this price'**
+  String proSpotsLeft(int n, int total);
+
+  /// copy.md §8b PRO-3
+  ///
+  /// In en, this message translates to:
+  /// **'Payment pending'**
+  String get proPending;
+
+  /// copy.md §8b S-70
+  ///
+  /// In en, this message translates to:
+  /// **'One-time purchase through Google Play'**
+  String get proFinePrint;
+
+  /// copy.md §8b S-71
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re Pro. Thank you!'**
+  String get proThanksTitle;
+
+  /// copy.md §8b S-71
+  ///
+  /// In en, this message translates to:
+  /// **'Every theme is yours, today and every one we add. Pick one to start.'**
+  String get proThanksBody;
+
+  /// copy.md §8b S-71
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a theme'**
+  String get proChooseTheme;
+
+  /// copy.md §8b PRO-4
+  ///
+  /// In en, this message translates to:
+  /// **'No Pro purchase on this Google account.'**
+  String get proRestoreNone;
+
+  /// copy.md §8b copy.md §8b errors
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach Google Play. Try again.'**
+  String get proErrorPlay;
+
+  /// copy.md §8b copy.md §8b errors
+  ///
+  /// In en, this message translates to:
+  /// **'Google Play isn\'t available on this phone.'**
+  String get proErrorUnavailable;
+
+  /// copy.md §8b S-73
+  ///
+  /// In en, this message translates to:
+  /// **'App icon'**
+  String get appIconTitle;
+
+  /// copy.md §8b S-73
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the icon on your home screen. Pro icons match the Pro themes.'**
+  String get appIconSub;
+
+  /// copy.md §8b S-73
+  ///
+  /// In en, this message translates to:
+  /// **'More soon'**
+  String get appIconMoreSoon;
+
+  /// copy.md §8b PRF-16
+  ///
+  /// In en, this message translates to:
+  /// **'Match my theme'**
+  String get appIconMatch;
+
+  /// copy.md §8b S-73
+  ///
+  /// In en, this message translates to:
+  /// **'The icon changes when you change themes. On some phones the home screen shortcut moves to the app drawer when the icon changes.'**
+  String get appIconMatchNote;
+
+  /// copy.md §8b S-73 tag
+  ///
+  /// In en, this message translates to:
+  /// **'Pro'**
+  String get appIconPro;
+
+  /// copy.md §8b S-73 home-screen preview app name
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get appIconDemoPhone;
+
+  /// copy.md §8b S-73 home-screen preview app name
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get appIconDemoMessages;
+
+  /// copy.md §8b S-73 home-screen preview app name
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get appIconDemoCamera;
 }
 
 class _AppLocalizationsDelegate

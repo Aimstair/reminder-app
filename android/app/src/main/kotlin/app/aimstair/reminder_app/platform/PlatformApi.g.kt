@@ -460,6 +460,11 @@ interface PlatformHostApi {
   fun deleteAttachment(path: String)
   /** Opens the system share sheet with [text] (All clear "share", mockup 10). Only what the user sees. */
   fun shareText(text: String)
+  /**
+   * THM-8: switch the launcher icon to [id] (`classic`, `christmas`, `sakura`, `medieval`,
+   * `nightSky`) by enabling its activity-alias. No-op when it's already the one in use.
+   */
+  fun setAppIcon(id: String)
 
   companion object {
     /** The codec used by PlatformHostApi. */
@@ -712,6 +717,24 @@ interface PlatformHostApi {
             val textArg = args[0] as String
             val wrapped: List<Any?> = try {
               api.shareText(textArg)
+              listOf(null)
+            } catch (exception: Throwable) {
+              PlatformApiPigeonUtils.wrapError(exception)
+            }
+            reply.reply(wrapped)
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.reminder_app.PlatformHostApi.setAppIcon$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val idArg = args[0] as String
+            val wrapped: List<Any?> = try {
+              api.setAppIcon(idArg)
               listOf(null)
             } catch (exception: Throwable) {
               PlatformApiPigeonUtils.wrapError(exception)

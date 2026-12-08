@@ -119,6 +119,10 @@ abstract class PlatformHostApi {
 
   /// Opens the system share sheet with [text] (All clear "share", mockup 10). Only what the user sees.
   void shareText(String text);
+
+  /// THM-8: switch the launcher icon to [id] (`classic`, `christmas`, `sakura`, `medieval`,
+  /// `nightSky`) by enabling its activity-alias. No-op when it's already the one in use.
+  void setAppIcon(String id);
 }
 
 @FlutterApi()

@@ -158,7 +158,33 @@ class AppColors extends ThemeExtension<AppColors> {
   AppColors copyWith() => this;
 
   @override
-  AppColors lerp(AppColors? other, double t) => t < 0.5 ? this : (other ?? this);
+  AppColors lerp(AppColors? other, double t) {
+    // THM-7: themes cross-fade.
+    if (other == null) return this;
+    Color l(Color a, Color b) => Color.lerp(a, b, t)!;
+    return AppColors(
+      bgGrouped: l(bgGrouped, other.bgGrouped),
+      surface: l(surface, other.surface),
+      surfaceElevated: l(surfaceElevated, other.surfaceElevated),
+      textPrimary: l(textPrimary, other.textPrimary),
+      textSecondary: l(textSecondary, other.textSecondary),
+      separator: l(separator, other.separator),
+      accent: l(accent, other.accent),
+      danger: l(danger, other.danger),
+      success: l(success, other.success),
+      warning: l(warning, other.warning),
+      task: l(task, other.task),
+      meeting: l(meeting, other.meeting),
+      event: l(event, other.event),
+      occasion: l(occasion, other.occasion),
+      purple: l(purple, other.purple),
+      bill: l(bill, other.bill),
+      anniversary: l(anniversary, other.anniversary),
+      holiday: l(holiday, other.holiday),
+      memorial: l(memorial, other.memorial),
+      grey: l(grey, other.grey),
+    );
+  }
 }
 
 IconData kindIcon(Kind k) => switch (k) {

@@ -9,6 +9,9 @@ import '../features/completed/completed_page.dart';
 import '../features/detail/detail_page.dart';
 import '../features/onboarding/onboarding_page.dart';
 import '../features/places/places_page.dart';
+import '../features/pro/app_icon_page.dart';
+import '../features/pro/pro_page.dart';
+import '../features/pro/themes_page.dart';
 import '../features/search/search_page.dart';
 import '../features/settings/settings_pages.dart';
 import '../spike/alarm_spike_page.dart';
@@ -89,7 +92,14 @@ GoRouter buildRouter(PrefsRepository prefs) => GoRouter(
         GoRoute(path: 'views', builder: (_, _) => const ViewSettingsPage()),
         GoRoute(path: 'reliability', builder: (_, _) => const ReliabilityPage()),
         GoRoute(path: 'about', builder: (_, _) => const AboutPage()),
+        GoRoute(path: 'themes', builder: (_, _) => const ThemesPage()), // S-59
+        GoRoute(path: 'app-icon', builder: (_, _) => const AppIconPage()), // S-73
       ],
+    ),
+    // S-70 Pro: a full-screen page that slides up (PRO-9).
+    GoRoute(
+      path: '/pro',
+      pageBuilder: (_, state) => MaterialPage<bool>(key: state.pageKey, fullscreenDialog: true, child: const ProPage()),
     ),
     // Alarm reliability tools from the v0 spike (fire log, permissions) — kept for device testing.
     GoRoute(path: '/diagnostics', builder: (_, _) => const AlarmSpikePage()),

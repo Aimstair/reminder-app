@@ -2262,4 +2262,197 @@ class AppLocalizationsEn extends AppLocalizations {
   String distanceMiles(String mi) {
     return '$mi mi';
   }
+
+  @override
+  String get proSettingsTitle => 'Reminder App Pro';
+
+  @override
+  String get proSettingsSub => 'Themes, icons and every future Pro feature';
+
+  @override
+  String proSupporterSince(String month) {
+    return 'Supporter since $month';
+  }
+
+  @override
+  String get themesTitle => 'Themes';
+
+  @override
+  String get themesSeasonKicker => 'THEME OF THE SEASON';
+
+  @override
+  String themesSeasonTitle(String theme) {
+    return '$theme is here';
+  }
+
+  @override
+  String get themesPreview => 'Preview for 30 seconds';
+
+  @override
+  String get themesUseIt => 'Use it';
+
+  @override
+  String get themesInUse => 'In use';
+
+  @override
+  String get themesAll => 'ALL THEMES';
+
+  @override
+  String get themesFree => 'Free';
+
+  @override
+  String get themesProChip => 'PRO';
+
+  @override
+  String get themesMore => 'More themes every season';
+
+  @override
+  String get themesNote =>
+      'Pro themes are yours forever, including every new theme we add. Light and dark follow your phone.';
+
+  @override
+  String get fallingEffects => 'Falling effects';
+
+  @override
+  String get fallingEffectsDesc => 'Snow, petals and stars on the home screen.';
+
+  @override
+  String get themeClassic => 'Classic';
+
+  @override
+  String get themeChristmas => 'Christmas';
+
+  @override
+  String get themeSakura => 'Sakura';
+
+  @override
+  String get themeMedieval => 'Medieval';
+
+  @override
+  String get themeNightSky => 'Night Sky';
+
+  @override
+  String previewTitle(String theme) {
+    return 'Previewing $theme';
+  }
+
+  @override
+  String previewBackIn(int n) {
+    return 'Back to Classic in $n s';
+  }
+
+  @override
+  String previewEndedTitle(String theme) {
+    return 'That was $theme';
+  }
+
+  @override
+  String get previewEndedBody =>
+      'Keep it with Pro, along with every other theme. One payment, yours forever.';
+
+  @override
+  String get previewBackToClassic => 'Back to Classic';
+
+  @override
+  String get proRestore => 'Restore purchase';
+
+  @override
+  String get proTitle => 'Make it yours';
+
+  @override
+  String get proSub => 'Pay once. Pro is yours forever.';
+
+  @override
+  String get proBenThemes => 'Pro themes';
+
+  @override
+  String get proBenThemesSub => 'Christmas, Sakura, Medieval, Night Sky…';
+
+  @override
+  String get proBenIcons => 'Matching app icons';
+
+  @override
+  String get proBenIconsSub => 'Your home screen dresses up too';
+
+  @override
+  String get proBenFuture => 'Every future Pro feature';
+
+  @override
+  String get proBenFutureSub => 'Included. No subscription, no ads, ever';
+
+  @override
+  String get proBenSupport => 'Support a small team';
+
+  @override
+  String get proBenSupportSub => 'And get a supporter badge in Settings';
+
+  @override
+  String get proEarlyTitle => 'Early-bird price';
+
+  @override
+  String get proEarlyBody =>
+      'It goes up a little as more people join. You keep Pro forever at the price you paid.';
+
+  @override
+  String get proGetPro => 'Get Pro';
+
+  @override
+  String proSpotsLeft(int n, int total) {
+    return '$n of $total spots left at this price';
+  }
+
+  @override
+  String get proPending => 'Payment pending';
+
+  @override
+  String get proFinePrint => 'One-time purchase through Google Play';
+
+  @override
+  String get proThanksTitle => 'You\'re Pro. Thank you!';
+
+  @override
+  String get proThanksBody =>
+      'Every theme is yours, today and every one we add. Pick one to start.';
+
+  @override
+  String get proChooseTheme => 'Choose a theme';
+
+  @override
+  String get proRestoreNone => 'No Pro purchase on this Google account.';
+
+  @override
+  String get proErrorPlay => 'Couldn\'t reach Google Play. Try again.';
+
+  @override
+  String get proErrorUnavailable =>
+      'Google Play isn\'t available on this phone.';
+
+  @override
+  String get appIconTitle => 'App icon';
+
+  @override
+  String get appIconSub =>
+      'Pick the icon on your home screen. Pro icons match the Pro themes.';
+
+  @override
+  String get appIconMoreSoon => 'More soon';
+
+  @override
+  String get appIconMatch => 'Match my theme';
+
+  @override
+  String get appIconMatchNote =>
+      'The icon changes when you change themes. On some phones the home screen shortcut moves to the app drawer when the icon changes.';
+
+  @override
+  String get appIconPro => 'Pro';
+
+  @override
+  String get appIconDemoPhone => 'Phone';
+
+  @override
+  String get appIconDemoMessages => 'Messages';
+
+  @override
+  String get appIconDemoCamera => 'Camera';
 }

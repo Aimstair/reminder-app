@@ -9,11 +9,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:reminder_core/reminder_core.dart';
 
+import '../../app/pro_providers.dart';
 import '../../app/providers.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../ui/bell.dart';
 import '../../ui/format.dart';
 import '../../ui/icons.dart';
+import '../../ui/motion.dart';
+import '../../ui/theme_backdrop.dart';
+import '../../ui/themes.dart';
 import '../../ui/tokens.dart';
 import '../../ui/widgets.dart';
 import '../actions/occurrence_actions.dart';
@@ -65,7 +69,13 @@ class AllClearPage extends ConsumerWidget {
         .fold<DateTime?>(null, (a, t) => a == null || t.isBefore(a) ? t : a);
 
     final green = c.success;
-    final deepGreen = Color.lerp(green, dark ? Colors.white : Colors.black, 0.45)!;
+    // THM-3 / THM-4: a Pro theme shows its scene, particles and costumed bell (T14–T17).
+    final art = ThemeArt.of(context);
+    final scene = art.sceneAsset;
+    final particles =
+        art.themed && art.particle != Particle.none && ref.watch(fallingEffectsProvider) && !reduceMotion(context);
+    final deepGreen = art.palette?.headerText ?? Color.lerp(green, dark ? Colors.white : Colors.black, 0.45)!;
+    final waxSeal = art.id == ThemeId.medieval;
 
     return Scaffold(
       backgroundColor: c.bgGrouped,
@@ -77,16 +87,32 @@ class AllClearPage extends ConsumerWidget {
                 // Green header with rays and the bell (mockup 10).
                 ClipRect(
                   child: Container(
-                    color: Color.alphaBlend(green.withValues(alpha: dark ? 0.2 : 0.16), c.surface),
+                    decoration: BoxDecoration(
+                      color: Color.alphaBlend(green.withValues(alpha: dark ? 0.2 : 0.16), c.surface),
+                      image: scene == null
+                          ? null
+                          : DecorationImage(
+                              image: AssetImage(scene),
+                              fit: BoxFit.cover,
+                              alignment: Alignment.topCenter,
+                            ),
+                    ),
                     padding: const EdgeInsets.only(bottom: Space.xxxl + Space.l),
                     child: SafeArea(
                       bottom: false,
                       child: Stack(
                         alignment: Alignment.topCenter,
                         children: [
-                          Positioned.fill(
-                            child: CustomPaint(painter: _Rays(color: green.withValues(alpha: 0.18))),
-                          ),
+                          if (scene == null)
+                            Positioned.fill(
+                              child: CustomPaint(painter: _Rays(color: green.withValues(alpha: 0.18))),
+                            ),
+                          if (particles)
+                            Positioned.fill(
+                              child: IgnorePointer(
+                                child: ParticleField(kind: art.particle, dark: art.dark),
+                              ),
+                            ),
                           Column(
                             children: [
                               Row(
@@ -124,9 +150,14 @@ class AllClearPage extends ConsumerWidget {
                                       width: 40,
                                       height: 40,
                                       decoration: BoxDecoration(
-                                        color: green,
-                                        borderRadius: BorderRadius.circular(Radii.row),
-                                        border: Border.all(color: c.surface, width: 3),
+                                        // Medieval: a red wax seal instead of the green tile (T16).
+                                        color: waxSeal ? const Color(0xFF9E1B1E) : green,
+                                        shape: waxSeal ? BoxShape.circle : BoxShape.rectangle,
+                                        borderRadius: waxSeal ? null : BorderRadius.circular(Radii.row),
+                                        border: Border.all(
+                                          color: waxSeal ? const Color(0xFF6B1416) : c.surface,
+                                          width: 3,
+                                        ),
                                       ),
                                       child: const Icon(AppIcons.check, color: Colors.white, size: 22),
                                     ),

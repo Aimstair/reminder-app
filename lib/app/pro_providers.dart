@@ -83,3 +83,11 @@ final activeThemeProvider = Provider<ThemeId>(
 final fallingEffectsProvider = Provider<bool>(
   (ref) => ref.watch(prefsRepoProvider).flag(PrefKeys.fallingEffects, fallback: true),
 );
+
+/// THM-8 / PRF-16: the launcher icon. Pro icons need Pro (PRO-7); a preview never changes it (THM-5).
+final appIconProvider = Provider<ThemeId>((ref) {
+  if (!ref.watch(proProvider)) return ThemeId.classic;
+  final repo = ref.watch(prefsRepoProvider);
+  if (repo.flag(PrefKeys.iconMatchesTheme, fallback: true)) return ref.watch(chosenThemeProvider);
+  return ThemeId.parse(repo.string(PrefKeys.appIcon));
+});

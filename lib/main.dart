@@ -15,9 +15,11 @@ import 'app/router.dart';
 import 'data/prefs_repository.dart';
 import 'features/actions/occurrence_actions.dart';
 import 'features/capture/capture_sheet.dart';
+import 'features/pro/preview.dart';
 import 'integrations/crash_reporting.dart';
 import 'l10n/gen/app_localizations.dart';
 import 'native/platform_gateway.dart';
+import 'services/pro_store.dart';
 import 'services/reminder_service.dart';
 import 'ui/format.dart';
 import 'ui/theme.dart';
@@ -62,6 +64,8 @@ class _ReminderAppState extends ConsumerState<ReminderApp> {
       _subs
         ..add(p.launchActions.listen(_launch))
         ..add(p.sharedText.listen(_shared));
+      // THM-8: keep the launcher icon in step with Pro, the theme and PRF-16.
+      ref.listenManual(appIconProvider, (_, id) => p.setAppIcon(id.name).catchError((_) {}), fireImmediately: true);
     }
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       // Apply notification taps and resync alarms (architecture.md §6); the first frame doesn't wait.
@@ -71,6 +75,8 @@ class _ReminderAppState extends ConsumerState<ReminderApp> {
       if (action != null) _launch(action);
       final text = await p?.takeSharedText();
       if (text != null) _shared(text);
+      // PRO-2: ask Play what the user owns (real devices only).
+      if (p != null) await ref.read(proStoreProvider.notifier).start();
     });
   }
 
@@ -174,6 +180,13 @@ class _ReminderAppState extends ConsumerState<ReminderApp> {
       ],
       supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: _router,
+      // THM-7: themes cross-fade, at once with Reduce Motion.
+      themeAnimationDuration: WidgetsBinding.instance.platformDispatcher.accessibilityFeatures.disableAnimations
+          ? Duration.zero
+          : const Duration(milliseconds: 350),
+      // S-72: the preview bar floats over every screen.
+      builder: (context, child) =>
+          PreviewOverlay(navigatorContext: () => rootNavigatorKey.currentContext, child: child ?? const SizedBox()),
     );
   }
 }

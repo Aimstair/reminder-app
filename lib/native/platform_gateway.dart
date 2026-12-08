@@ -98,6 +98,9 @@ class PlatformGateway implements PlatformFlutterApi {
   Future<String> deviceInfo() => _api.deviceInfo();
   Future<void> shareText(String text) => _api.shareText(text);
 
+  /// THM-8: switch the launcher icon (activity-alias).
+  Future<void> setAppIcon(String id) => _api.setAppIcon(id);
+
   // ---- attachments (ATT-3…ATT-6) ----
 
   /// Null if cancelled. Throws [PlatformException] `too_large` for files over 50 MB.

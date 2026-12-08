@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:reminder_core/reminder_core.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../app/pro_providers.dart';
 import '../../app/providers.dart';
 import '../../app/version.dart';
 import '../../data/prefs_repository.dart';
@@ -19,6 +20,7 @@ import '../../ui/motion.dart';
 import '../../ui/tokens.dart';
 import '../../ui/widgets.dart';
 import '../pickers/pickers.dart';
+import '../pro/pro_common.dart';
 import '../setup/setup_widgets.dart';
 import '../../ui/icons.dart';
 
@@ -36,6 +38,7 @@ class SettingsPage extends StatelessWidget {
       (l10n.secNotifications, AppIcons.digest, c.danger, 'notifications'),
       (l10n.secCalendars, AppIcons.calendar, c.accent, 'calendars'),
       (l10n.secViews, AppIcons.appearance, c.occasion, 'views'),
+      (l10n.themesTitle, AppIcons.sparkle, proGold, 'themes'), // S-59
       (l10n.secReliability, AppIcons.reliability, c.success, 'reliability'),
       (l10n.secBackup, AppIcons.backup, c.textSecondary, 'about'),
     ];
@@ -45,6 +48,8 @@ class SettingsPage extends StatelessWidget {
         padding: const EdgeInsets.only(top: Space.s, bottom: Space.xxxl),
         children: [
           const FadeSlideIn(child: _SettingsHeader()),
+          const SizedBox(height: Space.l),
+          const FadeSlideIn(child: _ProRow()),
           const SizedBox(height: Space.xxl),
           FadeSlideIn(
             index: 1,
@@ -69,6 +74,32 @@ class SettingsPage extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// S-50b: not Pro → Reminder App Pro (opens S-70); Pro → "Supporter since {month year}" (PRO-8).
+class _ProRow extends ConsumerWidget {
+  const _ProRow();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final pro = ref.watch(proProvider);
+    final since = ref.watch(proSinceProvider);
+    return InsetGroup(
+      indent: 56,
+      children: [
+        FormRow(
+          icon: AppIcons.crownSolid,
+          color: proGold,
+          label: l10n.proSettingsTitle,
+          subtitle: pro
+              ? l10n.proSupporterSince(Fmt.of(context).monthYear(since ?? DateTime.now()))
+              : l10n.proSettingsSub,
+          onTap: () => openPro(context, ref: ref),
+        ),
+      ],
     );
   }
 }
@@ -496,6 +527,18 @@ class ViewSettingsPage extends ConsumerWidget {
             (value: 'system', label: l10n.themeSystem, preview: const MiniScreen.system()),
             (value: 'light', label: l10n.themeLight, preview: const MiniScreen.light()),
             (value: 'dark', label: l10n.themeDark, preview: const MiniScreen.dark()),
+          ],
+        ),
+        const SizedBox(height: Space.l),
+        InsetGroup(
+          indent: 56,
+          children: [
+            FormRow(
+              icon: AppIcons.deviceMobile,
+              color: c.accent,
+              label: l10n.appIconTitle,
+              onTap: () => context.push('/settings/app-icon'), // S-73
+            ),
           ],
         ),
         GroupCaption(l10n.setStartIn),

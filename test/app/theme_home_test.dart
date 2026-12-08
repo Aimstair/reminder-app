@@ -2,6 +2,10 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:reminder_app/app/pro_providers.dart';
+import 'package:reminder_app/features/pro/pro_page.dart';
+import 'package:reminder_app/features/pro/themes_page.dart';
 import 'package:reminder_app/app/app_services.dart';
 import 'package:reminder_app/app/providers.dart';
 import 'package:reminder_app/data/app_database.dart';
@@ -61,6 +65,49 @@ void main() {
   testWidgets('THM-2 Night Sky shows its dark scene in the light setting', (tester) async {
     final db = await _pumpHome(tester, pro: true, theme: 'nightSky');
     expect(find.image(const AssetImage('assets/themes/nightSky-dark.png')), findsOneWidget);
+    await _close(tester, db);
+  });
+
+  Future<void> openThemes(WidgetTester tester) async {
+    GoRouter.of(tester.element(find.byType(Scaffold).first)).push('/settings/themes');
+    await settleUntil(tester, () => find.byType(ThemesPage).evaluate().isNotEmpty);
+    await tester.pump(const Duration(milliseconds: 600));
+  }
+
+  testWidgets('THM-7 without Pro a Pro theme card opens the Pro screen', (tester) async {
+    final db = await _pumpHome(tester, pro: false, theme: 'classic');
+    await openThemes(tester);
+    await tester.scrollUntilVisible(find.text('Sakura'), 200, scrollable: find.byType(Scrollable).last);
+    await tester.tap(find.text('Sakura'));
+    await settleUntil(tester, () => find.byType(ProPage).evaluate().isNotEmpty);
+    expect(find.text('Make it yours'), findsOneWidget);
+    await _close(tester, db);
+  });
+
+  testWidgets('THM-7 with Pro a theme card applies at once', (tester) async {
+    final db = await _pumpHome(tester, pro: true, theme: 'classic');
+    await openThemes(tester);
+    await tester.scrollUntilVisible(find.text('Medieval'), 200, scrollable: find.byType(Scrollable).last);
+    await tester.tap(find.text('Medieval'));
+    await tester.pump(const Duration(seconds: 1));
+    final container = ProviderScope.containerOf(tester.element(find.byType(ThemesPage)));
+    expect(container.read(chosenThemeProvider), ThemeId.medieval);
+    expect(find.byType(ProPage), findsNothing);
+    await _close(tester, db);
+  });
+
+  testWidgets('THM-5 a preview recolors the app and the bar shows the countdown', (tester) async {
+    final db = await _pumpHome(tester, pro: false, theme: 'classic');
+    final container = ProviderScope.containerOf(tester.element(find.byType(Scaffold).first));
+    container.read(previewProvider.notifier).start(ThemeId.sakura);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.text('Previewing Sakura'), findsOneWidget);
+    expect(find.image(const AssetImage('assets/themes/sakura-light.png')), findsOneWidget);
+    container.read(previewProvider.notifier).clear();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.byType(ThemeBackdrop), findsNothing);
     await _close(tester, db);
   });
 }

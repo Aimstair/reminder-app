@@ -219,3 +219,12 @@ const _night = ThemePalette(
   sectionText: Color(0xFFC9D1FF),
   ring: Color(0xFFFFD27A),
 );
+
+/// THM-6: the theme of the season by the phone's date.
+ThemeId seasonTheme(DateTime d) {
+  final md = d.month * 100 + d.day;
+  if (md >= 1201 || md <= 106) return ThemeId.christmas;
+  if (md >= 315 && md <= 430) return ThemeId.sakura;
+  if (md >= 615 && md <= 831) return ThemeId.nightSky;
+  return ThemeId.medieval;
+}

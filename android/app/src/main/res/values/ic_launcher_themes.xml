@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- THM-8: adaptive-icon backgrounds behind the full-bleed theme icon art. -->
+<resources>
+    <color name="ic_launcher_christmas_bg">#FF0E3B26</color>
+    <color name="ic_launcher_sakura_bg">#FFF27BA3</color>
+    <color name="ic_launcher_medieval_bg">#FF6B1416</color>
+    <color name="ic_launcher_nightsky_bg">#FF080C24</color>
+</resources>

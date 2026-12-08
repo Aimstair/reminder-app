@@ -145,6 +145,14 @@ abstract final class AppIcons {
   static const IconData myLocation = IconData(0xe1d6, fontFamily: 'Phosphor'); // crosshair
   static const IconData pause = IconData(0xe39e, fontFamily: 'Phosphor'); // pause
   static const IconData more = IconData(0xe1fe, fontFamily: 'Phosphor'); // dotsThree
+
+  // Pro & themes (S-59, S-70, S-73)
+  static const IconData deviceMobile = IconData(0xe1e0, fontFamily: 'Phosphor'); // deviceMobile
+  static const IconData infinity = IconData(0xe634, fontFamily: 'Phosphor'); // infinity
+  static const IconData handHeart = IconData(0xe810, fontFamily: 'Phosphor'); // handHeart
+  static const IconData crownSolid = IconData(0xe614, fontFamily: 'PhosphorFill'); // crown
+  static const IconData camera = IconData(0xe10e, fontFamily: 'Phosphor'); // camera
+  static const IconData chatCircle = IconData(0xe168, fontFamily: 'Phosphor'); // chatCircle
 }
 
 /// LOC-1: a place's icon; [solid] for pins and tiles.

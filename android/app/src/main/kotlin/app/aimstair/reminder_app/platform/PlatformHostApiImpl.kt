@@ -3,6 +3,7 @@ package app.aimstair.reminder_app.platform
 import android.Manifest
 import android.app.Activity
 import android.content.ActivityNotFoundException
+import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.database.Cursor
@@ -282,6 +283,25 @@ class PlatformHostApiImpl(private val activity: Activity) : PlatformHostApi {
 
     override fun deviceInfo(): String =
         "${Build.MANUFACTURER} ${Build.MODEL} · Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})"
+
+    // THM-8: one launcher activity-alias per icon (AndroidManifest.xml); exactly one is enabled.
+    override fun setAppIcon(id: String) {
+        val pm = activity.packageManager
+        val all = listOf("classic", "christmas", "sakura", "medieval", "nightSky")
+        val wanted = if (id in all) id else "classic"
+        fun alias(i: String) = ComponentName(activity, "${activity.packageName}.Icon${i.replaceFirstChar { it.uppercase() }}")
+        val current = all.firstOrNull {
+            val s = pm.getComponentEnabledSetting(alias(it))
+            s == PackageManager.COMPONENT_ENABLED_STATE_ENABLED ||
+                (s == PackageManager.COMPONENT_ENABLED_STATE_DEFAULT && it == "classic")
+        }
+        if (current == wanted) return
+        // Enable the new one first so the app always has a launcher entry.
+        pm.setComponentEnabledSetting(alias(wanted), PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP)
+        for (other in all) if (other != wanted) {
+            pm.setComponentEnabledSetting(alias(other), PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP)
+        }
+    }
 
     override fun shareText(text: String) {
         val send = Intent(Intent.ACTION_SEND).apply {

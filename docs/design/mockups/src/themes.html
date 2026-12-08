@@ -9,6 +9,7 @@
          --virtual-time-budget=4000 --screenshot=out.png "file:///C:/dev/reminder-app/docs/design/mockups/src/themes.html?s=home&t=christmas&m=light"
   s=home (t=christmas|sakura|medieval|night, m=light|dark) · s=picker · s=bells
   s=pro · s=thanks · s=preview / s=previewEnd / s=clear / s=scene (with t, m) · s=icons
+  App assets (tool/themes/render_assets.sh): s=fan · s=thumb / s=spot / s=icon / s=launcher (with t)
 -->
 <html>
 <head>
@@ -789,7 +790,7 @@ function icons() {
 }
 
 const root = document.getElementById('root');
-const MODE = THEMES[T][M] ? M : 'dark';
+const MODE = THEMES[T]?.[M] ? M : 'dark';
 /* s=scene: the header scene + edge alone, 390 × 250, for the app assets (tool/themes/render_scenes.sh). */
 function sceneOnly(tk, mode) {
   const p = THEMES[tk][mode]; setVars(p);
@@ -797,7 +798,29 @@ function sceneOnly(tk, mode) {
   return `<div class="scene"><svg width="390" height="250">${uniq(SCENES[tk][mode]())}${edge(tk, mode, p.bg)}</svg></div>`;
 }
 
-root.innerHTML = S === 'home' ? home(T, MODE) : S === 'scene' ? sceneOnly(T, MODE) : S === 'picker' ? picker() : S === 'pro' ? pro() : S === 'thanks' ? thanks()
+/* App assets (tool/themes/render_assets.sh): transparent page, one piece of art at the window's size. */
+function bare(w, h) {
+  const r = document.documentElement.style;
+  r.cssText += `;width:${w}px;height:${h}px;background:transparent`;
+  document.body.style.cssText += `;width:${w}px;height:${h}px;background:transparent`;
+  document.head.insertAdjacentHTML('beforeend', '<style>.ico{border-radius:0}</style>');
+}
+function fanOnly() { bare(390, 250); return `<div class="pro" style="background:transparent"><div class="fan" style="top:12px">${mini('sakura', 30, -11, 1, 18)}${mini('christmas', 106, -4, 3, 0)}${mini('night', 172, 4, 2, 0)}${mini('medieval', 248, 11, 1, 18)}</div></div>`; }
+function thumbOnly(tk) {
+  bare(174, 100);
+  if (tk === 'classic') return '<div style="position:absolute;inset:0;background:linear-gradient(#EAF3FF,#F7FAFF)"></div>';
+  const mode = THEMES[tk].light ? 'light' : 'dark';
+  const vb = { christmas: '150 70 240 144', medieval: '150 60 240 154' }[tk] || '150 0 240 214';
+  return `<svg viewBox="${vb}" width="174" height="100" preserveAspectRatio="xMidYMid slice">${uniq(SCENES[tk][mode]())}</svg>`;
+}
+function spotOnly(tk) { bare(358, 168); return `<svg width="358" height="168" viewBox="0 20 390 194" preserveAspectRatio="xMidYMid slice">${uniq(SCENES[tk].dark())}</svg>`; }
+function iconOnly(tk) { bare(100, 100); return icon(tk, 100); }
+/* Launcher foreground: the icon full-bleed on Android's 108 dp canvas (the launcher shows the middle 72 dp). */
+function launcherOnly(tk) { bare(108, 108); return icon(tk, 108).replace('viewBox="0 0 100 100"', 'viewBox="-25 -25 150 150"').replace('<rect width="100" height="100"', '<rect x="-25" y="-25" width="150" height="150"'); }
+
+const ASSET = { fan: () => fanOnly(), thumb: () => thumbOnly(T), spot: () => spotOnly(T), icon: () => iconOnly(T), launcher: () => launcherOnly(T) };
+if (ASSET[S]) document.getElementById('root').innerHTML = ASSET[S]();
+else root.innerHTML = S === 'home' ? home(T, MODE) : S === 'scene' ? sceneOnly(T, MODE) : S === 'picker' ? picker() : S === 'pro' ? pro() : S === 'thanks' ? thanks()
   : S === 'preview' ? preview(T, MODE) : S === 'previewEnd' ? previewEnd(T, MODE) : S === 'clear' ? clear(T, MODE) : S === 'icons' ? icons() : bells();
 </script>
 </body>
