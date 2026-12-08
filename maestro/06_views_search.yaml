@@ -1,6 +1,6 @@
 # FL-12: Schedule → Month → Day → Schedule via the view pill; search finds a reminder and offers
 # Create for a miss.
-appId: app.aimstair.reminder_app
+appId: com.aimteralabs.reminderapp
 name: FL-12 views and search
 ---
 - runFlow: common/fresh_app.yaml

@@ -203,8 +203,10 @@ class _MonthPage extends ConsumerWidget {
               child: Column(
                 children: [
                   for (var w = 0; w < 6; w++)
+                    // Day number, dots and a label with room above and below, so the label
+                    // doesn't touch the next row's separator.
                     Container(
-                      height: 62,
+                      height: 76,
                       decoration: BoxDecoration(
                         border: Border(top: BorderSide(color: c.separator.withValues(alpha: 0.4), width: 0.5)),
                       ),
@@ -394,7 +396,7 @@ class _Cell extends StatelessWidget {
       onLongPress: onLongPress,
       child: Column(
         children: [
-          const SizedBox(height: Space.xs),
+          const SizedBox(height: Space.s),
           // The selection ring fades and pops in on the chosen day.
           AnimatedScale(
             scale: selected && !today ? 1.08 : 1,
@@ -422,7 +424,7 @@ class _Cell extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 3),
+          const SizedBox(height: Space.xs),
           SizedBox(
             height: 6,
             child: Row(
@@ -438,7 +440,13 @@ class _Cell extends StatelessWidget {
               ],
             ),
           ),
-          if (labelItem != null) ...[const SizedBox(height: 2), _Label(item: labelItem)],
+          if (labelItem != null) ...[
+            const SizedBox(height: Space.xs),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 2),
+              child: _Label(item: labelItem),
+            ),
+          ],
         ],
       ),
     );

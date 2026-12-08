@@ -9,22 +9,14 @@ import 'dart:typed_data' show Float64List, Int32List, Int64List;
 import 'package:flutter/services.dart';
 import 'package:meta/meta.dart' show immutable, protected, visibleForTesting;
 
-Object? _extractReplyValueOrThrow(
-    List<Object?>? replyList,
-    String channelName, {
-    required bool isNullValid,
-}) {
+Object? _extractReplyValueOrThrow(List<Object?>? replyList, String channelName, {required bool isNullValid}) {
   if (replyList == null) {
     throw PlatformException(
       code: 'channel-error',
       message: 'Unable to establish connection on channel: "$channelName".',
     );
   } else if (replyList.length > 1) {
-    throw PlatformException(
-      code: replyList[0]! as String,
-      message: replyList[1] as String?,
-      details: replyList[2],
-    );
+    throw PlatformException(code: replyList[0]! as String, message: replyList[1] as String?, details: replyList[2]);
   } else if (!isNullValid && (replyList.isNotEmpty && replyList[0] == null)) {
     throw PlatformException(
       code: 'null-error',
@@ -45,9 +37,7 @@ bool _deepEquals(Object? a, Object? b) {
     return a == b;
   }
   if (a is List && b is List) {
-    return a.length == b.length &&
-        a.indexed
-            .every(((int, dynamic) item) => _deepEquals(item.$2, b[item.$1]));
+    return a.length == b.length && a.indexed.every(((int, dynamic) item) => _deepEquals(item.$2, b[item.$1]));
   }
   if (a is Map && b is Map) {
     if (a.length != b.length) {
@@ -96,7 +86,6 @@ int _deepHash(Object? value) {
   return value.hashCode;
 }
 
-
 /// One alarm the native side should fire. Key = `occurrence_id:stage:nag_seq` (SCH-4).
 class AlarmSpec {
   AlarmSpec({
@@ -123,18 +112,12 @@ class AlarmSpec {
   int lateCutoffMs;
 
   List<Object?> _toList() {
-    return <Object?>[
-      key,
-      fireAtUtcMs,
-      title,
-      body,
-      kind,
-      lateCutoffMs,
-    ];
+    return <Object?>[key, fireAtUtcMs, title, body, kind, lateCutoffMs];
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static AlarmSpec decode(Object result) {
     result as List<Object?>;
@@ -157,7 +140,12 @@ class AlarmSpec {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(key, other.key) && _deepEquals(fireAtUtcMs, other.fireAtUtcMs) && _deepEquals(title, other.title) && _deepEquals(body, other.body) && _deepEquals(kind, other.kind) && _deepEquals(lateCutoffMs, other.lateCutoffMs);
+    return _deepEquals(key, other.key) &&
+        _deepEquals(fireAtUtcMs, other.fireAtUtcMs) &&
+        _deepEquals(title, other.title) &&
+        _deepEquals(body, other.body) &&
+        _deepEquals(kind, other.kind) &&
+        _deepEquals(lateCutoffMs, other.lateCutoffMs);
   }
 
   @override
@@ -172,10 +160,7 @@ class AlarmSpec {
 
 /// An alarm currently registered natively — the same fields as [AlarmSpec] plus whether it's exact.
 class RegisteredAlarm {
-  RegisteredAlarm({
-    required this.spec,
-    required this.exact,
-  });
+  RegisteredAlarm({required this.spec, required this.exact});
 
   AlarmSpec spec;
 
@@ -183,21 +168,16 @@ class RegisteredAlarm {
   bool exact;
 
   List<Object?> _toList() {
-    return <Object?>[
-      spec,
-      exact,
-    ];
+    return <Object?>[spec, exact];
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static RegisteredAlarm decode(Object result) {
     result as List<Object?>;
-    return RegisteredAlarm(
-      spec: result[0]! as AlarmSpec,
-      exact: result[1]! as bool,
-    );
+    return RegisteredAlarm(spec: result[0]! as AlarmSpec, exact: result[1]! as bool);
   }
 
   @override
@@ -223,11 +203,7 @@ class RegisteredAlarm {
 }
 
 class PermissionState {
-  PermissionState({
-    required this.notifications,
-    required this.exactAlarms,
-    required this.ignoringBatteryOptimizations,
-  });
+  PermissionState({required this.notifications, required this.exactAlarms, required this.ignoringBatteryOptimizations});
 
   bool notifications;
 
@@ -236,15 +212,12 @@ class PermissionState {
   bool ignoringBatteryOptimizations;
 
   List<Object?> _toList() {
-    return <Object?>[
-      notifications,
-      exactAlarms,
-      ignoringBatteryOptimizations,
-    ];
+    return <Object?>[notifications, exactAlarms, ignoringBatteryOptimizations];
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static PermissionState decode(Object result) {
     result as List<Object?>;
@@ -264,7 +237,9 @@ class PermissionState {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(notifications, other.notifications) && _deepEquals(exactAlarms, other.exactAlarms) && _deepEquals(ignoringBatteryOptimizations, other.ignoringBatteryOptimizations);
+    return _deepEquals(notifications, other.notifications) &&
+        _deepEquals(exactAlarms, other.exactAlarms) &&
+        _deepEquals(ignoringBatteryOptimizations, other.ignoringBatteryOptimizations);
   }
 
   @override
@@ -279,12 +254,7 @@ class PermissionState {
 
 /// A notification button tapped while Flutter may not have been running.
 class JournalEntry {
-  JournalEntry({
-    required this.id,
-    required this.alarmKey,
-    required this.action,
-    required this.actedAtMs,
-  });
+  JournalEntry({required this.id, required this.alarmKey, required this.action, required this.actedAtMs});
 
   int id;
 
@@ -296,16 +266,12 @@ class JournalEntry {
   int actedAtMs;
 
   List<Object?> _toList() {
-    return <Object?>[
-      id,
-      alarmKey,
-      action,
-      actedAtMs,
-    ];
+    return <Object?>[id, alarmKey, action, actedAtMs];
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static JournalEntry decode(Object result) {
     result as List<Object?>;
@@ -326,7 +292,10 @@ class JournalEntry {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(id, other.id) && _deepEquals(alarmKey, other.alarmKey) && _deepEquals(action, other.action) && _deepEquals(actedAtMs, other.actedAtMs);
+    return _deepEquals(id, other.id) &&
+        _deepEquals(alarmKey, other.alarmKey) &&
+        _deepEquals(action, other.action) &&
+        _deepEquals(actedAtMs, other.actedAtMs);
   }
 
   @override
@@ -341,12 +310,7 @@ class JournalEntry {
 
 /// Delivery record for metrics (D4) and the test reminder (PRM-7).
 class FireLogEntry {
-  FireLogEntry({
-    required this.alarmKey,
-    required this.scheduledAtMs,
-    required this.firedAtMs,
-    required this.outcome,
-  });
+  FireLogEntry({required this.alarmKey, required this.scheduledAtMs, required this.firedAtMs, required this.outcome});
 
   String alarmKey;
 
@@ -358,16 +322,12 @@ class FireLogEntry {
   String outcome;
 
   List<Object?> _toList() {
-    return <Object?>[
-      alarmKey,
-      scheduledAtMs,
-      firedAtMs,
-      outcome,
-    ];
+    return <Object?>[alarmKey, scheduledAtMs, firedAtMs, outcome];
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static FireLogEntry decode(Object result) {
     result as List<Object?>;
@@ -388,7 +348,10 @@ class FireLogEntry {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(alarmKey, other.alarmKey) && _deepEquals(scheduledAtMs, other.scheduledAtMs) && _deepEquals(firedAtMs, other.firedAtMs) && _deepEquals(outcome, other.outcome);
+    return _deepEquals(alarmKey, other.alarmKey) &&
+        _deepEquals(scheduledAtMs, other.scheduledAtMs) &&
+        _deepEquals(firedAtMs, other.firedAtMs) &&
+        _deepEquals(outcome, other.outcome);
   }
 
   @override
@@ -401,7 +364,6 @@ class FireLogEntry {
   }
 }
 
-
 class _PigeonCodec extends StandardMessageCodec {
   const _PigeonCodec();
   @override
@@ -409,19 +371,19 @@ class _PigeonCodec extends StandardMessageCodec {
     if (value is int) {
       buffer.putUint8(4);
       buffer.putInt64(value);
-    }    else if (value is AlarmSpec) {
+    } else if (value is AlarmSpec) {
       buffer.putUint8(129);
       writeValue(buffer, value.encode());
-    }    else if (value is RegisteredAlarm) {
+    } else if (value is RegisteredAlarm) {
       buffer.putUint8(130);
       writeValue(buffer, value.encode());
-    }    else if (value is PermissionState) {
+    } else if (value is PermissionState) {
       buffer.putUint8(131);
       writeValue(buffer, value.encode());
-    }    else if (value is JournalEntry) {
+    } else if (value is JournalEntry) {
       buffer.putUint8(132);
       writeValue(buffer, value.encode());
-    }    else if (value is FireLogEntry) {
+    } else if (value is FireLogEntry) {
       buffer.putUint8(133);
       writeValue(buffer, value.encode());
     } else {
@@ -452,18 +414,14 @@ class AlarmHostApi {
   /// Constructor for [AlarmHostApi]. The [binaryMessenger] named argument is
   /// available for dependency injection. If it is left null, the default
   /// BinaryMessenger will be used which routes to the host platform.
-  AlarmHostApi({
-      BinaryMessenger? binaryMessenger, 
-      String messageChannelSuffix = '', 
-      })
-      : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
+  AlarmHostApi({BinaryMessenger? binaryMessenger, String messageChannelSuffix = ''})
+    : pigeonVar_binaryMessenger = binaryMessenger,
+      pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
-
 
   /// Replace the registered set with [alarms] (diff by key: add, update, cancel) — SCH-4.
   Future<void> sync(List<AlarmSpec> alarms) async {
@@ -476,12 +434,7 @@ class AlarmHostApi {
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[alarms]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+    _extractReplyValueOrThrow(pigeonVar_replyList, pigeonVar_channelName, isNullValid: true);
   }
 
   /// Cancel alarms and remove their notifications — OCC-4, DAT-2.
@@ -495,16 +448,12 @@ class AlarmHostApi {
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[keys]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+    _extractReplyValueOrThrow(pigeonVar_replyList, pigeonVar_channelName, isNullValid: true);
   }
 
   Future<List<RegisteredAlarm>> registered() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.reminder_app.AlarmHostApi.registered$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.reminder_app.AlarmHostApi.registered$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -514,16 +463,16 @@ class AlarmHostApi {
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return (pigeonVar_replyValue! as List<Object?>).cast<RegisteredAlarm>();
   }
 
   Future<PermissionState> getPermissionState() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.reminder_app.AlarmHostApi.getPermissionState$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.reminder_app.AlarmHostApi.getPermissionState$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -533,16 +482,16 @@ class AlarmHostApi {
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as PermissionState;
   }
 
   Future<void> requestNotificationPermission() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.reminder_app.AlarmHostApi.requestNotificationPermission$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.reminder_app.AlarmHostApi.requestNotificationPermission$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -551,16 +500,12 @@ class AlarmHostApi {
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+    _extractReplyValueOrThrow(pigeonVar_replyList, pigeonVar_channelName, isNullValid: true);
   }
 
   Future<void> openExactAlarmSettings() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.reminder_app.AlarmHostApi.openExactAlarmSettings$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.reminder_app.AlarmHostApi.openExactAlarmSettings$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -569,16 +514,12 @@ class AlarmHostApi {
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+    _extractReplyValueOrThrow(pigeonVar_replyList, pigeonVar_channelName, isNullValid: true);
   }
 
   Future<void> openBatteryOptimizationSettings() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.reminder_app.AlarmHostApi.openBatteryOptimizationSettings$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.reminder_app.AlarmHostApi.openBatteryOptimizationSettings$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -587,16 +528,12 @@ class AlarmHostApi {
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+    _extractReplyValueOrThrow(pigeonVar_replyList, pigeonVar_channelName, isNullValid: true);
   }
 
   Future<List<JournalEntry>> readJournal() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.reminder_app.AlarmHostApi.readJournal$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.reminder_app.AlarmHostApi.readJournal$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -606,16 +543,16 @@ class AlarmHostApi {
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return (pigeonVar_replyValue! as List<Object?>).cast<JournalEntry>();
   }
 
   Future<void> markApplied(List<int> ids) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.reminder_app.AlarmHostApi.markApplied$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.reminder_app.AlarmHostApi.markApplied$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -624,16 +561,12 @@ class AlarmHostApi {
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[ids]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+    _extractReplyValueOrThrow(pigeonVar_replyList, pigeonVar_channelName, isNullValid: true);
   }
 
   Future<List<FireLogEntry>> getFireLog(int sinceMs) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.reminder_app.AlarmHostApi.getFireLog$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.reminder_app.AlarmHostApi.getFireLog$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -643,16 +576,16 @@ class AlarmHostApi {
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return (pigeonVar_replyValue! as List<Object?>).cast<FireLogEntry>();
   }
 
   Future<void> clearLogs() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.reminder_app.AlarmHostApi.clearLogs$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.reminder_app.AlarmHostApi.clearLogs$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -661,11 +594,6 @@ class AlarmHostApi {
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+    _extractReplyValueOrThrow(pigeonVar_replyList, pigeonVar_channelName, isNullValid: true);
   }
 }

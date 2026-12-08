@@ -28,8 +28,11 @@ class PlatformCalendarReader implements CalendarReader {
   @override
   Future<List<DeviceCalendar>> calendars() => _p.calendars();
   @override
-  Future<List<CalendarEvent>> events({required DateTime from, required DateTime to, required Set<String> calendarIds}) =>
-      _p.events(from: from, to: to, calendarIds: calendarIds);
+  Future<List<CalendarEvent>> events({
+    required DateTime from,
+    required DateTime to,
+    required Set<String> calendarIds,
+  }) => _p.events(from: from, to: to, calendarIds: calendarIds);
 }
 
 class CalendarService {
@@ -96,7 +99,10 @@ class CalendarService {
       if (!permission) return _set(const [], const []); // CAL-10: hidden, overlays kept
       calendars = await reader.calendars();
       final contactsOn = prefs.flag(PrefKeys.contactsImport);
-      final birthdayCals = {for (final c in calendars) if (c.isBirthdays) c.id};
+      final birthdayCals = {
+        for (final c in calendars)
+          if (c.isBirthdays) c.id,
+      };
       final ids = selected.where((id) => !(contactsOn && birthdayCals.contains(id))).toSet(); // CON-7
       final events = await reader.events(
         from: t.subtract(const Duration(days: 1)),

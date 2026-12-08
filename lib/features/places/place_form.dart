@@ -330,8 +330,10 @@ class _PlaceFormState extends ConsumerState<PlaceForm> {
                     label: place?.name ?? l10n.placeFormChoose,
                     subtitle: place == null
                         ? null
-                        : [f.distance(place.radiusMeters.toDouble()), if (place.address?.isNotEmpty ?? false) place.address!]
-                              .join(' · '),
+                        : [
+                            f.distance(place.radiusMeters.toDouble()),
+                            if (place.address?.isNotEmpty ?? false) place.address!,
+                          ].join(' · '),
                     onTap: _pickPlace,
                   ),
                 ],
@@ -375,7 +377,8 @@ class _PlaceFormState extends ConsumerState<PlaceForm> {
                       onChanged: (a) => setState(() {
                         _active = a;
                         if (a == PlaceActive.repeats && _rrule == null) {
-                          _rrule = 'FREQ=WEEKLY;BYDAY=${const ['MO', 'TU', 'WE', 'TH', 'FR', 'SA', 'SU'][_date.weekday - 1]}';
+                          _rrule =
+                              'FREQ=WEEKLY;BYDAY=${const ['MO', 'TU', 'WE', 'TH', 'FR', 'SA', 'SU'][_date.weekday - 1]}';
                         }
                       }),
                     ),
@@ -441,7 +444,9 @@ class _PlaceFormState extends ConsumerState<PlaceForm> {
                         child: Icon(AppIcons.place, size: 14, color: c.textSecondary),
                       ),
                       const SizedBox(width: Space.xs + 2),
-                      Expanded(child: Text(f.placeSummary(draft, place, today: today), style: text.bodySmall)),
+                      Expanded(
+                        child: Text(f.placeSummary(draft, place, today: today), style: text.bodySmall),
+                      ),
                     ],
                   ),
                 ),
@@ -489,7 +494,10 @@ class _HoursSheetState extends State<_HoursSheet> {
 
   Future<void> _pick(bool from) async {
     final current = from ? _from : _to;
-    final t = await showTimePicker(context: context, initialTime: TimeOfDay(hour: current.hour, minute: current.minute));
+    final t = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay(hour: current.hour, minute: current.minute),
+    );
     if (t == null || !mounted) return;
     setState(() => from ? _from = ClockTime(t.hour, t.minute) : _to = ClockTime(t.hour, t.minute));
   }
@@ -531,8 +539,20 @@ class _HoursSheetState extends State<_HoursSheet> {
             const SizedBox(height: Space.s),
             InsetGroup(
               children: [
-                FormRow(icon: AppIcons.time, color: c.accent, label: l10n.placeFormFrom, value: time(_from), onTap: () => _pick(true)),
-                FormRow(icon: AppIcons.endTime, color: c.accent, label: l10n.placeFormTo, value: time(_to), onTap: () => _pick(false)),
+                FormRow(
+                  icon: AppIcons.time,
+                  color: c.accent,
+                  label: l10n.placeFormFrom,
+                  value: time(_from),
+                  onTap: () => _pick(true),
+                ),
+                FormRow(
+                  icon: AppIcons.endTime,
+                  color: c.accent,
+                  label: l10n.placeFormTo,
+                  value: time(_to),
+                  onTap: () => _pick(false),
+                ),
               ],
             ),
           ],

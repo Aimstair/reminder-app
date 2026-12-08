@@ -1,5 +1,5 @@
 # Dev helper: detail screens (mockup 04). Needs dev/seed_home.yaml data.
-appId: app.aimstair.reminder_app
+appId: com.aimteralabs.reminderapp
 ---
 - launchApp
 - tapOn: ".*Mom's birthday.*"

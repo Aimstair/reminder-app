@@ -9,22 +9,14 @@ import 'dart:typed_data' show Float64List, Int32List, Int64List;
 import 'package:flutter/services.dart';
 import 'package:meta/meta.dart' show immutable, protected, visibleForTesting;
 
-Object? _extractReplyValueOrThrow(
-    List<Object?>? replyList,
-    String channelName, {
-    required bool isNullValid,
-}) {
+Object? _extractReplyValueOrThrow(List<Object?>? replyList, String channelName, {required bool isNullValid}) {
   if (replyList == null) {
     throw PlatformException(
       code: 'channel-error',
       message: 'Unable to establish connection on channel: "$channelName".',
     );
   } else if (replyList.length > 1) {
-    throw PlatformException(
-      code: replyList[0]! as String,
-      message: replyList[1] as String?,
-      details: replyList[2],
-    );
+    throw PlatformException(code: replyList[0]! as String, message: replyList[1] as String?, details: replyList[2]);
   } else if (!isNullValid && (replyList.isNotEmpty && replyList[0] == null)) {
     throw PlatformException(
       code: 'null-error',
@@ -33,7 +25,6 @@ Object? _extractReplyValueOrThrow(
   }
   return replyList.firstOrNull;
 }
-
 
 List<Object?> wrapResponse({Object? result, PlatformException? error, bool empty = false}) {
   if (empty) {
@@ -44,6 +35,7 @@ List<Object?> wrapResponse({Object? result, PlatformException? error, bool empty
   }
   return <Object?>[error.code, error.message, error.details];
 }
+
 bool _deepEquals(Object? a, Object? b) {
   if (identical(a, b)) {
     return true;
@@ -55,9 +47,7 @@ bool _deepEquals(Object? a, Object? b) {
     return a == b;
   }
   if (a is List && b is List) {
-    return a.length == b.length &&
-        a.indexed
-            .every(((int, dynamic) item) => _deepEquals(item.$2, b[item.$1]));
+    return a.length == b.length && a.indexed.every(((int, dynamic) item) => _deepEquals(item.$2, b[item.$1]));
   }
   if (a is Map && b is Map) {
     if (a.length != b.length) {
@@ -106,7 +96,6 @@ int _deepHash(Object? value) {
   return value.hashCode;
 }
 
-
 /// A calendar on the device (S-04 picker).
 class DeviceCalendar {
   DeviceCalendar({
@@ -130,17 +119,12 @@ class DeviceCalendar {
   bool isBirthdays;
 
   List<Object?> _toList() {
-    return <Object?>[
-      id,
-      name,
-      color,
-      accountName,
-      isBirthdays,
-    ];
+    return <Object?>[id, name, color, accountName, isBirthdays];
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static DeviceCalendar decode(Object result) {
     result as List<Object?>;
@@ -162,7 +146,11 @@ class DeviceCalendar {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(id, other.id) && _deepEquals(name, other.name) && _deepEquals(color, other.color) && _deepEquals(accountName, other.accountName) && _deepEquals(isBirthdays, other.isBirthdays);
+    return _deepEquals(id, other.id) &&
+        _deepEquals(name, other.name) &&
+        _deepEquals(color, other.color) &&
+        _deepEquals(accountName, other.accountName) &&
+        _deepEquals(isBirthdays, other.isBirthdays);
   }
 
   @override
@@ -213,22 +201,12 @@ class DeviceEvent {
   String? location;
 
   List<Object?> _toList() {
-    return <Object?>[
-      calendarId,
-      eventId,
-      title,
-      beginMs,
-      endMs,
-      allDay,
-      timeZone,
-      rrule,
-      otherAttendees,
-      location,
-    ];
+    return <Object?>[calendarId, eventId, title, beginMs, endMs, allDay, timeZone, rrule, otherAttendees, location];
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static DeviceEvent decode(Object result) {
     result as List<Object?>;
@@ -255,7 +233,16 @@ class DeviceEvent {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(calendarId, other.calendarId) && _deepEquals(eventId, other.eventId) && _deepEquals(title, other.title) && _deepEquals(beginMs, other.beginMs) && _deepEquals(endMs, other.endMs) && _deepEquals(allDay, other.allDay) && _deepEquals(timeZone, other.timeZone) && _deepEquals(rrule, other.rrule) && _deepEquals(otherAttendees, other.otherAttendees) && _deepEquals(location, other.location);
+    return _deepEquals(calendarId, other.calendarId) &&
+        _deepEquals(eventId, other.eventId) &&
+        _deepEquals(title, other.title) &&
+        _deepEquals(beginMs, other.beginMs) &&
+        _deepEquals(endMs, other.endMs) &&
+        _deepEquals(allDay, other.allDay) &&
+        _deepEquals(timeZone, other.timeZone) &&
+        _deepEquals(rrule, other.rrule) &&
+        _deepEquals(otherAttendees, other.otherAttendees) &&
+        _deepEquals(location, other.location);
   }
 
   @override
@@ -270,12 +257,7 @@ class DeviceEvent {
 
 /// ATT-3: a file the user picked, copied into app storage.
 class PickedFile {
-  PickedFile({
-    required this.path,
-    required this.name,
-    required this.size,
-    this.mime,
-  });
+  PickedFile({required this.path, required this.name, required this.size, this.mime});
 
   String path;
 
@@ -286,16 +268,12 @@ class PickedFile {
   String? mime;
 
   List<Object?> _toList() {
-    return <Object?>[
-      path,
-      name,
-      size,
-      mime,
-    ];
+    return <Object?>[path, name, size, mime];
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static PickedFile decode(Object result) {
     result as List<Object?>;
@@ -316,7 +294,10 @@ class PickedFile {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(path, other.path) && _deepEquals(name, other.name) && _deepEquals(size, other.size) && _deepEquals(mime, other.mime);
+    return _deepEquals(path, other.path) &&
+        _deepEquals(name, other.name) &&
+        _deepEquals(size, other.size) &&
+        _deepEquals(mime, other.mime);
   }
 
   @override
@@ -329,7 +310,6 @@ class PickedFile {
   }
 }
 
-
 class _PigeonCodec extends StandardMessageCodec {
   const _PigeonCodec();
   @override
@@ -337,13 +317,13 @@ class _PigeonCodec extends StandardMessageCodec {
     if (value is int) {
       buffer.putUint8(4);
       buffer.putInt64(value);
-    }    else if (value is DeviceCalendar) {
+    } else if (value is DeviceCalendar) {
       buffer.putUint8(129);
       writeValue(buffer, value.encode());
-    }    else if (value is DeviceEvent) {
+    } else if (value is DeviceEvent) {
       buffer.putUint8(130);
       writeValue(buffer, value.encode());
-    }    else if (value is PickedFile) {
+    } else if (value is PickedFile) {
       buffer.putUint8(131);
       writeValue(buffer, value.encode());
     } else {
@@ -370,21 +350,18 @@ class PlatformHostApi {
   /// Constructor for [PlatformHostApi]. The [binaryMessenger] named argument is
   /// available for dependency injection. If it is left null, the default
   /// BinaryMessenger will be used which routes to the host platform.
-  PlatformHostApi({
-      BinaryMessenger? binaryMessenger, 
-      String messageChannelSuffix = '', 
-      })
-      : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
+  PlatformHostApi({BinaryMessenger? binaryMessenger, String messageChannelSuffix = ''})
+    : pigeonVar_binaryMessenger = binaryMessenger,
+      pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
-
   Future<bool> hasCalendarPermission() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.reminder_app.PlatformHostApi.hasCalendarPermission$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.reminder_app.PlatformHostApi.hasCalendarPermission$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -394,16 +371,16 @@ class PlatformHostApi {
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as bool;
   }
 
   Future<bool> requestCalendarPermission() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.reminder_app.PlatformHostApi.requestCalendarPermission$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.reminder_app.PlatformHostApi.requestCalendarPermission$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -413,16 +390,16 @@ class PlatformHostApi {
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as bool;
   }
 
   Future<List<DeviceCalendar>> readCalendars() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.reminder_app.PlatformHostApi.readCalendars$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.reminder_app.PlatformHostApi.readCalendars$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -432,16 +409,16 @@ class PlatformHostApi {
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return (pigeonVar_replyValue! as List<Object?>).cast<DeviceCalendar>();
   }
 
   Future<List<DeviceEvent>> readEvents(int fromMs, int toMs, List<String> calendarIds) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.reminder_app.PlatformHostApi.readEvents$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.reminder_app.PlatformHostApi.readEvents$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -451,17 +428,17 @@ class PlatformHostApi {
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return (pigeonVar_replyValue! as List<Object?>).cast<DeviceEvent>();
   }
 
   /// S-63: pending shared text, returned once.
   Future<String?> takeSharedText() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.reminder_app.PlatformHostApi.takeSharedText$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.reminder_app.PlatformHostApi.takeSharedText$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -471,17 +448,17 @@ class PlatformHostApi {
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue as String?;
   }
 
   /// Pending launch action, returned once: `capture` or `open:<alarmKey>`.
   Future<String?> takeLaunchAction() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.reminder_app.PlatformHostApi.takeLaunchAction$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.reminder_app.PlatformHostApi.takeLaunchAction$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -491,17 +468,17 @@ class PlatformHostApi {
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue as String?;
   }
 
   /// DAT-5: save a backup through the system file picker; null if cancelled.
   Future<String?> saveBackup(String fileName, String json) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.reminder_app.PlatformHostApi.saveBackup$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.reminder_app.PlatformHostApi.saveBackup$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -511,17 +488,17 @@ class PlatformHostApi {
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue as String?;
   }
 
   /// DAT-5: pick a backup file and return its text; null if cancelled.
   Future<String?> openBackup() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.reminder_app.PlatformHostApi.openBackup$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.reminder_app.PlatformHostApi.openBackup$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -531,17 +508,17 @@ class PlatformHostApi {
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue as String?;
   }
 
   /// S-61: JSON `{"items":[{"title","when"}],"empty":"…"}` for the home-screen widget.
   Future<void> updateWidget(String json) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.reminder_app.PlatformHostApi.updateWidget$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.reminder_app.PlatformHostApi.updateWidget$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -550,17 +527,13 @@ class PlatformHostApi {
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[json]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+    _extractReplyValueOrThrow(pigeonVar_replyList, pigeonVar_channelName, isNullValid: true);
   }
 
   /// PRM-4: Build.MANUFACTURER for the battery tip.
   Future<String> deviceBrand() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.reminder_app.PlatformHostApi.deviceBrand$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.reminder_app.PlatformHostApi.deviceBrand$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -570,17 +543,17 @@ class PlatformHostApi {
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as String;
   }
 
   /// S-58 feedback email footer: "samsung SM-A736B · Android 15 (API 35)". Device info only.
   Future<String> deviceInfo() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.reminder_app.PlatformHostApi.deviceInfo$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.reminder_app.PlatformHostApi.deviceInfo$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -590,17 +563,17 @@ class PlatformHostApi {
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as String;
   }
 
   /// ATT-3: pick any file and copy it into app storage; null if cancelled.
   Future<PickedFile?> pickAttachment() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.reminder_app.PlatformHostApi.pickAttachment$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.reminder_app.PlatformHostApi.pickAttachment$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -610,17 +583,17 @@ class PlatformHostApi {
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue as PickedFile?;
   }
 
   /// ATT-4: open a stored file in another app; false when no app can open it or it's gone.
   Future<bool> openAttachment(String path, String? mime) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.reminder_app.PlatformHostApi.openAttachment$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.reminder_app.PlatformHostApi.openAttachment$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -630,17 +603,17 @@ class PlatformHostApi {
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as bool;
   }
 
   /// ATT-6: remove a stored file (attachment removed in the editor).
   Future<void> deleteAttachment(String path) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.reminder_app.PlatformHostApi.deleteAttachment$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.reminder_app.PlatformHostApi.deleteAttachment$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -649,17 +622,13 @@ class PlatformHostApi {
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[path]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+    _extractReplyValueOrThrow(pigeonVar_replyList, pigeonVar_channelName, isNullValid: true);
   }
 
   /// Opens the system share sheet with [text] (All clear "share", mockup 10). Only what the user sees.
   Future<void> shareText(String text) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.reminder_app.PlatformHostApi.shareText$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.reminder_app.PlatformHostApi.shareText$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -668,12 +637,7 @@ class PlatformHostApi {
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[text]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+    _extractReplyValueOrThrow(pigeonVar_replyList, pigeonVar_channelName, isNullValid: true);
   }
 }
 
@@ -684,16 +648,14 @@ abstract class PlatformFlutterApi {
 
   void onLaunchAction(String action);
 
-  static void setUp(PlatformFlutterApi? api, {
-    BinaryMessenger? binaryMessenger, 
-    String messageChannelSuffix = '',
-  }) 
-{
+  static void setUp(PlatformFlutterApi? api, {BinaryMessenger? binaryMessenger, String messageChannelSuffix = ''}) {
     messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.reminder_app.PlatformFlutterApi.onSharedText$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.reminder_app.PlatformFlutterApi.onSharedText$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
@@ -705,16 +667,20 @@ abstract class PlatformFlutterApi {
             return wrapResponse(empty: true);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }
     }
     {
       final pigeonVar_channel = BasicMessageChannel<Object?>(
-          'dev.flutter.pigeon.reminder_app.PlatformFlutterApi.onLaunchAction$messageChannelSuffix', pigeonChannelCodec,
-          binaryMessenger: binaryMessenger);
+        'dev.flutter.pigeon.reminder_app.PlatformFlutterApi.onLaunchAction$messageChannelSuffix',
+        pigeonChannelCodec,
+        binaryMessenger: binaryMessenger,
+      );
       if (api == null) {
         pigeonVar_channel.setMessageHandler(null);
       } else {
@@ -726,8 +692,10 @@ abstract class PlatformFlutterApi {
             return wrapResponse(empty: true);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
-          }          catch (e) {
-            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          } catch (e) {
+            return wrapResponse(
+              error: PlatformException(code: 'error', message: e.toString()),
+            );
           }
         });
       }

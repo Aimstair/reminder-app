@@ -1,14 +1,17 @@
 /// S-19 Places (mockup 11/15, DS17): a map with every place's pin and radius circle, filter chips, and a
 /// draggable sheet listing place reminders by place, nearest first. Place reminders are created only
-/// here (LOC-3): [+] or a long-press on the map → place picker (S-24) → form (S-25).
+/// here (LOC-3): [+] → place picker (S-24) → form (S-25). Search or a tap on the map drops a draggable
+/// search pin, and [+] then starts the picker there.
 library;
 
 import 'dart:async';
+import 'dart:math' as math;
+import 'dart:math' show Point;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:maplibre_gl/maplibre_gl.dart';
 import 'package:reminder_core/reminder_core.dart';
 
 import '../../app/providers.dart';
@@ -36,14 +39,26 @@ class PlacesPage extends ConsumerStatefulWidget {
 }
 
 class _PlacesPageState extends ConsumerState<PlacesPage> with WidgetsBindingObserver {
-  GoogleMapController? _map;
+  MapLibreMapController? _map;
+  PlaceMapLayers? _layers;
   final _sheet = DraggableScrollableController();
   final _headerKeys = <String, GlobalKey>{};
   var _filter = _Filter.all;
   GeoPoint? _here;
-  Set<Marker> _markers = {};
   Object? _markerInput;
   var _fitted = false;
+  // The map shows between the search bar and the sheet; camera moves are padded to that area.
+  var _padTop = 0.0;
+  var _padBottom = 0.0;
+  LatLng? _dragGrip; // pin tip minus finger at drag start: the finger holds the pin's head, not its tip
+  final _query = TextEditingController();
+  final _queryFocus = FocusNode();
+  Timer? _debounce;
+  var _found = <FoundPlace>[];
+  var _searching = false;
+  var _offline = false;
+  var _showResults = false;
+  FoundPlace? _hit; // the address picked in the search field, waiting for "Add a place here"
 
   @override
   void initState() {
@@ -56,6 +71,9 @@ class _PlacesPageState extends ConsumerState<PlacesPage> with WidgetsBindingObse
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _sheet.dispose();
+    _query.dispose();
+    _queryFocus.dispose();
+    _debounce?.cancel();
     super.dispose();
   }
 
@@ -108,45 +126,83 @@ class _PlacesPageState extends ConsumerState<PlacesPage> with WidgetsBindingObse
     for (final r in reminders) {
       if (keep(r)) (byPlace[r.place!.placeId] ??= []).add(r);
     }
-    double? away(Place p) => _here == null ? null : metersBetween(_here!.latitude, _here!.longitude, p.latitude, p.longitude);
-    final shown = [
-      for (final p in places)
-        if (_filter == _Filter.all || byPlace.containsKey(p.id)) p,
-    ]..sort((a, b) => (away(a) ?? 0).compareTo(away(b) ?? 0) != 0 ? (away(a) ?? 0).compareTo(away(b) ?? 0) : a.name.compareTo(b.name));
+    double? away(Place p) =>
+        _here == null ? null : metersBetween(_here!.latitude, _here!.longitude, p.latitude, p.longitude);
+    final shown =
+        [
+          for (final p in places)
+            if (_filter == _Filter.all || byPlace.containsKey(p.id)) p,
+        ]..sort(
+          (a, b) => (away(a) ?? 0).compareTo(away(b) ?? 0) != 0
+              ? (away(a) ?? 0).compareTo(away(b) ?? 0)
+              : a.name.compareTo(b.name),
+        );
 
+    _padTop = MediaQuery.paddingOf(context).top + 120;
+    _padBottom = MediaQuery.sizeOf(context).height * 0.5 + Space.l;
     _updateMarkers(shown, byPlace, activeNow, c, status.ready);
     final count = byPlace.values.fold<int>(0, (n, l) => n + l.length);
     final top = MediaQuery.paddingOf(context).top;
 
     return Scaffold(
       backgroundColor: c.bgGrouped,
+      resizeToAvoidBottomInset: false, // the keyboard covers the sheet; the map and search bar stay put
       body: LayoutBuilder(
         builder: (context, box) {
           return Stack(
             children: [
               Positioned.fill(
-                child: GoogleMap(
+                child: MapLibreMap(
                   initialCameraPosition: _initialCamera(places),
-                  style: mapStyleFor(context),
-                  circles: {
-                    for (final p in shown)
-                      placeCircle(p, c.place(p.color), faded: (byPlace[p.id] ?? const []).every((r) => r.place!.paused)),
-                  },
-                  markers: _markers,
+                  styleString: mapStyleFor(context),
+                  foregroundLoadColor: mapGroundFor(context),
                   myLocationEnabled: status.foreground,
-                  myLocationButtonEnabled: false,
-                  zoomControlsEnabled: false,
-                  mapToolbarEnabled: false,
                   compassEnabled: false,
-                  padding: EdgeInsets.only(top: top + 110, bottom: box.maxHeight * 0.42),
+                  rotateGesturesEnabled: false,
+                  tiltGesturesEnabled: false,
+                  trackCameraPosition: true, // search is biased to what the map shows
+                  // The ⓘ credit (OpenStreetMap) sits under the filter chips, clear of the sheet.
+                  attributionButtonPosition: AttributionButtonPosition.topRight,
+                  attributionButtonMargins: Point(Space.l, top + 116),
                   onMapCreated: (m) {
                     _map = m;
-                    _fit(places);
+                    m.onFeatureTapped.add((_, _, id, layerId, _) {
+                      if (layerId == PlaceMapLayers.pinLayer) _focus(id);
+                    });
+                    m.onFeatureDrag.add((_, origin, current, _, _, annotation, type) {
+                      final hit = _layers?.hit;
+                      if (hit == null || annotation != hit) return;
+                      if (type == DragEventType.start) {
+                        final tip = hit.options.geometry!;
+                        _dragGrip = LatLng(tip.latitude - origin.latitude, tip.longitude - origin.longitude);
+                      } else if (type == DragEventType.end) {
+                        final grip = _dragGrip ?? const LatLng(0, 0);
+                        unawaited(
+                          _dropped(LatLng(current.latitude + grip.latitude, current.longitude + grip.longitude)),
+                        );
+                        _dragGrip = null;
+                      }
+                    });
                   },
-                  onLongPress: (at) => _add(at: at),
+                  onStyleLoadedCallback: () async {
+                    final layers = PlaceMapLayers(
+                      _map!,
+                      dpr: MediaQuery.devicePixelRatioOf(context),
+                      success: c.success,
+                      hitColor: c.place(PlaceColor.red),
+                    );
+                    await layers.install();
+                    if (_hit case final h?) await layers.showHit(LatLng(h.latitude, h.longitude));
+                    _layers = layers;
+                    _markerInput = null; // push pins into the fresh style
+                    if (mounted) setState(() {});
+                  },
+                  // Tap drops or moves the search pin. No long-press: holding the pin before dragging
+                  // it would fire one and make the pin jump under the finger.
+                  onMapClick: (_, at) => _tapped(at),
                 ),
               ),
-              // Top chrome: back · Places · search, then filter chips (mockup 11).
+              // Top chrome: back · search field, then filter chips (mockup 11; search field per S-19).
               Positioned(
                 left: Space.l,
                 right: Space.l,
@@ -158,46 +214,45 @@ class _PlacesPageState extends ConsumerState<PlacesPage> with WidgetsBindingObse
                       tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                       onTap: () => context.pop(),
                     ),
-                    const Spacer(),
-                    _TitlePill(title: l10n.placesTitle),
-                    const Spacer(),
-                    _CircleButton(icon: AppIcons.search, tooltip: l10n.topSearch, onTap: () => context.push('/search')),
+                    const SizedBox(width: Space.m - 2),
+                    Expanded(child: _searchField(l10n, c)),
                   ],
                 ),
               ),
-              Positioned(
-                left: 0,
-                right: 0,
-                top: top + Space.m + 56,
-                child: SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.symmetric(horizontal: Space.l),
-                  child: Row(
-                    children: [
-                      _FilterChip(
-                        label: l10n.placesFilterAll,
-                        count: reminders.length,
-                        on: _filter == _Filter.all,
-                        onTap: () => setState(() => _filter = _Filter.all),
-                      ),
-                      const SizedBox(width: Space.s),
-                      _FilterChip(
-                        label: l10n.placesFilterActive,
-                        dot: c.success,
-                        on: _filter == _Filter.active,
-                        onTap: () => setState(() => _filter = _Filter.active),
-                      ),
-                      const SizedBox(width: Space.s),
-                      _FilterChip(
-                        label: l10n.placesFilterPaused,
-                        icon: AppIcons.pause,
-                        on: _filter == _Filter.paused,
-                        onTap: () => setState(() => _filter = _Filter.paused),
-                      ),
-                    ],
+              if (!_showResults || _query.text.trim().isEmpty) // results cover the chips
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  top: top + Space.m + 56,
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    padding: const EdgeInsets.symmetric(horizontal: Space.l),
+                    child: Row(
+                      children: [
+                        _FilterChip(
+                          label: l10n.placesFilterAll,
+                          count: reminders.length,
+                          on: _filter == _Filter.all,
+                          onTap: () => setState(() => _filter = _Filter.all),
+                        ),
+                        const SizedBox(width: Space.s),
+                        _FilterChip(
+                          label: l10n.placesFilterActive,
+                          dot: c.success,
+                          on: _filter == _Filter.active,
+                          onTap: () => setState(() => _filter = _Filter.active),
+                        ),
+                        const SizedBox(width: Space.s),
+                        _FilterChip(
+                          label: l10n.placesFilterPaused,
+                          icon: AppIcons.pause,
+                          on: _filter == _Filter.paused,
+                          onTap: () => setState(() => _filter = _Filter.paused),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
               DraggableScrollableSheet(
                 controller: _sheet,
                 initialChildSize: places.isEmpty ? 0.42 : 0.5,
@@ -215,7 +270,7 @@ class _PlacesPageState extends ConsumerState<PlacesPage> with WidgetsBindingObse
                         compact: true,
                         mood: BellMood.calm,
                         action: l10n.placesEmptyButton,
-                        onAction: _add,
+                        onAction: () => _add(found: _hit),
                       )
                     else ...[
                       Padding(
@@ -259,13 +314,21 @@ class _PlacesPageState extends ConsumerState<PlacesPage> with WidgetsBindingObse
                   ],
                 ),
               ),
+              // Results over the chips and the map (painted last so the sheet can't cover them).
+              if (_showResults && _query.text.trim().isNotEmpty)
+                Positioned(
+                  left: Space.l,
+                  right: Space.l,
+                  top: top + Space.m + 56,
+                  child: _resultsCard(l10n, c, places),
+                ),
             ],
           );
         },
       ),
       floatingActionButton: FloatingActionButton(
         tooltip: l10n.placesEmptyButton,
-        onPressed: _add,
+        onPressed: () => _add(found: _hit), // with a search pin on the map, start from it
         child: const Icon(AppIcons.add, size: 30),
       ),
     );
@@ -309,9 +372,11 @@ class _PlacesPageState extends ConsumerState<PlacesPage> with WidgetsBindingObse
   }
 
   CameraPosition _initialCamera(List<Place> places) {
-    if (places.isNotEmpty) return CameraPosition(target: LatLng(places.first.latitude, places.first.longitude), zoom: 13);
-    if (_here != null) return CameraPosition(target: LatLng(_here!.latitude, _here!.longitude), zoom: 14);
-    return const CameraPosition(target: LatLng(20, 0), zoom: 1.5);
+    if (places.isNotEmpty) {
+      return CameraPosition(target: LatLng(places.first.latitude, places.first.longitude), zoom: 12);
+    }
+    if (_here != null) return CameraPosition(target: LatLng(_here!.latitude, _here!.longitude), zoom: 13);
+    return const CameraPosition(target: LatLng(20, 0), zoom: 0.5);
   }
 
   /// Fit every place once the map is ready (and once more when the first location arrives).
@@ -325,7 +390,7 @@ class _PlacesPageState extends ConsumerState<PlacesPage> with WidgetsBindingObse
     if (points.isEmpty) return;
     _fitted = true;
     if (points.length == 1) {
-      unawaited(m.moveCamera(CameraUpdate.newLatLngZoom(points.single, 15)));
+      unawaited(m.moveCamera(_frame(points.single, 600)));
       return;
     }
     double minLat = 90, maxLat = -90, minLng = 180, maxLng = -180;
@@ -335,17 +400,26 @@ class _PlacesPageState extends ConsumerState<PlacesPage> with WidgetsBindingObse
       if (p.longitude < minLng) minLng = p.longitude;
       if (p.longitude > maxLng) maxLng = p.longitude;
     }
-    unawaited(
-      m.moveCamera(
-        CameraUpdate.newLatLngBounds(
-          LatLngBounds(southwest: LatLng(minLat, minLng), northeast: LatLng(maxLat, maxLng)),
-          64,
-        ),
-      ),
-    );
+    unawaited(m.moveCamera(_bounds(LatLng(minLat, minLng), LatLng(maxLat, maxLng))));
   }
 
-  /// Pins are bitmaps; rebuild them only when what they show changes.
+  /// [at] with [meters] all around it, framed in the visible map between the search bar and the sheet.
+  /// (A plain "this point at this zoom" move centers on the whole view, half of it under the sheet.)
+  CameraUpdate _frame(LatLng at, double meters) {
+    final dLat = meters / 110540;
+    final dLng = meters / (111320 * math.cos(at.latitude * math.pi / 180));
+    return _bounds(LatLng(at.latitude - dLat, at.longitude - dLng), LatLng(at.latitude + dLat, at.longitude + dLng));
+  }
+
+  CameraUpdate _bounds(LatLng sw, LatLng ne) => CameraUpdate.newLatLngBounds(
+    LatLngBounds(southwest: sw, northeast: ne),
+    left: Space.xxxl,
+    right: Space.xxxl,
+    top: _padTop,
+    bottom: _padBottom,
+  );
+
+  /// Pins and circles are map layers; push them only when what they show changes.
   void _updateMarkers(
     List<Place> places,
     Map<String, List<Reminder>> byPlace,
@@ -353,52 +427,262 @@ class _PlacesPageState extends ConsumerState<PlacesPage> with WidgetsBindingObse
     AppColors c,
     bool ready,
   ) {
-    final styles = {
+    final layers = _layers;
+    if (layers == null) return;
+    final shown = <MapPlace>[
       for (final p in places)
-        p: PinStyle(
-          color: c.place(p.color),
-          icon: p.icon,
-          count: (byPlace[p.id] ?? const []).length,
-          live: ready && (byPlace[p.id] ?? const []).any(activeNow),
-          faded: (byPlace[p.id] ?? const []).isNotEmpty && byPlace[p.id]!.every((r) => r.place!.paused),
+        (
+          place: p,
+          pin: PinStyle(
+            color: c.place(p.color),
+            icon: p.icon,
+            count: (byPlace[p.id] ?? const []).length,
+            live: ready && (byPlace[p.id] ?? const []).any(activeNow),
+            faded: (byPlace[p.id] ?? const []).isNotEmpty && byPlace[p.id]!.every((r) => r.place!.paused),
+          ),
+          faded: (byPlace[p.id] ?? const []).every((r) => r.place!.paused),
         ),
-    };
-    final input = [for (final e in styles.entries) (e.key.id, e.key.latitude, e.key.longitude, e.value)];
+    ];
+    final input = [
+      for (final s in shown) (s.place.id, s.place.latitude, s.place.longitude, s.place.radiusMeters, s.pin, s.faded),
+    ];
     if (_markerInput.toString() == input.toString()) return;
     _markerInput = input;
-    final dpr = MediaQuery.devicePixelRatioOf(context);
     unawaited(() async {
-      final markers = <Marker>{};
-      for (final e in styles.entries) {
-        final p = e.key;
-        markers.add(
-          Marker(
-            markerId: MarkerId(p.id),
-            position: LatLng(p.latitude, p.longitude),
-            icon: await placePinBitmap(e.value, dpr, c.success),
-            anchor: const Offset(0.5, 0.5),
-            consumeTapEvents: true,
-            onTap: () => _focus(p),
-          ),
-        );
-      }
-      if (mounted) setState(() => _markers = markers);
+      await layers.show(shown);
       _fit(places);
     }());
   }
 
   /// Pin tap: camera to the place, sheet scrolls to its group (S-19).
-  void _focus(Place p) {
-    unawaited(_map?.animateCamera(CameraUpdate.newLatLngZoom(LatLng(p.latitude, p.longitude), 15)));
+  void _focus(String placeId) {
+    final p = (ref.read(placesProvider).value ?? const <Place>[]).where((p) => p.id == placeId).firstOrNull;
+    if (p == null) return;
+    unawaited(_map?.animateCamera(_frame(LatLng(p.latitude, p.longitude), p.radiusMeters * 2.5)));
     final ctx = _headerKeys[p.id]?.currentContext;
     if (ctx != null) unawaited(Scrollable.ensureVisible(ctx, duration: Motion.standard, curve: Motion.spring));
   }
 
   /// [+] / long-press: pick a place, then fill in the reminder (S-24 → S-25).
-  Future<void> _add({LatLng? at}) async {
-    final place = await pickPlace(context, at: at == null ? null : (latitude: at.latitude, longitude: at.longitude));
+  Future<void> _add({LatLng? at, FoundPlace? found}) async {
+    final place = await pickPlace(
+      context,
+      at: at == null ? null : (latitude: at.latitude, longitude: at.longitude),
+      found: found,
+    );
     if (place == null || !mounted) return;
+    if (found != null) _clearSearch();
     await showPlaceForm(context, place: place);
+  }
+
+  /// The search pin was dropped or dragged here: name and address follow the new spot.
+  /// A tap on the map: first closes the search; otherwise drops (or moves) the search pin there.
+  void _tapped(LatLng at) {
+    if (_showResults || _queryFocus.hasFocus) {
+      _queryFocus.unfocus();
+      setState(() => _showResults = false);
+      return;
+    }
+    unawaited(_layers?.showHit(at));
+    unawaited(_dropped(at));
+  }
+
+  Future<void> _dropped(LatLng at) async {
+    final l10n = AppLocalizations.of(context);
+    setState(
+      () => _hit = FoundPlace(name: _hit?.name ?? '', address: '', latitude: at.latitude, longitude: at.longitude),
+    );
+    final found = await ref.read(servicesProvider).places.gateway.reverseGeocode(at.latitude, at.longitude);
+    if (!mounted || _hit == null) return;
+    setState(() {
+      _hit = FoundPlace(
+        name: found?.name ?? l10n.pickerDefaultName,
+        address: found?.address ?? '',
+        latitude: at.latitude,
+        longitude: at.longitude,
+      );
+      _query.text = _hit!.name;
+    });
+  }
+
+  Widget _searchField(AppLocalizations l10n, AppColors c) => Container(
+    height: 48,
+    decoration: BoxDecoration(
+      color: c.surface,
+      borderRadius: BorderRadius.circular(24),
+      boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.12), blurRadius: 10, offset: const Offset(0, 2))],
+    ),
+    child: Row(
+      children: [
+        const SizedBox(width: Space.l),
+        Icon(AppIcons.search, size: 18, color: c.textSecondary),
+        const SizedBox(width: Space.s),
+        Expanded(
+          child: TextField(
+            controller: _query,
+            focusNode: _queryFocus,
+            textInputAction: TextInputAction.search,
+            decoration: InputDecoration(
+              hintText: l10n.placesSearchHint,
+              border: InputBorder.none,
+              enabledBorder: InputBorder.none,
+              focusedBorder: InputBorder.none,
+              filled: false,
+              isDense: true,
+            ),
+            onTap: () => setState(() => _showResults = true),
+            onChanged: _onQuery,
+            onSubmitted: _runSearch,
+          ),
+        ),
+        if (_searching)
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: Space.m),
+            child: SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)),
+          )
+        else if (_query.text.isNotEmpty)
+          IconButton(
+            tooltip: MaterialLocalizations.of(context).deleteButtonTooltip,
+            icon: Icon(AppIcons.close, size: 16, color: c.textSecondary),
+            onPressed: _clearSearch,
+          ),
+      ],
+    ),
+  );
+
+  /// Saved places first (name or address match), then Geocoder results near the map view.
+  Widget _resultsCard(AppLocalizations l10n, AppColors c, List<Place> places) {
+    final q = _query.text.trim().toLowerCase();
+    final saved = [
+      for (final p in places)
+        if (p.name.toLowerCase().contains(q) || (p.address ?? '').toLowerCase().contains(q)) p,
+    ].take(5);
+    final rows = <Widget>[
+      for (final p in saved)
+        FormRow(
+          icon: placeIcon(p.icon, solid: true),
+          color: c.place(p.color),
+          label: p.name,
+          subtitle: p.address,
+          onTap: () => unawaited(_pickSaved(p)),
+        ),
+      for (final r in _found)
+        FormRow(
+          icon: placeIcon(guessPlaceIcon(r.name), solid: true),
+          color: c.memorial,
+          label: r.name,
+          subtitle: r.address,
+          onTap: () => unawaited(_pickFound(r)),
+        ),
+    ];
+    return Padding(
+      padding: const EdgeInsets.only(top: Space.s),
+      child: Material(
+        color: c.surface,
+        borderRadius: BorderRadius.circular(Radii.row),
+        clipBehavior: Clip.antiAlias,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.4),
+          child: rows.isEmpty
+              ? Padding(
+                  padding: const EdgeInsets.all(Space.l),
+                  child: Text(
+                    _searching
+                        ? ''
+                        : (_offline ? l10n.errorPlaceSearchOffline : l10n.pickerNoResults(_query.text.trim())),
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  ),
+                )
+              : ListView.separated(
+                  shrinkWrap: true,
+                  padding: EdgeInsets.zero,
+                  itemCount: rows.length,
+                  separatorBuilder: (_, _) => const Divider(indent: 56),
+                  itemBuilder: (_, n) => rows[n],
+                ),
+        ),
+      ),
+    );
+  }
+
+  void _onQuery(String q) {
+    _debounce?.cancel();
+    setState(() {
+      _showResults = true;
+      if (q.trim().isEmpty) _found = [];
+    });
+    if (q.trim().isNotEmpty) _debounce = Timer(const Duration(milliseconds: 400), () => _runSearch(q));
+  }
+
+  Future<void> _runSearch(String q) async {
+    if (q.trim().isEmpty) return;
+    setState(() => _searching = true);
+    final at = _map?.cameraPosition?.target;
+    List<FoundPlace> found;
+    try {
+      found = await ref
+          .read(servicesProvider)
+          .places
+          .gateway
+          .search(q, near: at == null ? null : (latitude: at.latitude, longitude: at.longitude));
+      _offline = false;
+    } catch (_) {
+      found = const [];
+      _offline = true;
+    }
+    if (!mounted) return;
+    setState(() {
+      _searching = false;
+      if (q == _query.text) _found = found; // an older query finishing late doesn't win
+    });
+  }
+
+  /// A saved place: same as tapping its pin.
+  Future<void> _pickSaved(Place p) async {
+    _queryFocus.unfocus();
+    setState(() {
+      _showResults = false;
+      _query.text = p.name;
+      _hit = null;
+    });
+    unawaited(_layers?.showHit(null));
+    await _keyboardGone();
+    if (mounted) _focus(p.id);
+  }
+
+  /// Closing the keyboard resizes the window, and MapLibre cancels a camera move when its view
+  /// resizes: wait for the keyboard to finish closing before flying (up to ~0.6 s).
+  Future<void> _keyboardGone() async {
+    for (var i = 0; i < 12 && mounted && MediaQuery.viewInsetsOf(context).bottom > 0; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+    }
+  }
+
+  /// An address: drop the search pin there and fly to it.
+  Future<void> _pickFound(FoundPlace r) async {
+    _queryFocus.unfocus();
+    setState(() {
+      _showResults = false;
+      _query.text = r.name;
+      _hit = r;
+    });
+    await _layers?.showHit(LatLng(r.latitude, r.longitude));
+    await _keyboardGone();
+    if (!mounted) return;
+    await _map?.animateCamera(_frame(LatLng(r.latitude, r.longitude), 300));
+  }
+
+  void _clearSearch() {
+    _debounce?.cancel();
+    _queryFocus.unfocus();
+    setState(() {
+      _query.clear();
+      _found = [];
+      _showResults = false;
+      _searching = false;
+      _hit = null;
+    });
+    unawaited(_layers?.showHit(null));
   }
 
   /// Group header tap → Edit place / Delete place (LOC-2).
@@ -485,14 +769,19 @@ class _Sheet extends StatelessWidget {
       decoration: BoxDecoration(
         color: c.bgGrouped,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(Radii.sheet)),
-        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.10), blurRadius: 20, offset: const Offset(0, -4))],
+        boxShadow: [
+          BoxShadow(color: Colors.black.withValues(alpha: 0.10), blurRadius: 20, offset: const Offset(0, -4)),
+        ],
       ),
       child: ClipRRect(
         borderRadius: const BorderRadius.vertical(top: Radius.circular(Radii.sheet)),
         child: ListView(
           controller: scroll,
           padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),
-          children: [const Center(child: SheetGrabber()), ...children],
+          children: [
+            const Center(child: SheetGrabber()),
+            ...children,
+          ],
         ),
       ),
     );
@@ -502,7 +791,13 @@ class _Sheet extends StatelessWidget {
 /// Group header outside the card, like "Today 4" on Schedule (mockup 02): small solid tile, name,
 /// count badge, distance on the right.
 class _PlaceHeader extends StatelessWidget {
-  const _PlaceHeader({super.key, required this.place, required this.count, required this.distance, required this.onTap});
+  const _PlaceHeader({
+    super.key,
+    required this.place,
+    required this.count,
+    required this.distance,
+    required this.onTap,
+  });
   final Place place;
   final int count;
   final String? distance;
@@ -523,7 +818,9 @@ class _PlaceHeader extends StatelessWidget {
             children: [
               IconTile(icon: placeIcon(place.icon, solid: true), color: c.place(place.color), size: 28, filled: true),
               const SizedBox(width: Space.m - 2),
-              Flexible(child: Text(place.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: text.titleMedium)),
+              Flexible(
+                child: Text(place.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: text.titleMedium),
+              ),
               if (count > 0) ...[
                 const SizedBox(width: Space.s),
                 Container(
@@ -623,7 +920,11 @@ class _PlaceReminderRow extends StatelessWidget {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Container(width: 7, height: 7, decoration: BoxDecoration(color: c.success, shape: BoxShape.circle)),
+                        Container(
+                          width: 7,
+                          height: 7,
+                          decoration: BoxDecoration(color: c.success, shape: BoxShape.circle),
+                        ),
                         const SizedBox(width: 5),
                         Text(
                           l10n.placeStatusActive,
@@ -660,37 +961,12 @@ class _CircleButton extends StatelessWidget {
           decoration: BoxDecoration(
             color: c.surface,
             shape: BoxShape.circle,
-            boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.12), blurRadius: 10, offset: const Offset(0, 2))],
+            boxShadow: [
+              BoxShadow(color: Colors.black.withValues(alpha: 0.12), blurRadius: 10, offset: const Offset(0, 2)),
+            ],
           ),
           child: Icon(icon, size: 22, color: c.textPrimary),
         ),
-      ),
-    );
-  }
-}
-
-class _TitlePill extends StatelessWidget {
-  const _TitlePill({required this.title});
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = AppColors.of(context);
-    return Container(
-      height: 44,
-      padding: const EdgeInsets.symmetric(horizontal: Space.xl),
-      decoration: BoxDecoration(
-        color: c.surface,
-        borderRadius: BorderRadius.circular(22),
-        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.12), blurRadius: 10, offset: const Offset(0, 2))],
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(AppIcons.place, size: 20, color: c.memorial),
-          const SizedBox(width: Space.s),
-          Text(title, style: Theme.of(context).textTheme.titleMedium),
-        ],
       ),
     );
   }
@@ -720,17 +996,26 @@ class _FilterChip extends StatelessWidget {
         decoration: BoxDecoration(
           color: on ? c.textPrimary : c.surface,
           borderRadius: BorderRadius.circular(18),
-          boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.08), blurRadius: 4, offset: const Offset(0, 1))],
+          boxShadow: [
+            BoxShadow(color: Colors.black.withValues(alpha: 0.08), blurRadius: 4, offset: const Offset(0, 1)),
+          ],
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             if (dot != null) ...[
-              Container(width: 8, height: 8, decoration: BoxDecoration(color: dot, shape: BoxShape.circle)),
+              Container(
+                width: 8,
+                height: 8,
+                decoration: BoxDecoration(color: dot, shape: BoxShape.circle),
+              ),
               const SizedBox(width: 7),
             ],
             if (icon != null) ...[Icon(icon, size: 15, color: fg.withValues(alpha: 0.7)), const SizedBox(width: 6)],
-            Text(label, style: text.titleSmall?.copyWith(color: fg, fontWeight: FontWeight.w600)),
+            Text(
+              label,
+              style: text.titleSmall?.copyWith(color: fg, fontWeight: FontWeight.w600),
+            ),
             if (count != null) ...[
               const SizedBox(width: 6),
               Text('$count', style: text.titleSmall?.copyWith(color: fg.withValues(alpha: 0.6))),

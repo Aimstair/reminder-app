@@ -3,8 +3,7 @@
 part of 'app_database.dart';
 
 // ignore_for_file: type=lint
-class $RemindersTable extends Reminders
-    with TableInfo<$RemindersTable, ReminderRow> {
+class $RemindersTable extends Reminders with TableInfo<$RemindersTable, ReminderRow> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -18,9 +17,7 @@ class $RemindersTable extends Reminders
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _createdAtMeta = const VerificationMeta(
-    'createdAt',
-  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta('createdAt');
   @override
   late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
     'created_at',
@@ -29,9 +26,7 @@ class $RemindersTable extends Reminders
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
-    'updatedAt',
-  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta('updatedAt');
   @override
   late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
     'updated_at',
@@ -40,9 +35,7 @@ class $RemindersTable extends Reminders
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _deviceIdMeta = const VerificationMeta(
-    'deviceId',
-  );
+  static const VerificationMeta _deviceIdMeta = const VerificationMeta('deviceId');
   @override
   late final GeneratedColumn<String> deviceId = GeneratedColumn<String>(
     'device_id',
@@ -51,9 +44,7 @@ class $RemindersTable extends Reminders
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
-    'deletedAt',
-  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta('deletedAt');
   @override
   late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
     'deleted_at',
@@ -80,9 +71,7 @@ class $RemindersTable extends Reminders
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _attachmentsMeta = const VerificationMeta(
-    'attachments',
-  );
+  static const VerificationMeta _attachmentsMeta = const VerificationMeta('attachments');
   @override
   late final GeneratedColumn<String> attachments = GeneratedColumn<String>(
     'attachments',
@@ -91,9 +80,7 @@ class $RemindersTable extends Reminders
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _amountMinorMeta = const VerificationMeta(
-    'amountMinor',
-  );
+  static const VerificationMeta _amountMinorMeta = const VerificationMeta('amountMinor');
   @override
   late final GeneratedColumn<int> amountMinor = GeneratedColumn<int>(
     'amount_minor',
@@ -102,9 +89,7 @@ class $RemindersTable extends Reminders
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _currencyMeta = const VerificationMeta(
-    'currency',
-  );
+  static const VerificationMeta _currencyMeta = const VerificationMeta('currency');
   @override
   late final GeneratedColumn<String> currency = GeneratedColumn<String>(
     'currency',
@@ -113,9 +98,7 @@ class $RemindersTable extends Reminders
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _billKindMeta = const VerificationMeta(
-    'billKind',
-  );
+  static const VerificationMeta _billKindMeta = const VerificationMeta('billKind');
   @override
   late final GeneratedColumn<String> billKind = GeneratedColumn<String>(
     'bill_kind',
@@ -124,9 +107,7 @@ class $RemindersTable extends Reminders
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _subKindMeta = const VerificationMeta(
-    'subKind',
-  );
+  static const VerificationMeta _subKindMeta = const VerificationMeta('subKind');
   @override
   late final GeneratedColumn<String> subKind = GeneratedColumn<String>(
     'sub_kind',
@@ -135,9 +116,7 @@ class $RemindersTable extends Reminders
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _rawInputMeta = const VerificationMeta(
-    'rawInput',
-  );
+  static const VerificationMeta _rawInputMeta = const VerificationMeta('rawInput');
   @override
   late final GeneratedColumn<String> rawInput = GeneratedColumn<String>(
     'raw_input',
@@ -147,35 +126,30 @@ class $RemindersTable extends Reminders
     requiredDuringInsert: false,
   );
   @override
-  late final GeneratedColumnWithTypeConverter<Kind, String> kind =
-      GeneratedColumn<String>(
-        'kind',
-        aliasedName,
-        false,
-        type: DriftSqlType.string,
-        requiredDuringInsert: true,
-      ).withConverter<Kind>($RemindersTable.$converterkind);
+  late final GeneratedColumnWithTypeConverter<Kind, String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  ).withConverter<Kind>($RemindersTable.$converterkind);
   @override
-  late final GeneratedColumnWithTypeConverter<ReminderContext, String> context =
-      GeneratedColumn<String>(
-        'context',
-        aliasedName,
-        false,
-        type: DriftSqlType.string,
-        requiredDuringInsert: true,
-      ).withConverter<ReminderContext>($RemindersTable.$convertercontext);
+  late final GeneratedColumnWithTypeConverter<ReminderContext, String> context = GeneratedColumn<String>(
+    'context',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  ).withConverter<ReminderContext>($RemindersTable.$convertercontext);
   @override
-  late final GeneratedColumnWithTypeConverter<TimingType, String> timingType =
-      GeneratedColumn<String>(
-        'timing_type',
-        aliasedName,
-        false,
-        type: DriftSqlType.string,
-        requiredDuringInsert: true,
-      ).withConverter<TimingType>($RemindersTable.$convertertimingType);
-  static const VerificationMeta _startLocalMeta = const VerificationMeta(
-    'startLocal',
-  );
+  late final GeneratedColumnWithTypeConverter<TimingType, String> timingType = GeneratedColumn<String>(
+    'timing_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  ).withConverter<TimingType>($RemindersTable.$convertertimingType);
+  static const VerificationMeta _startLocalMeta = const VerificationMeta('startLocal');
   @override
   late final GeneratedColumn<String> startLocal = GeneratedColumn<String>(
     'start_local',
@@ -184,9 +158,7 @@ class $RemindersTable extends Reminders
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _endLocalMeta = const VerificationMeta(
-    'endLocal',
-  );
+  static const VerificationMeta _endLocalMeta = const VerificationMeta('endLocal');
   @override
   late final GeneratedColumn<String> endLocal = GeneratedColumn<String>(
     'end_local',
@@ -204,9 +176,7 @@ class $RemindersTable extends Reminders
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _tzSetManuallyMeta = const VerificationMeta(
-    'tzSetManually',
-  );
+  static const VerificationMeta _tzSetManuallyMeta = const VerificationMeta('tzSetManually');
   @override
   late final GeneratedColumn<bool> tzSetManually = GeneratedColumn<bool>(
     'tz_set_manually',
@@ -214,9 +184,7 @@ class $RemindersTable extends Reminders
     false,
     type: DriftSqlType.bool,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'CHECK ("tz_set_manually" IN (0, 1))',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("tz_set_manually" IN (0, 1))'),
     defaultValue: const Constant(false),
   );
   static const VerificationMeta _rruleMeta = const VerificationMeta('rrule');
@@ -229,17 +197,14 @@ class $RemindersTable extends Reminders
     requiredDuringInsert: false,
   );
   @override
-  late final GeneratedColumnWithTypeConverter<RecurrenceMode, String>
-  repeatMode = GeneratedColumn<String>(
+  late final GeneratedColumnWithTypeConverter<RecurrenceMode, String> repeatMode = GeneratedColumn<String>(
     'repeat_mode',
     aliasedName,
     false,
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   ).withConverter<RecurrenceMode>($RemindersTable.$converterrepeatMode);
-  static const VerificationMeta _alertPlanMeta = const VerificationMeta(
-    'alertPlan',
-  );
+  static const VerificationMeta _alertPlanMeta = const VerificationMeta('alertPlan');
   @override
   late final GeneratedColumn<String> alertPlan = GeneratedColumn<String>(
     'alert_plan',
@@ -248,9 +213,7 @@ class $RemindersTable extends Reminders
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _nagMinutesMeta = const VerificationMeta(
-    'nagMinutes',
-  );
+  static const VerificationMeta _nagMinutesMeta = const VerificationMeta('nagMinutes');
   @override
   late final GeneratedColumn<int> nagMinutes = GeneratedColumn<int>(
     'nag_minutes',
@@ -259,9 +222,7 @@ class $RemindersTable extends Reminders
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _completableMeta = const VerificationMeta(
-    'completable',
-  );
+  static const VerificationMeta _completableMeta = const VerificationMeta('completable');
   @override
   late final GeneratedColumn<bool> completable = GeneratedColumn<bool>(
     'completable',
@@ -269,9 +230,7 @@ class $RemindersTable extends Reminders
     false,
     type: DriftSqlType.bool,
     requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'CHECK ("completable" IN (0, 1))',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("completable" IN (0, 1))'),
   );
   static const VerificationMeta _sourceMeta = const VerificationMeta('source');
   @override
@@ -282,9 +241,7 @@ class $RemindersTable extends Reminders
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _templateIdMeta = const VerificationMeta(
-    'templateId',
-  );
+  static const VerificationMeta _templateIdMeta = const VerificationMeta('templateId');
   @override
   late final GeneratedColumn<String> templateId = GeneratedColumn<String>(
     'template_id',
@@ -294,14 +251,13 @@ class $RemindersTable extends Reminders
     requiredDuringInsert: false,
   );
   @override
-  late final GeneratedColumnWithTypeConverter<ReminderStatus, String> status =
-      GeneratedColumn<String>(
-        'status',
-        aliasedName,
-        false,
-        type: DriftSqlType.string,
-        requiredDuringInsert: true,
-      ).withConverter<ReminderStatus>($RemindersTable.$converterstatus);
+  late final GeneratedColumnWithTypeConverter<ReminderStatus, String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  ).withConverter<ReminderStatus>($RemindersTable.$converterstatus);
   static const VerificationMeta _placeMeta = const VerificationMeta('place');
   @override
   late final GeneratedColumn<String> place = GeneratedColumn<String>(
@@ -349,10 +305,7 @@ class $RemindersTable extends Reminders
   String get actualTableName => $name;
   static const String $name = 'reminders';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<ReminderRow> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<ReminderRow> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
@@ -361,104 +314,56 @@ class $RemindersTable extends Reminders
       context.missing(_idMeta);
     }
     if (data.containsKey('created_at')) {
-      context.handle(
-        _createdAtMeta,
-        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
-      );
+      context.handle(_createdAtMeta, createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
     } else if (isInserting) {
       context.missing(_createdAtMeta);
     }
     if (data.containsKey('updated_at')) {
-      context.handle(
-        _updatedAtMeta,
-        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
-      );
+      context.handle(_updatedAtMeta, updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
     } else if (isInserting) {
       context.missing(_updatedAtMeta);
     }
     if (data.containsKey('device_id')) {
-      context.handle(
-        _deviceIdMeta,
-        deviceId.isAcceptableOrUnknown(data['device_id']!, _deviceIdMeta),
-      );
+      context.handle(_deviceIdMeta, deviceId.isAcceptableOrUnknown(data['device_id']!, _deviceIdMeta));
     } else if (isInserting) {
       context.missing(_deviceIdMeta);
     }
     if (data.containsKey('deleted_at')) {
-      context.handle(
-        _deletedAtMeta,
-        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
-      );
+      context.handle(_deletedAtMeta, deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta));
     }
     if (data.containsKey('title')) {
-      context.handle(
-        _titleMeta,
-        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
-      );
+      context.handle(_titleMeta, title.isAcceptableOrUnknown(data['title']!, _titleMeta));
     } else if (isInserting) {
       context.missing(_titleMeta);
     }
     if (data.containsKey('notes')) {
-      context.handle(
-        _notesMeta,
-        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
-      );
+      context.handle(_notesMeta, notes.isAcceptableOrUnknown(data['notes']!, _notesMeta));
     }
     if (data.containsKey('attachments')) {
-      context.handle(
-        _attachmentsMeta,
-        attachments.isAcceptableOrUnknown(
-          data['attachments']!,
-          _attachmentsMeta,
-        ),
-      );
+      context.handle(_attachmentsMeta, attachments.isAcceptableOrUnknown(data['attachments']!, _attachmentsMeta));
     }
     if (data.containsKey('amount_minor')) {
-      context.handle(
-        _amountMinorMeta,
-        amountMinor.isAcceptableOrUnknown(
-          data['amount_minor']!,
-          _amountMinorMeta,
-        ),
-      );
+      context.handle(_amountMinorMeta, amountMinor.isAcceptableOrUnknown(data['amount_minor']!, _amountMinorMeta));
     }
     if (data.containsKey('currency')) {
-      context.handle(
-        _currencyMeta,
-        currency.isAcceptableOrUnknown(data['currency']!, _currencyMeta),
-      );
+      context.handle(_currencyMeta, currency.isAcceptableOrUnknown(data['currency']!, _currencyMeta));
     }
     if (data.containsKey('bill_kind')) {
-      context.handle(
-        _billKindMeta,
-        billKind.isAcceptableOrUnknown(data['bill_kind']!, _billKindMeta),
-      );
+      context.handle(_billKindMeta, billKind.isAcceptableOrUnknown(data['bill_kind']!, _billKindMeta));
     }
     if (data.containsKey('sub_kind')) {
-      context.handle(
-        _subKindMeta,
-        subKind.isAcceptableOrUnknown(data['sub_kind']!, _subKindMeta),
-      );
+      context.handle(_subKindMeta, subKind.isAcceptableOrUnknown(data['sub_kind']!, _subKindMeta));
     }
     if (data.containsKey('raw_input')) {
-      context.handle(
-        _rawInputMeta,
-        rawInput.isAcceptableOrUnknown(data['raw_input']!, _rawInputMeta),
-      );
+      context.handle(_rawInputMeta, rawInput.isAcceptableOrUnknown(data['raw_input']!, _rawInputMeta));
     }
     if (data.containsKey('start_local')) {
-      context.handle(
-        _startLocalMeta,
-        startLocal.isAcceptableOrUnknown(data['start_local']!, _startLocalMeta),
-      );
+      context.handle(_startLocalMeta, startLocal.isAcceptableOrUnknown(data['start_local']!, _startLocalMeta));
     } else if (isInserting) {
       context.missing(_startLocalMeta);
     }
     if (data.containsKey('end_local')) {
-      context.handle(
-        _endLocalMeta,
-        endLocal.isAcceptableOrUnknown(data['end_local']!, _endLocalMeta),
-      );
+      context.handle(_endLocalMeta, endLocal.isAcceptableOrUnknown(data['end_local']!, _endLocalMeta));
     }
     if (data.containsKey('tz')) {
       context.handle(_tzMeta, tz.isAcceptableOrUnknown(data['tz']!, _tzMeta));
@@ -466,62 +371,35 @@ class $RemindersTable extends Reminders
     if (data.containsKey('tz_set_manually')) {
       context.handle(
         _tzSetManuallyMeta,
-        tzSetManually.isAcceptableOrUnknown(
-          data['tz_set_manually']!,
-          _tzSetManuallyMeta,
-        ),
+        tzSetManually.isAcceptableOrUnknown(data['tz_set_manually']!, _tzSetManuallyMeta),
       );
     }
     if (data.containsKey('rrule')) {
-      context.handle(
-        _rruleMeta,
-        rrule.isAcceptableOrUnknown(data['rrule']!, _rruleMeta),
-      );
+      context.handle(_rruleMeta, rrule.isAcceptableOrUnknown(data['rrule']!, _rruleMeta));
     }
     if (data.containsKey('alert_plan')) {
-      context.handle(
-        _alertPlanMeta,
-        alertPlan.isAcceptableOrUnknown(data['alert_plan']!, _alertPlanMeta),
-      );
+      context.handle(_alertPlanMeta, alertPlan.isAcceptableOrUnknown(data['alert_plan']!, _alertPlanMeta));
     } else if (isInserting) {
       context.missing(_alertPlanMeta);
     }
     if (data.containsKey('nag_minutes')) {
-      context.handle(
-        _nagMinutesMeta,
-        nagMinutes.isAcceptableOrUnknown(data['nag_minutes']!, _nagMinutesMeta),
-      );
+      context.handle(_nagMinutesMeta, nagMinutes.isAcceptableOrUnknown(data['nag_minutes']!, _nagMinutesMeta));
     }
     if (data.containsKey('completable')) {
-      context.handle(
-        _completableMeta,
-        completable.isAcceptableOrUnknown(
-          data['completable']!,
-          _completableMeta,
-        ),
-      );
+      context.handle(_completableMeta, completable.isAcceptableOrUnknown(data['completable']!, _completableMeta));
     } else if (isInserting) {
       context.missing(_completableMeta);
     }
     if (data.containsKey('source')) {
-      context.handle(
-        _sourceMeta,
-        source.isAcceptableOrUnknown(data['source']!, _sourceMeta),
-      );
+      context.handle(_sourceMeta, source.isAcceptableOrUnknown(data['source']!, _sourceMeta));
     } else if (isInserting) {
       context.missing(_sourceMeta);
     }
     if (data.containsKey('template_id')) {
-      context.handle(
-        _templateIdMeta,
-        templateId.isAcceptableOrUnknown(data['template_id']!, _templateIdMeta),
-      );
+      context.handle(_templateIdMeta, templateId.isAcceptableOrUnknown(data['template_id']!, _templateIdMeta));
     }
     if (data.containsKey('place')) {
-      context.handle(
-        _placeMeta,
-        place.isAcceptableOrUnknown(data['place']!, _placeMeta),
-      );
+      context.handle(_placeMeta, place.isAcceptableOrUnknown(data['place']!, _placeMeta));
     }
     return context;
   }
@@ -532,132 +410,45 @@ class $RemindersTable extends Reminders
   ReminderRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return ReminderRow(
-      id: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}id'],
-      )!,
-      createdAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}created_at'],
-      )!,
-      updatedAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}updated_at'],
-      )!,
-      deviceId: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}device_id'],
-      )!,
-      deletedAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}deleted_at'],
-      ),
-      title: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}title'],
-      )!,
-      notes: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}notes'],
-      ),
-      attachments: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}attachments'],
-      ),
-      amountMinor: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}amount_minor'],
-      ),
-      currency: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}currency'],
-      ),
-      billKind: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}bill_kind'],
-      ),
-      subKind: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}sub_kind'],
-      ),
-      rawInput: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}raw_input'],
-      ),
+      id: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      createdAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
+      updatedAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}updated_at'])!,
+      deviceId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}device_id'])!,
+      deletedAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}deleted_at']),
+      title: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}title'])!,
+      notes: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}notes']),
+      attachments: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}attachments']),
+      amountMinor: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}amount_minor']),
+      currency: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}currency']),
+      billKind: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}bill_kind']),
+      subKind: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}sub_kind']),
+      rawInput: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}raw_input']),
       kind: $RemindersTable.$converterkind.fromSql(
-        attachedDatabase.typeMapping.read(
-          DriftSqlType.string,
-          data['${effectivePrefix}kind'],
-        )!,
+        attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}kind'])!,
       ),
       context: $RemindersTable.$convertercontext.fromSql(
-        attachedDatabase.typeMapping.read(
-          DriftSqlType.string,
-          data['${effectivePrefix}context'],
-        )!,
+        attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}context'])!,
       ),
       timingType: $RemindersTable.$convertertimingType.fromSql(
-        attachedDatabase.typeMapping.read(
-          DriftSqlType.string,
-          data['${effectivePrefix}timing_type'],
-        )!,
+        attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}timing_type'])!,
       ),
-      startLocal: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}start_local'],
-      )!,
-      endLocal: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}end_local'],
-      ),
-      tz: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}tz'],
-      ),
-      tzSetManually: attachedDatabase.typeMapping.read(
-        DriftSqlType.bool,
-        data['${effectivePrefix}tz_set_manually'],
-      )!,
-      rrule: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}rrule'],
-      ),
+      startLocal: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}start_local'])!,
+      endLocal: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}end_local']),
+      tz: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}tz']),
+      tzSetManually: attachedDatabase.typeMapping.read(DriftSqlType.bool, data['${effectivePrefix}tz_set_manually'])!,
+      rrule: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}rrule']),
       repeatMode: $RemindersTable.$converterrepeatMode.fromSql(
-        attachedDatabase.typeMapping.read(
-          DriftSqlType.string,
-          data['${effectivePrefix}repeat_mode'],
-        )!,
+        attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}repeat_mode'])!,
       ),
-      alertPlan: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}alert_plan'],
-      )!,
-      nagMinutes: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}nag_minutes'],
-      ),
-      completable: attachedDatabase.typeMapping.read(
-        DriftSqlType.bool,
-        data['${effectivePrefix}completable'],
-      )!,
-      source: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}source'],
-      )!,
-      templateId: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}template_id'],
-      ),
+      alertPlan: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}alert_plan'])!,
+      nagMinutes: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}nag_minutes']),
+      completable: attachedDatabase.typeMapping.read(DriftSqlType.bool, data['${effectivePrefix}completable'])!,
+      source: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}source'])!,
+      templateId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}template_id']),
       status: $RemindersTable.$converterstatus.fromSql(
-        attachedDatabase.typeMapping.read(
-          DriftSqlType.string,
-          data['${effectivePrefix}status'],
-        )!,
+        attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}status'])!,
       ),
-      place: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}place'],
-      ),
+      place: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}place']),
     );
   }
 
@@ -666,18 +457,17 @@ class $RemindersTable extends Reminders
     return $RemindersTable(attachedDatabase, alias);
   }
 
-  static JsonTypeConverter2<Kind, String, String> $converterkind =
-      const EnumNameConverter<Kind>(Kind.values);
+  static JsonTypeConverter2<Kind, String, String> $converterkind = const EnumNameConverter<Kind>(Kind.values);
   static JsonTypeConverter2<ReminderContext, String, String> $convertercontext =
       const EnumNameConverter<ReminderContext>(ReminderContext.values);
-  static JsonTypeConverter2<TimingType, String, String> $convertertimingType =
-      const EnumNameConverter<TimingType>(TimingType.values);
-  static JsonTypeConverter2<RecurrenceMode, String, String>
-  $converterrepeatMode = const EnumNameConverter<RecurrenceMode>(
-    RecurrenceMode.values,
+  static JsonTypeConverter2<TimingType, String, String> $convertertimingType = const EnumNameConverter<TimingType>(
+    TimingType.values,
   );
-  static JsonTypeConverter2<ReminderStatus, String, String> $converterstatus =
-      const EnumNameConverter<ReminderStatus>(ReminderStatus.values);
+  static JsonTypeConverter2<RecurrenceMode, String, String> $converterrepeatMode =
+      const EnumNameConverter<RecurrenceMode>(RecurrenceMode.values);
+  static JsonTypeConverter2<ReminderStatus, String, String> $converterstatus = const EnumNameConverter<ReminderStatus>(
+    ReminderStatus.values,
+  );
 }
 
 class ReminderRow extends DataClass implements Insertable<ReminderRow> {
@@ -774,19 +564,13 @@ class ReminderRow extends DataClass implements Insertable<ReminderRow> {
       map['raw_input'] = Variable<String>(rawInput);
     }
     {
-      map['kind'] = Variable<String>(
-        $RemindersTable.$converterkind.toSql(kind),
-      );
+      map['kind'] = Variable<String>($RemindersTable.$converterkind.toSql(kind));
     }
     {
-      map['context'] = Variable<String>(
-        $RemindersTable.$convertercontext.toSql(context),
-      );
+      map['context'] = Variable<String>($RemindersTable.$convertercontext.toSql(context));
     }
     {
-      map['timing_type'] = Variable<String>(
-        $RemindersTable.$convertertimingType.toSql(timingType),
-      );
+      map['timing_type'] = Variable<String>($RemindersTable.$convertertimingType.toSql(timingType));
     }
     map['start_local'] = Variable<String>(startLocal);
     if (!nullToAbsent || endLocal != null) {
@@ -800,9 +584,7 @@ class ReminderRow extends DataClass implements Insertable<ReminderRow> {
       map['rrule'] = Variable<String>(rrule);
     }
     {
-      map['repeat_mode'] = Variable<String>(
-        $RemindersTable.$converterrepeatMode.toSql(repeatMode),
-      );
+      map['repeat_mode'] = Variable<String>($RemindersTable.$converterrepeatMode.toSql(repeatMode));
     }
     map['alert_plan'] = Variable<String>(alertPlan);
     if (!nullToAbsent || nagMinutes != null) {
@@ -814,9 +596,7 @@ class ReminderRow extends DataClass implements Insertable<ReminderRow> {
       map['template_id'] = Variable<String>(templateId);
     }
     {
-      map['status'] = Variable<String>(
-        $RemindersTable.$converterstatus.toSql(status),
-      );
+      map['status'] = Variable<String>($RemindersTable.$converterstatus.toSql(status));
     }
     if (!nullToAbsent || place != null) {
       map['place'] = Variable<String>(place);
@@ -830,64 +610,35 @@ class ReminderRow extends DataClass implements Insertable<ReminderRow> {
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
       deviceId: Value(deviceId),
-      deletedAt: deletedAt == null && nullToAbsent
-          ? const Value.absent()
-          : Value(deletedAt),
+      deletedAt: deletedAt == null && nullToAbsent ? const Value.absent() : Value(deletedAt),
       title: Value(title),
-      notes: notes == null && nullToAbsent
-          ? const Value.absent()
-          : Value(notes),
-      attachments: attachments == null && nullToAbsent
-          ? const Value.absent()
-          : Value(attachments),
-      amountMinor: amountMinor == null && nullToAbsent
-          ? const Value.absent()
-          : Value(amountMinor),
-      currency: currency == null && nullToAbsent
-          ? const Value.absent()
-          : Value(currency),
-      billKind: billKind == null && nullToAbsent
-          ? const Value.absent()
-          : Value(billKind),
-      subKind: subKind == null && nullToAbsent
-          ? const Value.absent()
-          : Value(subKind),
-      rawInput: rawInput == null && nullToAbsent
-          ? const Value.absent()
-          : Value(rawInput),
+      notes: notes == null && nullToAbsent ? const Value.absent() : Value(notes),
+      attachments: attachments == null && nullToAbsent ? const Value.absent() : Value(attachments),
+      amountMinor: amountMinor == null && nullToAbsent ? const Value.absent() : Value(amountMinor),
+      currency: currency == null && nullToAbsent ? const Value.absent() : Value(currency),
+      billKind: billKind == null && nullToAbsent ? const Value.absent() : Value(billKind),
+      subKind: subKind == null && nullToAbsent ? const Value.absent() : Value(subKind),
+      rawInput: rawInput == null && nullToAbsent ? const Value.absent() : Value(rawInput),
       kind: Value(kind),
       context: Value(context),
       timingType: Value(timingType),
       startLocal: Value(startLocal),
-      endLocal: endLocal == null && nullToAbsent
-          ? const Value.absent()
-          : Value(endLocal),
+      endLocal: endLocal == null && nullToAbsent ? const Value.absent() : Value(endLocal),
       tz: tz == null && nullToAbsent ? const Value.absent() : Value(tz),
       tzSetManually: Value(tzSetManually),
-      rrule: rrule == null && nullToAbsent
-          ? const Value.absent()
-          : Value(rrule),
+      rrule: rrule == null && nullToAbsent ? const Value.absent() : Value(rrule),
       repeatMode: Value(repeatMode),
       alertPlan: Value(alertPlan),
-      nagMinutes: nagMinutes == null && nullToAbsent
-          ? const Value.absent()
-          : Value(nagMinutes),
+      nagMinutes: nagMinutes == null && nullToAbsent ? const Value.absent() : Value(nagMinutes),
       completable: Value(completable),
       source: Value(source),
-      templateId: templateId == null && nullToAbsent
-          ? const Value.absent()
-          : Value(templateId),
+      templateId: templateId == null && nullToAbsent ? const Value.absent() : Value(templateId),
       status: Value(status),
-      place: place == null && nullToAbsent
-          ? const Value.absent()
-          : Value(place),
+      place: place == null && nullToAbsent ? const Value.absent() : Value(place),
     );
   }
 
-  factory ReminderRow.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory ReminderRow.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return ReminderRow(
       id: serializer.fromJson<String>(json['id']),
@@ -903,31 +654,21 @@ class ReminderRow extends DataClass implements Insertable<ReminderRow> {
       billKind: serializer.fromJson<String?>(json['billKind']),
       subKind: serializer.fromJson<String?>(json['subKind']),
       rawInput: serializer.fromJson<String?>(json['rawInput']),
-      kind: $RemindersTable.$converterkind.fromJson(
-        serializer.fromJson<String>(json['kind']),
-      ),
-      context: $RemindersTable.$convertercontext.fromJson(
-        serializer.fromJson<String>(json['context']),
-      ),
-      timingType: $RemindersTable.$convertertimingType.fromJson(
-        serializer.fromJson<String>(json['timingType']),
-      ),
+      kind: $RemindersTable.$converterkind.fromJson(serializer.fromJson<String>(json['kind'])),
+      context: $RemindersTable.$convertercontext.fromJson(serializer.fromJson<String>(json['context'])),
+      timingType: $RemindersTable.$convertertimingType.fromJson(serializer.fromJson<String>(json['timingType'])),
       startLocal: serializer.fromJson<String>(json['startLocal']),
       endLocal: serializer.fromJson<String?>(json['endLocal']),
       tz: serializer.fromJson<String?>(json['tz']),
       tzSetManually: serializer.fromJson<bool>(json['tzSetManually']),
       rrule: serializer.fromJson<String?>(json['rrule']),
-      repeatMode: $RemindersTable.$converterrepeatMode.fromJson(
-        serializer.fromJson<String>(json['repeatMode']),
-      ),
+      repeatMode: $RemindersTable.$converterrepeatMode.fromJson(serializer.fromJson<String>(json['repeatMode'])),
       alertPlan: serializer.fromJson<String>(json['alertPlan']),
       nagMinutes: serializer.fromJson<int?>(json['nagMinutes']),
       completable: serializer.fromJson<bool>(json['completable']),
       source: serializer.fromJson<String>(json['source']),
       templateId: serializer.fromJson<String?>(json['templateId']),
-      status: $RemindersTable.$converterstatus.fromJson(
-        serializer.fromJson<String>(json['status']),
-      ),
+      status: $RemindersTable.$converterstatus.fromJson(serializer.fromJson<String>(json['status'])),
       place: serializer.fromJson<String?>(json['place']),
     );
   }
@@ -948,31 +689,21 @@ class ReminderRow extends DataClass implements Insertable<ReminderRow> {
       'billKind': serializer.toJson<String?>(billKind),
       'subKind': serializer.toJson<String?>(subKind),
       'rawInput': serializer.toJson<String?>(rawInput),
-      'kind': serializer.toJson<String>(
-        $RemindersTable.$converterkind.toJson(kind),
-      ),
-      'context': serializer.toJson<String>(
-        $RemindersTable.$convertercontext.toJson(context),
-      ),
-      'timingType': serializer.toJson<String>(
-        $RemindersTable.$convertertimingType.toJson(timingType),
-      ),
+      'kind': serializer.toJson<String>($RemindersTable.$converterkind.toJson(kind)),
+      'context': serializer.toJson<String>($RemindersTable.$convertercontext.toJson(context)),
+      'timingType': serializer.toJson<String>($RemindersTable.$convertertimingType.toJson(timingType)),
       'startLocal': serializer.toJson<String>(startLocal),
       'endLocal': serializer.toJson<String?>(endLocal),
       'tz': serializer.toJson<String?>(tz),
       'tzSetManually': serializer.toJson<bool>(tzSetManually),
       'rrule': serializer.toJson<String?>(rrule),
-      'repeatMode': serializer.toJson<String>(
-        $RemindersTable.$converterrepeatMode.toJson(repeatMode),
-      ),
+      'repeatMode': serializer.toJson<String>($RemindersTable.$converterrepeatMode.toJson(repeatMode)),
       'alertPlan': serializer.toJson<String>(alertPlan),
       'nagMinutes': serializer.toJson<int?>(nagMinutes),
       'completable': serializer.toJson<bool>(completable),
       'source': serializer.toJson<String>(source),
       'templateId': serializer.toJson<String?>(templateId),
-      'status': serializer.toJson<String>(
-        $RemindersTable.$converterstatus.toJson(status),
-      ),
+      'status': serializer.toJson<String>($RemindersTable.$converterstatus.toJson(status)),
       'place': serializer.toJson<String?>(place),
     };
   }
@@ -1047,44 +778,26 @@ class ReminderRow extends DataClass implements Insertable<ReminderRow> {
       deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
       title: data.title.present ? data.title.value : this.title,
       notes: data.notes.present ? data.notes.value : this.notes,
-      attachments: data.attachments.present
-          ? data.attachments.value
-          : this.attachments,
-      amountMinor: data.amountMinor.present
-          ? data.amountMinor.value
-          : this.amountMinor,
+      attachments: data.attachments.present ? data.attachments.value : this.attachments,
+      amountMinor: data.amountMinor.present ? data.amountMinor.value : this.amountMinor,
       currency: data.currency.present ? data.currency.value : this.currency,
       billKind: data.billKind.present ? data.billKind.value : this.billKind,
       subKind: data.subKind.present ? data.subKind.value : this.subKind,
       rawInput: data.rawInput.present ? data.rawInput.value : this.rawInput,
       kind: data.kind.present ? data.kind.value : this.kind,
       context: data.context.present ? data.context.value : this.context,
-      timingType: data.timingType.present
-          ? data.timingType.value
-          : this.timingType,
-      startLocal: data.startLocal.present
-          ? data.startLocal.value
-          : this.startLocal,
+      timingType: data.timingType.present ? data.timingType.value : this.timingType,
+      startLocal: data.startLocal.present ? data.startLocal.value : this.startLocal,
       endLocal: data.endLocal.present ? data.endLocal.value : this.endLocal,
       tz: data.tz.present ? data.tz.value : this.tz,
-      tzSetManually: data.tzSetManually.present
-          ? data.tzSetManually.value
-          : this.tzSetManually,
+      tzSetManually: data.tzSetManually.present ? data.tzSetManually.value : this.tzSetManually,
       rrule: data.rrule.present ? data.rrule.value : this.rrule,
-      repeatMode: data.repeatMode.present
-          ? data.repeatMode.value
-          : this.repeatMode,
+      repeatMode: data.repeatMode.present ? data.repeatMode.value : this.repeatMode,
       alertPlan: data.alertPlan.present ? data.alertPlan.value : this.alertPlan,
-      nagMinutes: data.nagMinutes.present
-          ? data.nagMinutes.value
-          : this.nagMinutes,
-      completable: data.completable.present
-          ? data.completable.value
-          : this.completable,
+      nagMinutes: data.nagMinutes.present ? data.nagMinutes.value : this.nagMinutes,
+      completable: data.completable.present ? data.completable.value : this.completable,
       source: data.source.present ? data.source.value : this.source,
-      templateId: data.templateId.present
-          ? data.templateId.value
-          : this.templateId,
+      templateId: data.templateId.present ? data.templateId.value : this.templateId,
       status: data.status.present ? data.status.value : this.status,
       place: data.place.present ? data.place.value : this.place,
     );
@@ -1476,19 +1189,13 @@ class RemindersCompanion extends UpdateCompanion<ReminderRow> {
       map['raw_input'] = Variable<String>(rawInput.value);
     }
     if (kind.present) {
-      map['kind'] = Variable<String>(
-        $RemindersTable.$converterkind.toSql(kind.value),
-      );
+      map['kind'] = Variable<String>($RemindersTable.$converterkind.toSql(kind.value));
     }
     if (context.present) {
-      map['context'] = Variable<String>(
-        $RemindersTable.$convertercontext.toSql(context.value),
-      );
+      map['context'] = Variable<String>($RemindersTable.$convertercontext.toSql(context.value));
     }
     if (timingType.present) {
-      map['timing_type'] = Variable<String>(
-        $RemindersTable.$convertertimingType.toSql(timingType.value),
-      );
+      map['timing_type'] = Variable<String>($RemindersTable.$convertertimingType.toSql(timingType.value));
     }
     if (startLocal.present) {
       map['start_local'] = Variable<String>(startLocal.value);
@@ -1506,9 +1213,7 @@ class RemindersCompanion extends UpdateCompanion<ReminderRow> {
       map['rrule'] = Variable<String>(rrule.value);
     }
     if (repeatMode.present) {
-      map['repeat_mode'] = Variable<String>(
-        $RemindersTable.$converterrepeatMode.toSql(repeatMode.value),
-      );
+      map['repeat_mode'] = Variable<String>($RemindersTable.$converterrepeatMode.toSql(repeatMode.value));
     }
     if (alertPlan.present) {
       map['alert_plan'] = Variable<String>(alertPlan.value);
@@ -1526,9 +1231,7 @@ class RemindersCompanion extends UpdateCompanion<ReminderRow> {
       map['template_id'] = Variable<String>(templateId.value);
     }
     if (status.present) {
-      map['status'] = Variable<String>(
-        $RemindersTable.$converterstatus.toSql(status.value),
-      );
+      map['status'] = Variable<String>($RemindersTable.$converterstatus.toSql(status.value));
     }
     if (place.present) {
       map['place'] = Variable<String>(place.value);
@@ -1577,8 +1280,7 @@ class RemindersCompanion extends UpdateCompanion<ReminderRow> {
   }
 }
 
-class $OccurrencesTable extends Occurrences
-    with TableInfo<$OccurrencesTable, OccurrenceRow> {
+class $OccurrencesTable extends Occurrences with TableInfo<$OccurrencesTable, OccurrenceRow> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -1592,9 +1294,7 @@ class $OccurrencesTable extends Occurrences
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _createdAtMeta = const VerificationMeta(
-    'createdAt',
-  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta('createdAt');
   @override
   late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
     'created_at',
@@ -1603,9 +1303,7 @@ class $OccurrencesTable extends Occurrences
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
-    'updatedAt',
-  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta('updatedAt');
   @override
   late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
     'updated_at',
@@ -1614,9 +1312,7 @@ class $OccurrencesTable extends Occurrences
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _deviceIdMeta = const VerificationMeta(
-    'deviceId',
-  );
+  static const VerificationMeta _deviceIdMeta = const VerificationMeta('deviceId');
   @override
   late final GeneratedColumn<String> deviceId = GeneratedColumn<String>(
     'device_id',
@@ -1625,9 +1321,7 @@ class $OccurrencesTable extends Occurrences
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
-    'deletedAt',
-  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta('deletedAt');
   @override
   late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
     'deleted_at',
@@ -1636,9 +1330,7 @@ class $OccurrencesTable extends Occurrences
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _reminderIdMeta = const VerificationMeta(
-    'reminderId',
-  );
+  static const VerificationMeta _reminderIdMeta = const VerificationMeta('reminderId');
   @override
   late final GeneratedColumn<String> reminderId = GeneratedColumn<String>(
     'reminder_id',
@@ -1646,13 +1338,9 @@ class $OccurrencesTable extends Occurrences
     false,
     type: DriftSqlType.string,
     requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'REFERENCES reminders (id)',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES reminders (id)'),
   );
-  static const VerificationMeta _occurrenceKeyMeta = const VerificationMeta(
-    'occurrenceKey',
-  );
+  static const VerificationMeta _occurrenceKeyMeta = const VerificationMeta('occurrenceKey');
   @override
   late final GeneratedColumn<String> occurrenceKey = GeneratedColumn<String>(
     'occurrence_key',
@@ -1662,17 +1350,14 @@ class $OccurrencesTable extends Occurrences
     requiredDuringInsert: true,
   );
   @override
-  late final GeneratedColumnWithTypeConverter<OccurrenceState, String> state =
-      GeneratedColumn<String>(
-        'state',
-        aliasedName,
-        false,
-        type: DriftSqlType.string,
-        requiredDuringInsert: true,
-      ).withConverter<OccurrenceState>($OccurrencesTable.$converterstate);
-  static const VerificationMeta _overrideStartMeta = const VerificationMeta(
-    'overrideStart',
-  );
+  late final GeneratedColumnWithTypeConverter<OccurrenceState, String> state = GeneratedColumn<String>(
+    'state',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  ).withConverter<OccurrenceState>($OccurrencesTable.$converterstate);
+  static const VerificationMeta _overrideStartMeta = const VerificationMeta('overrideStart');
   @override
   late final GeneratedColumn<String> overrideStart = GeneratedColumn<String>(
     'override_start',
@@ -1681,9 +1366,7 @@ class $OccurrencesTable extends Occurrences
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _overrideEndMeta = const VerificationMeta(
-    'overrideEnd',
-  );
+  static const VerificationMeta _overrideEndMeta = const VerificationMeta('overrideEnd');
   @override
   late final GeneratedColumn<String> overrideEnd = GeneratedColumn<String>(
     'override_end',
@@ -1692,21 +1375,16 @@ class $OccurrencesTable extends Occurrences
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _overrideAlertPlanMeta = const VerificationMeta(
-    'overrideAlertPlan',
-  );
+  static const VerificationMeta _overrideAlertPlanMeta = const VerificationMeta('overrideAlertPlan');
   @override
-  late final GeneratedColumn<String> overrideAlertPlan =
-      GeneratedColumn<String>(
-        'override_alert_plan',
-        aliasedName,
-        true,
-        type: DriftSqlType.string,
-        requiredDuringInsert: false,
-      );
-  static const VerificationMeta _snoozedUntilMeta = const VerificationMeta(
-    'snoozedUntil',
+  late final GeneratedColumn<String> overrideAlertPlan = GeneratedColumn<String>(
+    'override_alert_plan',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
   );
+  static const VerificationMeta _snoozedUntilMeta = const VerificationMeta('snoozedUntil');
   @override
   late final GeneratedColumn<DateTime> snoozedUntil = GeneratedColumn<DateTime>(
     'snoozed_until',
@@ -1715,9 +1393,7 @@ class $OccurrencesTable extends Occurrences
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _resolvedAtMeta = const VerificationMeta(
-    'resolvedAt',
-  );
+  static const VerificationMeta _resolvedAtMeta = const VerificationMeta('resolvedAt');
   @override
   late final GeneratedColumn<DateTime> resolvedAt = GeneratedColumn<DateTime>(
     'resolved_at',
@@ -1726,9 +1402,7 @@ class $OccurrencesTable extends Occurrences
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _alertsSentMeta = const VerificationMeta(
-    'alertsSent',
-  );
+  static const VerificationMeta _alertsSentMeta = const VerificationMeta('alertsSent');
   @override
   late final GeneratedColumn<String> alertsSent = GeneratedColumn<String>(
     'alerts_sent',
@@ -1738,9 +1412,7 @@ class $OccurrencesTable extends Occurrences
     requiredDuringInsert: false,
     defaultValue: const Constant('[]'),
   );
-  static const VerificationMeta _firedAtMeta = const VerificationMeta(
-    'firedAt',
-  );
+  static const VerificationMeta _firedAtMeta = const VerificationMeta('firedAt');
   @override
   late final GeneratedColumn<DateTime> firedAt = GeneratedColumn<DateTime>(
     'fired_at',
@@ -1750,14 +1422,13 @@ class $OccurrencesTable extends Occurrences
     requiredDuringInsert: false,
   );
   @override
-  late final GeneratedColumnWithTypeConverter<PlaceEvent?, String> firedBy =
-      GeneratedColumn<String>(
-        'fired_by',
-        aliasedName,
-        true,
-        type: DriftSqlType.string,
-        requiredDuringInsert: false,
-      ).withConverter<PlaceEvent?>($OccurrencesTable.$converterfiredByn);
+  late final GeneratedColumnWithTypeConverter<PlaceEvent?, String> firedBy = GeneratedColumn<String>(
+    'fired_by',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  ).withConverter<PlaceEvent?>($OccurrencesTable.$converterfiredByn);
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -1783,10 +1454,7 @@ class $OccurrencesTable extends Occurrences
   String get actualTableName => $name;
   static const String $name = 'occurrences';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<OccurrenceRow> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<OccurrenceRow> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
@@ -1795,50 +1463,32 @@ class $OccurrencesTable extends Occurrences
       context.missing(_idMeta);
     }
     if (data.containsKey('created_at')) {
-      context.handle(
-        _createdAtMeta,
-        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
-      );
+      context.handle(_createdAtMeta, createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
     } else if (isInserting) {
       context.missing(_createdAtMeta);
     }
     if (data.containsKey('updated_at')) {
-      context.handle(
-        _updatedAtMeta,
-        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
-      );
+      context.handle(_updatedAtMeta, updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
     } else if (isInserting) {
       context.missing(_updatedAtMeta);
     }
     if (data.containsKey('device_id')) {
-      context.handle(
-        _deviceIdMeta,
-        deviceId.isAcceptableOrUnknown(data['device_id']!, _deviceIdMeta),
-      );
+      context.handle(_deviceIdMeta, deviceId.isAcceptableOrUnknown(data['device_id']!, _deviceIdMeta));
     } else if (isInserting) {
       context.missing(_deviceIdMeta);
     }
     if (data.containsKey('deleted_at')) {
-      context.handle(
-        _deletedAtMeta,
-        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
-      );
+      context.handle(_deletedAtMeta, deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta));
     }
     if (data.containsKey('reminder_id')) {
-      context.handle(
-        _reminderIdMeta,
-        reminderId.isAcceptableOrUnknown(data['reminder_id']!, _reminderIdMeta),
-      );
+      context.handle(_reminderIdMeta, reminderId.isAcceptableOrUnknown(data['reminder_id']!, _reminderIdMeta));
     } else if (isInserting) {
       context.missing(_reminderIdMeta);
     }
     if (data.containsKey('occurrence_key')) {
       context.handle(
         _occurrenceKeyMeta,
-        occurrenceKey.isAcceptableOrUnknown(
-          data['occurrence_key']!,
-          _occurrenceKeyMeta,
-        ),
+        occurrenceKey.isAcceptableOrUnknown(data['occurrence_key']!, _occurrenceKeyMeta),
       );
     } else if (isInserting) {
       context.missing(_occurrenceKeyMeta);
@@ -1846,56 +1496,29 @@ class $OccurrencesTable extends Occurrences
     if (data.containsKey('override_start')) {
       context.handle(
         _overrideStartMeta,
-        overrideStart.isAcceptableOrUnknown(
-          data['override_start']!,
-          _overrideStartMeta,
-        ),
+        overrideStart.isAcceptableOrUnknown(data['override_start']!, _overrideStartMeta),
       );
     }
     if (data.containsKey('override_end')) {
-      context.handle(
-        _overrideEndMeta,
-        overrideEnd.isAcceptableOrUnknown(
-          data['override_end']!,
-          _overrideEndMeta,
-        ),
-      );
+      context.handle(_overrideEndMeta, overrideEnd.isAcceptableOrUnknown(data['override_end']!, _overrideEndMeta));
     }
     if (data.containsKey('override_alert_plan')) {
       context.handle(
         _overrideAlertPlanMeta,
-        overrideAlertPlan.isAcceptableOrUnknown(
-          data['override_alert_plan']!,
-          _overrideAlertPlanMeta,
-        ),
+        overrideAlertPlan.isAcceptableOrUnknown(data['override_alert_plan']!, _overrideAlertPlanMeta),
       );
     }
     if (data.containsKey('snoozed_until')) {
-      context.handle(
-        _snoozedUntilMeta,
-        snoozedUntil.isAcceptableOrUnknown(
-          data['snoozed_until']!,
-          _snoozedUntilMeta,
-        ),
-      );
+      context.handle(_snoozedUntilMeta, snoozedUntil.isAcceptableOrUnknown(data['snoozed_until']!, _snoozedUntilMeta));
     }
     if (data.containsKey('resolved_at')) {
-      context.handle(
-        _resolvedAtMeta,
-        resolvedAt.isAcceptableOrUnknown(data['resolved_at']!, _resolvedAtMeta),
-      );
+      context.handle(_resolvedAtMeta, resolvedAt.isAcceptableOrUnknown(data['resolved_at']!, _resolvedAtMeta));
     }
     if (data.containsKey('alerts_sent')) {
-      context.handle(
-        _alertsSentMeta,
-        alertsSent.isAcceptableOrUnknown(data['alerts_sent']!, _alertsSentMeta),
-      );
+      context.handle(_alertsSentMeta, alertsSent.isAcceptableOrUnknown(data['alerts_sent']!, _alertsSentMeta));
     }
     if (data.containsKey('fired_at')) {
-      context.handle(
-        _firedAtMeta,
-        firedAt.isAcceptableOrUnknown(data['fired_at']!, _firedAtMeta),
-      );
+      context.handle(_firedAtMeta, firedAt.isAcceptableOrUnknown(data['fired_at']!, _firedAtMeta));
     }
     return context;
   }
@@ -1910,73 +1533,28 @@ class $OccurrencesTable extends Occurrences
   OccurrenceRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return OccurrenceRow(
-      id: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}id'],
-      )!,
-      createdAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}created_at'],
-      )!,
-      updatedAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}updated_at'],
-      )!,
-      deviceId: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}device_id'],
-      )!,
-      deletedAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}deleted_at'],
-      ),
-      reminderId: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}reminder_id'],
-      )!,
-      occurrenceKey: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}occurrence_key'],
-      )!,
+      id: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      createdAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
+      updatedAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}updated_at'])!,
+      deviceId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}device_id'])!,
+      deletedAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}deleted_at']),
+      reminderId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}reminder_id'])!,
+      occurrenceKey: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}occurrence_key'])!,
       state: $OccurrencesTable.$converterstate.fromSql(
-        attachedDatabase.typeMapping.read(
-          DriftSqlType.string,
-          data['${effectivePrefix}state'],
-        )!,
+        attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}state'])!,
       ),
-      overrideStart: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}override_start'],
-      ),
-      overrideEnd: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}override_end'],
-      ),
+      overrideStart: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}override_start']),
+      overrideEnd: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}override_end']),
       overrideAlertPlan: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}override_alert_plan'],
       ),
-      snoozedUntil: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}snoozed_until'],
-      ),
-      resolvedAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}resolved_at'],
-      ),
-      alertsSent: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}alerts_sent'],
-      )!,
-      firedAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}fired_at'],
-      ),
+      snoozedUntil: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}snoozed_until']),
+      resolvedAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}resolved_at']),
+      alertsSent: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}alerts_sent'])!,
+      firedAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}fired_at']),
       firedBy: $OccurrencesTable.$converterfiredByn.fromSql(
-        attachedDatabase.typeMapping.read(
-          DriftSqlType.string,
-          data['${effectivePrefix}fired_by'],
-        ),
+        attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}fired_by']),
       ),
     );
   }
@@ -1986,12 +1564,15 @@ class $OccurrencesTable extends Occurrences
     return $OccurrencesTable(attachedDatabase, alias);
   }
 
-  static JsonTypeConverter2<OccurrenceState, String, String> $converterstate =
-      const EnumNameConverter<OccurrenceState>(OccurrenceState.values);
-  static JsonTypeConverter2<PlaceEvent, String, String> $converterfiredBy =
-      const EnumNameConverter<PlaceEvent>(PlaceEvent.values);
-  static JsonTypeConverter2<PlaceEvent?, String?, String?> $converterfiredByn =
-      JsonTypeConverter2.asNullable($converterfiredBy);
+  static JsonTypeConverter2<OccurrenceState, String, String> $converterstate = const EnumNameConverter<OccurrenceState>(
+    OccurrenceState.values,
+  );
+  static JsonTypeConverter2<PlaceEvent, String, String> $converterfiredBy = const EnumNameConverter<PlaceEvent>(
+    PlaceEvent.values,
+  );
+  static JsonTypeConverter2<PlaceEvent?, String?, String?> $converterfiredByn = JsonTypeConverter2.asNullable(
+    $converterfiredBy,
+  );
 }
 
 class OccurrenceRow extends DataClass implements Insertable<OccurrenceRow> {
@@ -2042,9 +1623,7 @@ class OccurrenceRow extends DataClass implements Insertable<OccurrenceRow> {
     map['reminder_id'] = Variable<String>(reminderId);
     map['occurrence_key'] = Variable<String>(occurrenceKey);
     {
-      map['state'] = Variable<String>(
-        $OccurrencesTable.$converterstate.toSql(state),
-      );
+      map['state'] = Variable<String>($OccurrencesTable.$converterstate.toSql(state));
     }
     if (!nullToAbsent || overrideStart != null) {
       map['override_start'] = Variable<String>(overrideStart);
@@ -2066,9 +1645,7 @@ class OccurrenceRow extends DataClass implements Insertable<OccurrenceRow> {
       map['fired_at'] = Variable<DateTime>(firedAt);
     }
     if (!nullToAbsent || firedBy != null) {
-      map['fired_by'] = Variable<String>(
-        $OccurrencesTable.$converterfiredByn.toSql(firedBy),
-      );
+      map['fired_by'] = Variable<String>($OccurrencesTable.$converterfiredByn.toSql(firedBy));
     }
     return map;
   }
@@ -2079,41 +1656,22 @@ class OccurrenceRow extends DataClass implements Insertable<OccurrenceRow> {
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
       deviceId: Value(deviceId),
-      deletedAt: deletedAt == null && nullToAbsent
-          ? const Value.absent()
-          : Value(deletedAt),
+      deletedAt: deletedAt == null && nullToAbsent ? const Value.absent() : Value(deletedAt),
       reminderId: Value(reminderId),
       occurrenceKey: Value(occurrenceKey),
       state: Value(state),
-      overrideStart: overrideStart == null && nullToAbsent
-          ? const Value.absent()
-          : Value(overrideStart),
-      overrideEnd: overrideEnd == null && nullToAbsent
-          ? const Value.absent()
-          : Value(overrideEnd),
-      overrideAlertPlan: overrideAlertPlan == null && nullToAbsent
-          ? const Value.absent()
-          : Value(overrideAlertPlan),
-      snoozedUntil: snoozedUntil == null && nullToAbsent
-          ? const Value.absent()
-          : Value(snoozedUntil),
-      resolvedAt: resolvedAt == null && nullToAbsent
-          ? const Value.absent()
-          : Value(resolvedAt),
+      overrideStart: overrideStart == null && nullToAbsent ? const Value.absent() : Value(overrideStart),
+      overrideEnd: overrideEnd == null && nullToAbsent ? const Value.absent() : Value(overrideEnd),
+      overrideAlertPlan: overrideAlertPlan == null && nullToAbsent ? const Value.absent() : Value(overrideAlertPlan),
+      snoozedUntil: snoozedUntil == null && nullToAbsent ? const Value.absent() : Value(snoozedUntil),
+      resolvedAt: resolvedAt == null && nullToAbsent ? const Value.absent() : Value(resolvedAt),
       alertsSent: Value(alertsSent),
-      firedAt: firedAt == null && nullToAbsent
-          ? const Value.absent()
-          : Value(firedAt),
-      firedBy: firedBy == null && nullToAbsent
-          ? const Value.absent()
-          : Value(firedBy),
+      firedAt: firedAt == null && nullToAbsent ? const Value.absent() : Value(firedAt),
+      firedBy: firedBy == null && nullToAbsent ? const Value.absent() : Value(firedBy),
     );
   }
 
-  factory OccurrenceRow.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory OccurrenceRow.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return OccurrenceRow(
       id: serializer.fromJson<String>(json['id']),
@@ -2123,21 +1681,15 @@ class OccurrenceRow extends DataClass implements Insertable<OccurrenceRow> {
       deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
       reminderId: serializer.fromJson<String>(json['reminderId']),
       occurrenceKey: serializer.fromJson<String>(json['occurrenceKey']),
-      state: $OccurrencesTable.$converterstate.fromJson(
-        serializer.fromJson<String>(json['state']),
-      ),
+      state: $OccurrencesTable.$converterstate.fromJson(serializer.fromJson<String>(json['state'])),
       overrideStart: serializer.fromJson<String?>(json['overrideStart']),
       overrideEnd: serializer.fromJson<String?>(json['overrideEnd']),
-      overrideAlertPlan: serializer.fromJson<String?>(
-        json['overrideAlertPlan'],
-      ),
+      overrideAlertPlan: serializer.fromJson<String?>(json['overrideAlertPlan']),
       snoozedUntil: serializer.fromJson<DateTime?>(json['snoozedUntil']),
       resolvedAt: serializer.fromJson<DateTime?>(json['resolvedAt']),
       alertsSent: serializer.fromJson<String>(json['alertsSent']),
       firedAt: serializer.fromJson<DateTime?>(json['firedAt']),
-      firedBy: $OccurrencesTable.$converterfiredByn.fromJson(
-        serializer.fromJson<String?>(json['firedBy']),
-      ),
+      firedBy: $OccurrencesTable.$converterfiredByn.fromJson(serializer.fromJson<String?>(json['firedBy'])),
     );
   }
   @override
@@ -2151,9 +1703,7 @@ class OccurrenceRow extends DataClass implements Insertable<OccurrenceRow> {
       'deletedAt': serializer.toJson<DateTime?>(deletedAt),
       'reminderId': serializer.toJson<String>(reminderId),
       'occurrenceKey': serializer.toJson<String>(occurrenceKey),
-      'state': serializer.toJson<String>(
-        $OccurrencesTable.$converterstate.toJson(state),
-      ),
+      'state': serializer.toJson<String>($OccurrencesTable.$converterstate.toJson(state)),
       'overrideStart': serializer.toJson<String?>(overrideStart),
       'overrideEnd': serializer.toJson<String?>(overrideEnd),
       'overrideAlertPlan': serializer.toJson<String?>(overrideAlertPlan),
@@ -2161,9 +1711,7 @@ class OccurrenceRow extends DataClass implements Insertable<OccurrenceRow> {
       'resolvedAt': serializer.toJson<DateTime?>(resolvedAt),
       'alertsSent': serializer.toJson<String>(alertsSent),
       'firedAt': serializer.toJson<DateTime?>(firedAt),
-      'firedBy': serializer.toJson<String?>(
-        $OccurrencesTable.$converterfiredByn.toJson(firedBy),
-      ),
+      'firedBy': serializer.toJson<String?>($OccurrencesTable.$converterfiredByn.toJson(firedBy)),
     };
   }
 
@@ -2193,13 +1741,9 @@ class OccurrenceRow extends DataClass implements Insertable<OccurrenceRow> {
     reminderId: reminderId ?? this.reminderId,
     occurrenceKey: occurrenceKey ?? this.occurrenceKey,
     state: state ?? this.state,
-    overrideStart: overrideStart.present
-        ? overrideStart.value
-        : this.overrideStart,
+    overrideStart: overrideStart.present ? overrideStart.value : this.overrideStart,
     overrideEnd: overrideEnd.present ? overrideEnd.value : this.overrideEnd,
-    overrideAlertPlan: overrideAlertPlan.present
-        ? overrideAlertPlan.value
-        : this.overrideAlertPlan,
+    overrideAlertPlan: overrideAlertPlan.present ? overrideAlertPlan.value : this.overrideAlertPlan,
     snoozedUntil: snoozedUntil.present ? snoozedUntil.value : this.snoozedUntil,
     resolvedAt: resolvedAt.present ? resolvedAt.value : this.resolvedAt,
     alertsSent: alertsSent ?? this.alertsSent,
@@ -2213,31 +1757,15 @@ class OccurrenceRow extends DataClass implements Insertable<OccurrenceRow> {
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
       deviceId: data.deviceId.present ? data.deviceId.value : this.deviceId,
       deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
-      reminderId: data.reminderId.present
-          ? data.reminderId.value
-          : this.reminderId,
-      occurrenceKey: data.occurrenceKey.present
-          ? data.occurrenceKey.value
-          : this.occurrenceKey,
+      reminderId: data.reminderId.present ? data.reminderId.value : this.reminderId,
+      occurrenceKey: data.occurrenceKey.present ? data.occurrenceKey.value : this.occurrenceKey,
       state: data.state.present ? data.state.value : this.state,
-      overrideStart: data.overrideStart.present
-          ? data.overrideStart.value
-          : this.overrideStart,
-      overrideEnd: data.overrideEnd.present
-          ? data.overrideEnd.value
-          : this.overrideEnd,
-      overrideAlertPlan: data.overrideAlertPlan.present
-          ? data.overrideAlertPlan.value
-          : this.overrideAlertPlan,
-      snoozedUntil: data.snoozedUntil.present
-          ? data.snoozedUntil.value
-          : this.snoozedUntil,
-      resolvedAt: data.resolvedAt.present
-          ? data.resolvedAt.value
-          : this.resolvedAt,
-      alertsSent: data.alertsSent.present
-          ? data.alertsSent.value
-          : this.alertsSent,
+      overrideStart: data.overrideStart.present ? data.overrideStart.value : this.overrideStart,
+      overrideEnd: data.overrideEnd.present ? data.overrideEnd.value : this.overrideEnd,
+      overrideAlertPlan: data.overrideAlertPlan.present ? data.overrideAlertPlan.value : this.overrideAlertPlan,
+      snoozedUntil: data.snoozedUntil.present ? data.snoozedUntil.value : this.snoozedUntil,
+      resolvedAt: data.resolvedAt.present ? data.resolvedAt.value : this.resolvedAt,
+      alertsSent: data.alertsSent.present ? data.alertsSent.value : this.alertsSent,
       firedAt: data.firedAt.present ? data.firedAt.value : this.firedAt,
       firedBy: data.firedBy.present ? data.firedBy.value : this.firedBy,
     );
@@ -2474,9 +2002,7 @@ class OccurrencesCompanion extends UpdateCompanion<OccurrenceRow> {
       map['occurrence_key'] = Variable<String>(occurrenceKey.value);
     }
     if (state.present) {
-      map['state'] = Variable<String>(
-        $OccurrencesTable.$converterstate.toSql(state.value),
-      );
+      map['state'] = Variable<String>($OccurrencesTable.$converterstate.toSql(state.value));
     }
     if (overrideStart.present) {
       map['override_start'] = Variable<String>(overrideStart.value);
@@ -2500,9 +2026,7 @@ class OccurrencesCompanion extends UpdateCompanion<OccurrenceRow> {
       map['fired_at'] = Variable<DateTime>(firedAt.value);
     }
     if (firedBy.present) {
-      map['fired_by'] = Variable<String>(
-        $OccurrencesTable.$converterfiredByn.toSql(firedBy.value),
-      );
+      map['fired_by'] = Variable<String>($OccurrencesTable.$converterfiredByn.toSql(firedBy.value));
     }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
@@ -2535,8 +2059,7 @@ class OccurrencesCompanion extends UpdateCompanion<OccurrenceRow> {
   }
 }
 
-class $CalendarOverlaysTable extends CalendarOverlays
-    with TableInfo<$CalendarOverlaysTable, CalendarOverlayRow> {
+class $CalendarOverlaysTable extends CalendarOverlays with TableInfo<$CalendarOverlaysTable, CalendarOverlayRow> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -2550,9 +2073,7 @@ class $CalendarOverlaysTable extends CalendarOverlays
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _createdAtMeta = const VerificationMeta(
-    'createdAt',
-  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta('createdAt');
   @override
   late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
     'created_at',
@@ -2561,9 +2082,7 @@ class $CalendarOverlaysTable extends CalendarOverlays
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
-    'updatedAt',
-  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta('updatedAt');
   @override
   late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
     'updated_at',
@@ -2572,9 +2091,7 @@ class $CalendarOverlaysTable extends CalendarOverlays
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _deviceIdMeta = const VerificationMeta(
-    'deviceId',
-  );
+  static const VerificationMeta _deviceIdMeta = const VerificationMeta('deviceId');
   @override
   late final GeneratedColumn<String> deviceId = GeneratedColumn<String>(
     'device_id',
@@ -2583,9 +2100,7 @@ class $CalendarOverlaysTable extends CalendarOverlays
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
-    'deletedAt',
-  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta('deletedAt');
   @override
   late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
     'deleted_at',
@@ -2594,9 +2109,7 @@ class $CalendarOverlaysTable extends CalendarOverlays
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _calendarIdMeta = const VerificationMeta(
-    'calendarId',
-  );
+  static const VerificationMeta _calendarIdMeta = const VerificationMeta('calendarId');
   @override
   late final GeneratedColumn<String> calendarId = GeneratedColumn<String>(
     'calendar_id',
@@ -2605,9 +2118,7 @@ class $CalendarOverlaysTable extends CalendarOverlays
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _eventIdMeta = const VerificationMeta(
-    'eventId',
-  );
+  static const VerificationMeta _eventIdMeta = const VerificationMeta('eventId');
   @override
   late final GeneratedColumn<String> eventId = GeneratedColumn<String>(
     'event_id',
@@ -2616,9 +2127,7 @@ class $CalendarOverlaysTable extends CalendarOverlays
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _seriesIdMeta = const VerificationMeta(
-    'seriesId',
-  );
+  static const VerificationMeta _seriesIdMeta = const VerificationMeta('seriesId');
   @override
   late final GeneratedColumn<String> seriesId = GeneratedColumn<String>(
     'series_id',
@@ -2627,9 +2136,7 @@ class $CalendarOverlaysTable extends CalendarOverlays
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _alertPlanMeta = const VerificationMeta(
-    'alertPlan',
-  );
+  static const VerificationMeta _alertPlanMeta = const VerificationMeta('alertPlan');
   @override
   late final GeneratedColumn<String> alertPlan = GeneratedColumn<String>(
     'alert_plan',
@@ -2639,26 +2146,21 @@ class $CalendarOverlaysTable extends CalendarOverlays
     requiredDuringInsert: true,
   );
   @override
-  late final GeneratedColumnWithTypeConverter<Kind?, String> kindOverride =
-      GeneratedColumn<String>(
-        'kind_override',
-        aliasedName,
-        true,
-        type: DriftSqlType.string,
-        requiredDuringInsert: false,
-      ).withConverter<Kind?>($CalendarOverlaysTable.$converterkindOverriden);
+  late final GeneratedColumnWithTypeConverter<Kind?, String> kindOverride = GeneratedColumn<String>(
+    'kind_override',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  ).withConverter<Kind?>($CalendarOverlaysTable.$converterkindOverriden);
   @override
-  late final GeneratedColumnWithTypeConverter<ReminderContext?, String>
-  contextOverride =
-      GeneratedColumn<String>(
-        'context_override',
-        aliasedName,
-        true,
-        type: DriftSqlType.string,
-        requiredDuringInsert: false,
-      ).withConverter<ReminderContext?>(
-        $CalendarOverlaysTable.$convertercontextOverriden,
-      );
+  late final GeneratedColumnWithTypeConverter<ReminderContext?, String> contextOverride = GeneratedColumn<String>(
+    'context_override',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  ).withConverter<ReminderContext?>($CalendarOverlaysTable.$convertercontextOverriden);
   static const VerificationMeta _scopeMeta = const VerificationMeta('scope');
   @override
   late final GeneratedColumn<String> scope = GeneratedColumn<String>(
@@ -2668,9 +2170,7 @@ class $CalendarOverlaysTable extends CalendarOverlays
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _orphanedAtMeta = const VerificationMeta(
-    'orphanedAt',
-  );
+  static const VerificationMeta _orphanedAtMeta = const VerificationMeta('orphanedAt');
   @override
   late final GeneratedColumn<DateTime> orphanedAt = GeneratedColumn<DateTime>(
     'orphaned_at',
@@ -2701,10 +2201,7 @@ class $CalendarOverlaysTable extends CalendarOverlays
   String get actualTableName => $name;
   static const String $name = 'calendar_overlays';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<CalendarOverlayRow> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<CalendarOverlayRow> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
@@ -2713,78 +2210,48 @@ class $CalendarOverlaysTable extends CalendarOverlays
       context.missing(_idMeta);
     }
     if (data.containsKey('created_at')) {
-      context.handle(
-        _createdAtMeta,
-        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
-      );
+      context.handle(_createdAtMeta, createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
     } else if (isInserting) {
       context.missing(_createdAtMeta);
     }
     if (data.containsKey('updated_at')) {
-      context.handle(
-        _updatedAtMeta,
-        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
-      );
+      context.handle(_updatedAtMeta, updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
     } else if (isInserting) {
       context.missing(_updatedAtMeta);
     }
     if (data.containsKey('device_id')) {
-      context.handle(
-        _deviceIdMeta,
-        deviceId.isAcceptableOrUnknown(data['device_id']!, _deviceIdMeta),
-      );
+      context.handle(_deviceIdMeta, deviceId.isAcceptableOrUnknown(data['device_id']!, _deviceIdMeta));
     } else if (isInserting) {
       context.missing(_deviceIdMeta);
     }
     if (data.containsKey('deleted_at')) {
-      context.handle(
-        _deletedAtMeta,
-        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
-      );
+      context.handle(_deletedAtMeta, deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta));
     }
     if (data.containsKey('calendar_id')) {
-      context.handle(
-        _calendarIdMeta,
-        calendarId.isAcceptableOrUnknown(data['calendar_id']!, _calendarIdMeta),
-      );
+      context.handle(_calendarIdMeta, calendarId.isAcceptableOrUnknown(data['calendar_id']!, _calendarIdMeta));
     } else if (isInserting) {
       context.missing(_calendarIdMeta);
     }
     if (data.containsKey('event_id')) {
-      context.handle(
-        _eventIdMeta,
-        eventId.isAcceptableOrUnknown(data['event_id']!, _eventIdMeta),
-      );
+      context.handle(_eventIdMeta, eventId.isAcceptableOrUnknown(data['event_id']!, _eventIdMeta));
     } else if (isInserting) {
       context.missing(_eventIdMeta);
     }
     if (data.containsKey('series_id')) {
-      context.handle(
-        _seriesIdMeta,
-        seriesId.isAcceptableOrUnknown(data['series_id']!, _seriesIdMeta),
-      );
+      context.handle(_seriesIdMeta, seriesId.isAcceptableOrUnknown(data['series_id']!, _seriesIdMeta));
     }
     if (data.containsKey('alert_plan')) {
-      context.handle(
-        _alertPlanMeta,
-        alertPlan.isAcceptableOrUnknown(data['alert_plan']!, _alertPlanMeta),
-      );
+      context.handle(_alertPlanMeta, alertPlan.isAcceptableOrUnknown(data['alert_plan']!, _alertPlanMeta));
     } else if (isInserting) {
       context.missing(_alertPlanMeta);
     }
     if (data.containsKey('scope')) {
-      context.handle(
-        _scopeMeta,
-        scope.isAcceptableOrUnknown(data['scope']!, _scopeMeta),
-      );
+      context.handle(_scopeMeta, scope.isAcceptableOrUnknown(data['scope']!, _scopeMeta));
     } else if (isInserting) {
       context.missing(_scopeMeta);
     }
     if (data.containsKey('orphaned_at')) {
-      context.handle(
-        _orphanedAtMeta,
-        orphanedAt.isAcceptableOrUnknown(data['orphaned_at']!, _orphanedAtMeta),
-      );
+      context.handle(_orphanedAtMeta, orphanedAt.isAcceptableOrUnknown(data['orphaned_at']!, _orphanedAtMeta));
     }
     return context;
   }
@@ -2795,63 +2262,23 @@ class $CalendarOverlaysTable extends CalendarOverlays
   CalendarOverlayRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return CalendarOverlayRow(
-      id: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}id'],
-      )!,
-      createdAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}created_at'],
-      )!,
-      updatedAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}updated_at'],
-      )!,
-      deviceId: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}device_id'],
-      )!,
-      deletedAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}deleted_at'],
-      ),
-      calendarId: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}calendar_id'],
-      )!,
-      eventId: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}event_id'],
-      )!,
-      seriesId: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}series_id'],
-      ),
-      alertPlan: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}alert_plan'],
-      )!,
+      id: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      createdAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
+      updatedAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}updated_at'])!,
+      deviceId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}device_id'])!,
+      deletedAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}deleted_at']),
+      calendarId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}calendar_id'])!,
+      eventId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}event_id'])!,
+      seriesId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}series_id']),
+      alertPlan: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}alert_plan'])!,
       kindOverride: $CalendarOverlaysTable.$converterkindOverriden.fromSql(
-        attachedDatabase.typeMapping.read(
-          DriftSqlType.string,
-          data['${effectivePrefix}kind_override'],
-        ),
+        attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}kind_override']),
       ),
-      contextOverride: $CalendarOverlaysTable.$convertercontextOverriden
-          .fromSql(
-            attachedDatabase.typeMapping.read(
-              DriftSqlType.string,
-              data['${effectivePrefix}context_override'],
-            ),
-          ),
-      scope: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}scope'],
-      )!,
-      orphanedAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}orphaned_at'],
+      contextOverride: $CalendarOverlaysTable.$convertercontextOverriden.fromSql(
+        attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}context_override']),
       ),
+      scope: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}scope'])!,
+      orphanedAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}orphaned_at']),
     );
   }
 
@@ -2860,22 +2287,17 @@ class $CalendarOverlaysTable extends CalendarOverlays
     return $CalendarOverlaysTable(attachedDatabase, alias);
   }
 
-  static JsonTypeConverter2<Kind, String, String> $converterkindOverride =
-      const EnumNameConverter<Kind>(Kind.values);
-  static JsonTypeConverter2<Kind?, String?, String?> $converterkindOverriden =
-      JsonTypeConverter2.asNullable($converterkindOverride);
-  static JsonTypeConverter2<ReminderContext, String, String>
-  $convertercontextOverride = const EnumNameConverter<ReminderContext>(
-    ReminderContext.values,
+  static JsonTypeConverter2<Kind, String, String> $converterkindOverride = const EnumNameConverter<Kind>(Kind.values);
+  static JsonTypeConverter2<Kind?, String?, String?> $converterkindOverriden = JsonTypeConverter2.asNullable(
+    $converterkindOverride,
   );
-  static JsonTypeConverter2<ReminderContext?, String?, String?>
-  $convertercontextOverriden = JsonTypeConverter2.asNullable(
-    $convertercontextOverride,
-  );
+  static JsonTypeConverter2<ReminderContext, String, String> $convertercontextOverride =
+      const EnumNameConverter<ReminderContext>(ReminderContext.values);
+  static JsonTypeConverter2<ReminderContext?, String?, String?> $convertercontextOverriden =
+      JsonTypeConverter2.asNullable($convertercontextOverride);
 }
 
-class CalendarOverlayRow extends DataClass
-    implements Insertable<CalendarOverlayRow> {
+class CalendarOverlayRow extends DataClass implements Insertable<CalendarOverlayRow> {
   final String id;
   final DateTime createdAt;
   final DateTime updatedAt;
@@ -2921,15 +2343,11 @@ class CalendarOverlayRow extends DataClass
     }
     map['alert_plan'] = Variable<String>(alertPlan);
     if (!nullToAbsent || kindOverride != null) {
-      map['kind_override'] = Variable<String>(
-        $CalendarOverlaysTable.$converterkindOverriden.toSql(kindOverride),
-      );
+      map['kind_override'] = Variable<String>($CalendarOverlaysTable.$converterkindOverriden.toSql(kindOverride));
     }
     if (!nullToAbsent || contextOverride != null) {
       map['context_override'] = Variable<String>(
-        $CalendarOverlaysTable.$convertercontextOverriden.toSql(
-          contextOverride,
-        ),
+        $CalendarOverlaysTable.$convertercontextOverriden.toSql(contextOverride),
       );
     }
     map['scope'] = Variable<String>(scope);
@@ -2945,32 +2363,19 @@ class CalendarOverlayRow extends DataClass
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
       deviceId: Value(deviceId),
-      deletedAt: deletedAt == null && nullToAbsent
-          ? const Value.absent()
-          : Value(deletedAt),
+      deletedAt: deletedAt == null && nullToAbsent ? const Value.absent() : Value(deletedAt),
       calendarId: Value(calendarId),
       eventId: Value(eventId),
-      seriesId: seriesId == null && nullToAbsent
-          ? const Value.absent()
-          : Value(seriesId),
+      seriesId: seriesId == null && nullToAbsent ? const Value.absent() : Value(seriesId),
       alertPlan: Value(alertPlan),
-      kindOverride: kindOverride == null && nullToAbsent
-          ? const Value.absent()
-          : Value(kindOverride),
-      contextOverride: contextOverride == null && nullToAbsent
-          ? const Value.absent()
-          : Value(contextOverride),
+      kindOverride: kindOverride == null && nullToAbsent ? const Value.absent() : Value(kindOverride),
+      contextOverride: contextOverride == null && nullToAbsent ? const Value.absent() : Value(contextOverride),
       scope: Value(scope),
-      orphanedAt: orphanedAt == null && nullToAbsent
-          ? const Value.absent()
-          : Value(orphanedAt),
+      orphanedAt: orphanedAt == null && nullToAbsent ? const Value.absent() : Value(orphanedAt),
     );
   }
 
-  factory CalendarOverlayRow.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory CalendarOverlayRow.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return CalendarOverlayRow(
       id: serializer.fromJson<String>(json['id']),
@@ -2985,8 +2390,9 @@ class CalendarOverlayRow extends DataClass
       kindOverride: $CalendarOverlaysTable.$converterkindOverriden.fromJson(
         serializer.fromJson<String?>(json['kindOverride']),
       ),
-      contextOverride: $CalendarOverlaysTable.$convertercontextOverriden
-          .fromJson(serializer.fromJson<String?>(json['contextOverride'])),
+      contextOverride: $CalendarOverlaysTable.$convertercontextOverriden.fromJson(
+        serializer.fromJson<String?>(json['contextOverride']),
+      ),
       scope: serializer.fromJson<String>(json['scope']),
       orphanedAt: serializer.fromJson<DateTime?>(json['orphanedAt']),
     );
@@ -3004,13 +2410,9 @@ class CalendarOverlayRow extends DataClass
       'eventId': serializer.toJson<String>(eventId),
       'seriesId': serializer.toJson<String?>(seriesId),
       'alertPlan': serializer.toJson<String>(alertPlan),
-      'kindOverride': serializer.toJson<String?>(
-        $CalendarOverlaysTable.$converterkindOverriden.toJson(kindOverride),
-      ),
+      'kindOverride': serializer.toJson<String?>($CalendarOverlaysTable.$converterkindOverriden.toJson(kindOverride)),
       'contextOverride': serializer.toJson<String?>(
-        $CalendarOverlaysTable.$convertercontextOverriden.toJson(
-          contextOverride,
-        ),
+        $CalendarOverlaysTable.$convertercontextOverriden.toJson(contextOverride),
       ),
       'scope': serializer.toJson<String>(scope),
       'orphanedAt': serializer.toJson<DateTime?>(orphanedAt),
@@ -3042,9 +2444,7 @@ class CalendarOverlayRow extends DataClass
     seriesId: seriesId.present ? seriesId.value : this.seriesId,
     alertPlan: alertPlan ?? this.alertPlan,
     kindOverride: kindOverride.present ? kindOverride.value : this.kindOverride,
-    contextOverride: contextOverride.present
-        ? contextOverride.value
-        : this.contextOverride,
+    contextOverride: contextOverride.present ? contextOverride.value : this.contextOverride,
     scope: scope ?? this.scope,
     orphanedAt: orphanedAt.present ? orphanedAt.value : this.orphanedAt,
   );
@@ -3055,22 +2455,14 @@ class CalendarOverlayRow extends DataClass
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
       deviceId: data.deviceId.present ? data.deviceId.value : this.deviceId,
       deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
-      calendarId: data.calendarId.present
-          ? data.calendarId.value
-          : this.calendarId,
+      calendarId: data.calendarId.present ? data.calendarId.value : this.calendarId,
       eventId: data.eventId.present ? data.eventId.value : this.eventId,
       seriesId: data.seriesId.present ? data.seriesId.value : this.seriesId,
       alertPlan: data.alertPlan.present ? data.alertPlan.value : this.alertPlan,
-      kindOverride: data.kindOverride.present
-          ? data.kindOverride.value
-          : this.kindOverride,
-      contextOverride: data.contextOverride.present
-          ? data.contextOverride.value
-          : this.contextOverride,
+      kindOverride: data.kindOverride.present ? data.kindOverride.value : this.kindOverride,
+      contextOverride: data.contextOverride.present ? data.contextOverride.value : this.contextOverride,
       scope: data.scope.present ? data.scope.value : this.scope,
-      orphanedAt: data.orphanedAt.present
-          ? data.orphanedAt.value
-          : this.orphanedAt,
+      orphanedAt: data.orphanedAt.present ? data.orphanedAt.value : this.orphanedAt,
     );
   }
 
@@ -3282,17 +2674,11 @@ class CalendarOverlaysCompanion extends UpdateCompanion<CalendarOverlayRow> {
       map['alert_plan'] = Variable<String>(alertPlan.value);
     }
     if (kindOverride.present) {
-      map['kind_override'] = Variable<String>(
-        $CalendarOverlaysTable.$converterkindOverriden.toSql(
-          kindOverride.value,
-        ),
-      );
+      map['kind_override'] = Variable<String>($CalendarOverlaysTable.$converterkindOverriden.toSql(kindOverride.value));
     }
     if (contextOverride.present) {
       map['context_override'] = Variable<String>(
-        $CalendarOverlaysTable.$convertercontextOverriden.toSql(
-          contextOverride.value,
-        ),
+        $CalendarOverlaysTable.$convertercontextOverriden.toSql(contextOverride.value),
       );
     }
     if (scope.present) {
@@ -3343,9 +2729,7 @@ class $PlacesTable extends Places with TableInfo<$PlacesTable, PlaceRow> {
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _createdAtMeta = const VerificationMeta(
-    'createdAt',
-  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta('createdAt');
   @override
   late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
     'created_at',
@@ -3354,9 +2738,7 @@ class $PlacesTable extends Places with TableInfo<$PlacesTable, PlaceRow> {
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
-    'updatedAt',
-  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta('updatedAt');
   @override
   late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
     'updated_at',
@@ -3365,9 +2747,7 @@ class $PlacesTable extends Places with TableInfo<$PlacesTable, PlaceRow> {
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _deviceIdMeta = const VerificationMeta(
-    'deviceId',
-  );
+  static const VerificationMeta _deviceIdMeta = const VerificationMeta('deviceId');
   @override
   late final GeneratedColumn<String> deviceId = GeneratedColumn<String>(
     'device_id',
@@ -3376,9 +2756,7 @@ class $PlacesTable extends Places with TableInfo<$PlacesTable, PlaceRow> {
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
-    'deletedAt',
-  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta('deletedAt');
   @override
   late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
     'deleted_at',
@@ -3396,9 +2774,7 @@ class $PlacesTable extends Places with TableInfo<$PlacesTable, PlaceRow> {
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _latitudeMeta = const VerificationMeta(
-    'latitude',
-  );
+  static const VerificationMeta _latitudeMeta = const VerificationMeta('latitude');
   @override
   late final GeneratedColumn<double> latitude = GeneratedColumn<double>(
     'latitude',
@@ -3407,9 +2783,7 @@ class $PlacesTable extends Places with TableInfo<$PlacesTable, PlaceRow> {
     type: DriftSqlType.double,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _longitudeMeta = const VerificationMeta(
-    'longitude',
-  );
+  static const VerificationMeta _longitudeMeta = const VerificationMeta('longitude');
   @override
   late final GeneratedColumn<double> longitude = GeneratedColumn<double>(
     'longitude',
@@ -3418,9 +2792,7 @@ class $PlacesTable extends Places with TableInfo<$PlacesTable, PlaceRow> {
     type: DriftSqlType.double,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _addressMeta = const VerificationMeta(
-    'address',
-  );
+  static const VerificationMeta _addressMeta = const VerificationMeta('address');
   @override
   late final GeneratedColumn<String> address = GeneratedColumn<String>(
     'address',
@@ -3429,9 +2801,7 @@ class $PlacesTable extends Places with TableInfo<$PlacesTable, PlaceRow> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _radiusMetersMeta = const VerificationMeta(
-    'radiusMeters',
-  );
+  static const VerificationMeta _radiusMetersMeta = const VerificationMeta('radiusMeters');
   @override
   late final GeneratedColumn<int> radiusMeters = GeneratedColumn<int>(
     'radius_meters',
@@ -3441,23 +2811,21 @@ class $PlacesTable extends Places with TableInfo<$PlacesTable, PlaceRow> {
     requiredDuringInsert: true,
   );
   @override
-  late final GeneratedColumnWithTypeConverter<PlaceIcon, String> icon =
-      GeneratedColumn<String>(
-        'icon',
-        aliasedName,
-        false,
-        type: DriftSqlType.string,
-        requiredDuringInsert: true,
-      ).withConverter<PlaceIcon>($PlacesTable.$convertericon);
+  late final GeneratedColumnWithTypeConverter<PlaceIcon, String> icon = GeneratedColumn<String>(
+    'icon',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  ).withConverter<PlaceIcon>($PlacesTable.$convertericon);
   @override
-  late final GeneratedColumnWithTypeConverter<PlaceColor, String> color =
-      GeneratedColumn<String>(
-        'color',
-        aliasedName,
-        false,
-        type: DriftSqlType.string,
-        requiredDuringInsert: true,
-      ).withConverter<PlaceColor>($PlacesTable.$convertercolor);
+  late final GeneratedColumnWithTypeConverter<PlaceColor, String> color = GeneratedColumn<String>(
+    'color',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  ).withConverter<PlaceColor>($PlacesTable.$convertercolor);
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -3479,10 +2847,7 @@ class $PlacesTable extends Places with TableInfo<$PlacesTable, PlaceRow> {
   String get actualTableName => $name;
   static const String $name = 'places';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<PlaceRow> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<PlaceRow> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
@@ -3491,73 +2856,43 @@ class $PlacesTable extends Places with TableInfo<$PlacesTable, PlaceRow> {
       context.missing(_idMeta);
     }
     if (data.containsKey('created_at')) {
-      context.handle(
-        _createdAtMeta,
-        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
-      );
+      context.handle(_createdAtMeta, createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
     } else if (isInserting) {
       context.missing(_createdAtMeta);
     }
     if (data.containsKey('updated_at')) {
-      context.handle(
-        _updatedAtMeta,
-        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
-      );
+      context.handle(_updatedAtMeta, updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
     } else if (isInserting) {
       context.missing(_updatedAtMeta);
     }
     if (data.containsKey('device_id')) {
-      context.handle(
-        _deviceIdMeta,
-        deviceId.isAcceptableOrUnknown(data['device_id']!, _deviceIdMeta),
-      );
+      context.handle(_deviceIdMeta, deviceId.isAcceptableOrUnknown(data['device_id']!, _deviceIdMeta));
     } else if (isInserting) {
       context.missing(_deviceIdMeta);
     }
     if (data.containsKey('deleted_at')) {
-      context.handle(
-        _deletedAtMeta,
-        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
-      );
+      context.handle(_deletedAtMeta, deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta));
     }
     if (data.containsKey('name')) {
-      context.handle(
-        _nameMeta,
-        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
-      );
+      context.handle(_nameMeta, name.isAcceptableOrUnknown(data['name']!, _nameMeta));
     } else if (isInserting) {
       context.missing(_nameMeta);
     }
     if (data.containsKey('latitude')) {
-      context.handle(
-        _latitudeMeta,
-        latitude.isAcceptableOrUnknown(data['latitude']!, _latitudeMeta),
-      );
+      context.handle(_latitudeMeta, latitude.isAcceptableOrUnknown(data['latitude']!, _latitudeMeta));
     } else if (isInserting) {
       context.missing(_latitudeMeta);
     }
     if (data.containsKey('longitude')) {
-      context.handle(
-        _longitudeMeta,
-        longitude.isAcceptableOrUnknown(data['longitude']!, _longitudeMeta),
-      );
+      context.handle(_longitudeMeta, longitude.isAcceptableOrUnknown(data['longitude']!, _longitudeMeta));
     } else if (isInserting) {
       context.missing(_longitudeMeta);
     }
     if (data.containsKey('address')) {
-      context.handle(
-        _addressMeta,
-        address.isAcceptableOrUnknown(data['address']!, _addressMeta),
-      );
+      context.handle(_addressMeta, address.isAcceptableOrUnknown(data['address']!, _addressMeta));
     }
     if (data.containsKey('radius_meters')) {
-      context.handle(
-        _radiusMetersMeta,
-        radiusMeters.isAcceptableOrUnknown(
-          data['radius_meters']!,
-          _radiusMetersMeta,
-        ),
-      );
+      context.handle(_radiusMetersMeta, radiusMeters.isAcceptableOrUnknown(data['radius_meters']!, _radiusMetersMeta));
     } else if (isInserting) {
       context.missing(_radiusMetersMeta);
     }
@@ -3570,57 +2905,21 @@ class $PlacesTable extends Places with TableInfo<$PlacesTable, PlaceRow> {
   PlaceRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return PlaceRow(
-      id: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}id'],
-      )!,
-      createdAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}created_at'],
-      )!,
-      updatedAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}updated_at'],
-      )!,
-      deviceId: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}device_id'],
-      )!,
-      deletedAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}deleted_at'],
-      ),
-      name: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}name'],
-      )!,
-      latitude: attachedDatabase.typeMapping.read(
-        DriftSqlType.double,
-        data['${effectivePrefix}latitude'],
-      )!,
-      longitude: attachedDatabase.typeMapping.read(
-        DriftSqlType.double,
-        data['${effectivePrefix}longitude'],
-      )!,
-      address: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}address'],
-      ),
-      radiusMeters: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}radius_meters'],
-      )!,
+      id: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      createdAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
+      updatedAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}updated_at'])!,
+      deviceId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}device_id'])!,
+      deletedAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}deleted_at']),
+      name: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}name'])!,
+      latitude: attachedDatabase.typeMapping.read(DriftSqlType.double, data['${effectivePrefix}latitude'])!,
+      longitude: attachedDatabase.typeMapping.read(DriftSqlType.double, data['${effectivePrefix}longitude'])!,
+      address: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}address']),
+      radiusMeters: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}radius_meters'])!,
       icon: $PlacesTable.$convertericon.fromSql(
-        attachedDatabase.typeMapping.read(
-          DriftSqlType.string,
-          data['${effectivePrefix}icon'],
-        )!,
+        attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}icon'])!,
       ),
       color: $PlacesTable.$convertercolor.fromSql(
-        attachedDatabase.typeMapping.read(
-          DriftSqlType.string,
-          data['${effectivePrefix}color'],
-        )!,
+        attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}color'])!,
       ),
     );
   }
@@ -3630,10 +2929,12 @@ class $PlacesTable extends Places with TableInfo<$PlacesTable, PlaceRow> {
     return $PlacesTable(attachedDatabase, alias);
   }
 
-  static JsonTypeConverter2<PlaceIcon, String, String> $convertericon =
-      const EnumNameConverter<PlaceIcon>(PlaceIcon.values);
-  static JsonTypeConverter2<PlaceColor, String, String> $convertercolor =
-      const EnumNameConverter<PlaceColor>(PlaceColor.values);
+  static JsonTypeConverter2<PlaceIcon, String, String> $convertericon = const EnumNameConverter<PlaceIcon>(
+    PlaceIcon.values,
+  );
+  static JsonTypeConverter2<PlaceColor, String, String> $convertercolor = const EnumNameConverter<PlaceColor>(
+    PlaceColor.values,
+  );
 }
 
 class PlaceRow extends DataClass implements Insertable<PlaceRow> {
@@ -3684,9 +2985,7 @@ class PlaceRow extends DataClass implements Insertable<PlaceRow> {
       map['icon'] = Variable<String>($PlacesTable.$convertericon.toSql(icon));
     }
     {
-      map['color'] = Variable<String>(
-        $PlacesTable.$convertercolor.toSql(color),
-      );
+      map['color'] = Variable<String>($PlacesTable.$convertercolor.toSql(color));
     }
     return map;
   }
@@ -3697,25 +2996,18 @@ class PlaceRow extends DataClass implements Insertable<PlaceRow> {
       createdAt: Value(createdAt),
       updatedAt: Value(updatedAt),
       deviceId: Value(deviceId),
-      deletedAt: deletedAt == null && nullToAbsent
-          ? const Value.absent()
-          : Value(deletedAt),
+      deletedAt: deletedAt == null && nullToAbsent ? const Value.absent() : Value(deletedAt),
       name: Value(name),
       latitude: Value(latitude),
       longitude: Value(longitude),
-      address: address == null && nullToAbsent
-          ? const Value.absent()
-          : Value(address),
+      address: address == null && nullToAbsent ? const Value.absent() : Value(address),
       radiusMeters: Value(radiusMeters),
       icon: Value(icon),
       color: Value(color),
     );
   }
 
-  factory PlaceRow.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory PlaceRow.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return PlaceRow(
       id: serializer.fromJson<String>(json['id']),
@@ -3728,12 +3020,8 @@ class PlaceRow extends DataClass implements Insertable<PlaceRow> {
       longitude: serializer.fromJson<double>(json['longitude']),
       address: serializer.fromJson<String?>(json['address']),
       radiusMeters: serializer.fromJson<int>(json['radiusMeters']),
-      icon: $PlacesTable.$convertericon.fromJson(
-        serializer.fromJson<String>(json['icon']),
-      ),
-      color: $PlacesTable.$convertercolor.fromJson(
-        serializer.fromJson<String>(json['color']),
-      ),
+      icon: $PlacesTable.$convertericon.fromJson(serializer.fromJson<String>(json['icon'])),
+      color: $PlacesTable.$convertercolor.fromJson(serializer.fromJson<String>(json['color'])),
     );
   }
   @override
@@ -3750,12 +3038,8 @@ class PlaceRow extends DataClass implements Insertable<PlaceRow> {
       'longitude': serializer.toJson<double>(longitude),
       'address': serializer.toJson<String?>(address),
       'radiusMeters': serializer.toJson<int>(radiusMeters),
-      'icon': serializer.toJson<String>(
-        $PlacesTable.$convertericon.toJson(icon),
-      ),
-      'color': serializer.toJson<String>(
-        $PlacesTable.$convertercolor.toJson(color),
-      ),
+      'icon': serializer.toJson<String>($PlacesTable.$convertericon.toJson(icon)),
+      'color': serializer.toJson<String>($PlacesTable.$convertercolor.toJson(color)),
     };
   }
 
@@ -3797,9 +3081,7 @@ class PlaceRow extends DataClass implements Insertable<PlaceRow> {
       latitude: data.latitude.present ? data.latitude.value : this.latitude,
       longitude: data.longitude.present ? data.longitude.value : this.longitude,
       address: data.address.present ? data.address.value : this.address,
-      radiusMeters: data.radiusMeters.present
-          ? data.radiusMeters.value
-          : this.radiusMeters,
+      radiusMeters: data.radiusMeters.present ? data.radiusMeters.value : this.radiusMeters,
       icon: data.icon.present ? data.icon.value : this.icon,
       color: data.color.present ? data.color.value : this.color,
     );
@@ -4008,14 +3290,10 @@ class PlacesCompanion extends UpdateCompanion<PlaceRow> {
       map['radius_meters'] = Variable<int>(radiusMeters.value);
     }
     if (icon.present) {
-      map['icon'] = Variable<String>(
-        $PlacesTable.$convertericon.toSql(icon.value),
-      );
+      map['icon'] = Variable<String>($PlacesTable.$convertericon.toSql(icon.value));
     }
     if (color.present) {
-      map['color'] = Variable<String>(
-        $PlacesTable.$convertercolor.toSql(color.value),
-      );
+      map['color'] = Variable<String>($PlacesTable.$convertercolor.toSql(color.value));
     }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
@@ -4067,9 +3345,7 @@ class $PrefsTable extends Prefs with TableInfo<$PrefsTable, PrefRow> {
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
-    'updatedAt',
-  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta('updatedAt');
   @override
   late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
     'updated_at',
@@ -4086,33 +3362,21 @@ class $PrefsTable extends Prefs with TableInfo<$PrefsTable, PrefRow> {
   String get actualTableName => $name;
   static const String $name = 'prefs';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<PrefRow> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<PrefRow> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('key')) {
-      context.handle(
-        _keyMeta,
-        key.isAcceptableOrUnknown(data['key']!, _keyMeta),
-      );
+      context.handle(_keyMeta, key.isAcceptableOrUnknown(data['key']!, _keyMeta));
     } else if (isInserting) {
       context.missing(_keyMeta);
     }
     if (data.containsKey('value')) {
-      context.handle(
-        _valueMeta,
-        value.isAcceptableOrUnknown(data['value']!, _valueMeta),
-      );
+      context.handle(_valueMeta, value.isAcceptableOrUnknown(data['value']!, _valueMeta));
     } else if (isInserting) {
       context.missing(_valueMeta);
     }
     if (data.containsKey('updated_at')) {
-      context.handle(
-        _updatedAtMeta,
-        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
-      );
+      context.handle(_updatedAtMeta, updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
     } else if (isInserting) {
       context.missing(_updatedAtMeta);
     }
@@ -4125,18 +3389,9 @@ class $PrefsTable extends Prefs with TableInfo<$PrefsTable, PrefRow> {
   PrefRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return PrefRow(
-      key: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}key'],
-      )!,
-      value: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}value'],
-      )!,
-      updatedAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}updated_at'],
-      )!,
+      key: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}key'])!,
+      value: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}value'])!,
+      updatedAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}updated_at'])!,
     );
   }
 
@@ -4150,11 +3405,7 @@ class PrefRow extends DataClass implements Insertable<PrefRow> {
   final String key;
   final String value;
   final DateTime updatedAt;
-  const PrefRow({
-    required this.key,
-    required this.value,
-    required this.updatedAt,
-  });
+  const PrefRow({required this.key, required this.value, required this.updatedAt});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -4165,17 +3416,10 @@ class PrefRow extends DataClass implements Insertable<PrefRow> {
   }
 
   PrefsCompanion toCompanion(bool nullToAbsent) {
-    return PrefsCompanion(
-      key: Value(key),
-      value: Value(value),
-      updatedAt: Value(updatedAt),
-    );
+    return PrefsCompanion(key: Value(key), value: Value(value), updatedAt: Value(updatedAt));
   }
 
-  factory PrefRow.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory PrefRow.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return PrefRow(
       key: serializer.fromJson<String>(json['key']),
@@ -4194,11 +3438,7 @@ class PrefRow extends DataClass implements Insertable<PrefRow> {
   }
 
   PrefRow copyWith({String? key, String? value, DateTime? updatedAt}) =>
-      PrefRow(
-        key: key ?? this.key,
-        value: value ?? this.value,
-        updatedAt: updatedAt ?? this.updatedAt,
-      );
+      PrefRow(key: key ?? this.key, value: value ?? this.value, updatedAt: updatedAt ?? this.updatedAt);
   PrefRow copyWithCompanion(PrefsCompanion data) {
     return PrefRow(
       key: data.key.present ? data.key.value : this.key,
@@ -4222,10 +3462,7 @@ class PrefRow extends DataClass implements Insertable<PrefRow> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is PrefRow &&
-          other.key == this.key &&
-          other.value == this.value &&
-          other.updatedAt == this.updatedAt);
+      (other is PrefRow && other.key == this.key && other.value == this.value && other.updatedAt == this.updatedAt);
 }
 
 class PrefsCompanion extends UpdateCompanion<PrefRow> {
@@ -4261,12 +3498,7 @@ class PrefsCompanion extends UpdateCompanion<PrefRow> {
     });
   }
 
-  PrefsCompanion copyWith({
-    Value<String>? key,
-    Value<String>? value,
-    Value<DateTime>? updatedAt,
-    Value<int>? rowid,
-  }) {
+  PrefsCompanion copyWith({Value<String>? key, Value<String>? value, Value<DateTime>? updatedAt, Value<int>? rowid}) {
     return PrefsCompanion(
       key: key ?? this.key,
       value: value ?? this.value,
@@ -4305,8 +3537,7 @@ class PrefsCompanion extends UpdateCompanion<PrefRow> {
   }
 }
 
-class $MetricsQueueTable extends MetricsQueue
-    with TableInfo<$MetricsQueueTable, MetricRow> {
+class $MetricsQueueTable extends MetricsQueue with TableInfo<$MetricsQueueTable, MetricRow> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -4320,9 +3551,7 @@ class $MetricsQueueTable extends MetricsQueue
     hasAutoIncrement: true,
     type: DriftSqlType.int,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'PRIMARY KEY AUTOINCREMENT',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'),
   );
   static const VerificationMeta _nameMeta = const VerificationMeta('name');
   @override
@@ -4359,28 +3588,19 @@ class $MetricsQueueTable extends MetricsQueue
   String get actualTableName => $name;
   static const String $name = 'metrics_queue';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<MetricRow> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<MetricRow> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     }
     if (data.containsKey('name')) {
-      context.handle(
-        _nameMeta,
-        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
-      );
+      context.handle(_nameMeta, name.isAcceptableOrUnknown(data['name']!, _nameMeta));
     } else if (isInserting) {
       context.missing(_nameMeta);
     }
     if (data.containsKey('props')) {
-      context.handle(
-        _propsMeta,
-        props.isAcceptableOrUnknown(data['props']!, _propsMeta),
-      );
+      context.handle(_propsMeta, props.isAcceptableOrUnknown(data['props']!, _propsMeta));
     } else if (isInserting) {
       context.missing(_propsMeta);
     }
@@ -4398,22 +3618,10 @@ class $MetricsQueueTable extends MetricsQueue
   MetricRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return MetricRow(
-      id: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}id'],
-      )!,
-      name: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}name'],
-      )!,
-      props: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}props'],
-      )!,
-      at: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}at'],
-      )!,
+      id: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      name: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}name'])!,
+      props: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}props'])!,
+      at: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}at'])!,
     );
   }
 
@@ -4428,12 +3636,7 @@ class MetricRow extends DataClass implements Insertable<MetricRow> {
   final String name;
   final String props;
   final DateTime at;
-  const MetricRow({
-    required this.id,
-    required this.name,
-    required this.props,
-    required this.at,
-  });
+  const MetricRow({required this.id, required this.name, required this.props, required this.at});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -4445,18 +3648,10 @@ class MetricRow extends DataClass implements Insertable<MetricRow> {
   }
 
   MetricsQueueCompanion toCompanion(bool nullToAbsent) {
-    return MetricsQueueCompanion(
-      id: Value(id),
-      name: Value(name),
-      props: Value(props),
-      at: Value(at),
-    );
+    return MetricsQueueCompanion(id: Value(id), name: Value(name), props: Value(props), at: Value(at));
   }
 
-  factory MetricRow.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory MetricRow.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return MetricRow(
       id: serializer.fromJson<int>(json['id']),
@@ -4477,12 +3672,7 @@ class MetricRow extends DataClass implements Insertable<MetricRow> {
   }
 
   MetricRow copyWith({int? id, String? name, String? props, DateTime? at}) =>
-      MetricRow(
-        id: id ?? this.id,
-        name: name ?? this.name,
-        props: props ?? this.props,
-        at: at ?? this.at,
-      );
+      MetricRow(id: id ?? this.id, name: name ?? this.name, props: props ?? this.props, at: at ?? this.at);
   MetricRow copyWithCompanion(MetricsQueueCompanion data) {
     return MetricRow(
       id: data.id.present ? data.id.value : this.id,
@@ -4548,12 +3738,7 @@ class MetricsQueueCompanion extends UpdateCompanion<MetricRow> {
     });
   }
 
-  MetricsQueueCompanion copyWith({
-    Value<int>? id,
-    Value<String>? name,
-    Value<String>? props,
-    Value<DateTime>? at,
-  }) {
+  MetricsQueueCompanion copyWith({Value<int>? id, Value<String>? name, Value<String>? props, Value<DateTime>? at}) {
     return MetricsQueueCompanion(
       id: id ?? this.id,
       name: name ?? this.name,
@@ -4597,15 +3782,12 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $RemindersTable reminders = $RemindersTable(this);
   late final $OccurrencesTable occurrences = $OccurrencesTable(this);
-  late final $CalendarOverlaysTable calendarOverlays = $CalendarOverlaysTable(
-    this,
-  );
+  late final $CalendarOverlaysTable calendarOverlays = $CalendarOverlaysTable(this);
   late final $PlacesTable places = $PlacesTable(this);
   late final $PrefsTable prefs = $PrefsTable(this);
   late final $MetricsQueueTable metricsQueue = $MetricsQueueTable(this);
   @override
-  Iterable<TableInfo<Table, Object?>> get allTables =>
-      allSchemaEntities.whereType<TableInfo<Table, Object?>>();
+  Iterable<TableInfo<Table, Object?>> get allTables => allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
   List<DatabaseSchemaEntity> get allSchemaEntities => [
     reminders,
@@ -4616,8 +3798,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     metricsQueue,
   ];
   @override
-  DriftDatabaseOptions get options =>
-      const DriftDatabaseOptions(storeDateTimeAsText: true);
+  DriftDatabaseOptions get options => const DriftDatabaseOptions(storeDateTimeAsText: true);
 }
 
 typedef $$RemindersTableCreateCompanionBuilder = RemindersCompanion Function({
@@ -4685,15 +3866,11 @@ typedef $$RemindersTableUpdateCompanionBuilder = RemindersCompanion Function({
   Value<int> rowid,
 });
 
-final class $$RemindersTableReferences
-    extends BaseReferences<_$AppDatabase, $RemindersTable, ReminderRow> {
+final class $$RemindersTableReferences extends BaseReferences<_$AppDatabase, $RemindersTable, ReminderRow> {
   $$RemindersTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static MultiTypedResultKey<$OccurrencesTable, List<OccurrenceRow>>
-  _occurrencesRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
-    db.occurrences,
-    aliasName: 'reminders__id__occurrences__reminder_id',
-  );
+  static MultiTypedResultKey<$OccurrencesTable, List<OccurrenceRow>> _occurrencesRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(db.occurrences, aliasName: 'reminders__id__occurrences__reminder_id');
 
   $$OccurrencesTableProcessedTableManager get occurrencesRefs {
     final manager = $$OccurrencesTableTableManager(
@@ -4702,14 +3879,11 @@ final class $$RemindersTableReferences
     ).filter((f) => f.reminderId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_occurrencesRefsTable($_db));
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: cache),
-    );
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
   }
 }
 
-class $$RemindersTableFilterComposer
-    extends Composer<_$AppDatabase, $RemindersTable> {
+class $$RemindersTableFilterComposer extends Composer<_$AppDatabase, $RemindersTable> {
   $$RemindersTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -4717,184 +3891,111 @@ class $$RemindersTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<String> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get createdAt => $composableBuilder(
-    column: $table.createdAt,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
-    column: $table.updatedAt,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get deviceId => $composableBuilder(
-    column: $table.deviceId,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get deviceId =>
+      $composableBuilder(column: $table.deviceId, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
-    column: $table.deletedAt,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get title => $composableBuilder(
-    column: $table.title,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get notes => $composableBuilder(
-    column: $table.notes,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get attachments => $composableBuilder(
-    column: $table.attachments,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get attachments =>
+      $composableBuilder(column: $table.attachments, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get amountMinor => $composableBuilder(
-    column: $table.amountMinor,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get amountMinor =>
+      $composableBuilder(column: $table.amountMinor, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get currency => $composableBuilder(
-    column: $table.currency,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get currency =>
+      $composableBuilder(column: $table.currency, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get billKind => $composableBuilder(
-    column: $table.billKind,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get billKind =>
+      $composableBuilder(column: $table.billKind, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get subKind => $composableBuilder(
-    column: $table.subKind,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get subKind =>
+      $composableBuilder(column: $table.subKind, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get rawInput => $composableBuilder(
-    column: $table.rawInput,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get rawInput =>
+      $composableBuilder(column: $table.rawInput, builder: (column) => ColumnFilters(column));
 
   ColumnWithTypeConverterFilters<Kind, Kind, String> get kind =>
-      $composableBuilder(
-        column: $table.kind,
-        builder: (column) => ColumnWithTypeConverterFilters(column),
-      );
+      $composableBuilder(column: $table.kind, builder: (column) => ColumnWithTypeConverterFilters(column));
 
-  ColumnWithTypeConverterFilters<ReminderContext, ReminderContext, String>
-  get context => $composableBuilder(
-    column: $table.context,
-    builder: (column) => ColumnWithTypeConverterFilters(column),
-  );
+  ColumnWithTypeConverterFilters<ReminderContext, ReminderContext, String> get context =>
+      $composableBuilder(column: $table.context, builder: (column) => ColumnWithTypeConverterFilters(column));
 
-  ColumnWithTypeConverterFilters<TimingType, TimingType, String>
-  get timingType => $composableBuilder(
-    column: $table.timingType,
-    builder: (column) => ColumnWithTypeConverterFilters(column),
-  );
+  ColumnWithTypeConverterFilters<TimingType, TimingType, String> get timingType =>
+      $composableBuilder(column: $table.timingType, builder: (column) => ColumnWithTypeConverterFilters(column));
 
-  ColumnFilters<String> get startLocal => $composableBuilder(
-    column: $table.startLocal,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get startLocal =>
+      $composableBuilder(column: $table.startLocal, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get endLocal => $composableBuilder(
-    column: $table.endLocal,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get endLocal =>
+      $composableBuilder(column: $table.endLocal, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get tz => $composableBuilder(
-    column: $table.tz,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get tz => $composableBuilder(column: $table.tz, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<bool> get tzSetManually => $composableBuilder(
-    column: $table.tzSetManually,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<bool> get tzSetManually =>
+      $composableBuilder(column: $table.tzSetManually, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get rrule => $composableBuilder(
-    column: $table.rrule,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get rrule =>
+      $composableBuilder(column: $table.rrule, builder: (column) => ColumnFilters(column));
 
-  ColumnWithTypeConverterFilters<RecurrenceMode, RecurrenceMode, String>
-  get repeatMode => $composableBuilder(
-    column: $table.repeatMode,
-    builder: (column) => ColumnWithTypeConverterFilters(column),
-  );
+  ColumnWithTypeConverterFilters<RecurrenceMode, RecurrenceMode, String> get repeatMode =>
+      $composableBuilder(column: $table.repeatMode, builder: (column) => ColumnWithTypeConverterFilters(column));
 
-  ColumnFilters<String> get alertPlan => $composableBuilder(
-    column: $table.alertPlan,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get alertPlan =>
+      $composableBuilder(column: $table.alertPlan, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get nagMinutes => $composableBuilder(
-    column: $table.nagMinutes,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get nagMinutes =>
+      $composableBuilder(column: $table.nagMinutes, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<bool> get completable => $composableBuilder(
-    column: $table.completable,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<bool> get completable =>
+      $composableBuilder(column: $table.completable, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get source => $composableBuilder(
-    column: $table.source,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get source =>
+      $composableBuilder(column: $table.source, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get templateId => $composableBuilder(
-    column: $table.templateId,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get templateId =>
+      $composableBuilder(column: $table.templateId, builder: (column) => ColumnFilters(column));
 
-  ColumnWithTypeConverterFilters<ReminderStatus, ReminderStatus, String>
-  get status => $composableBuilder(
-    column: $table.status,
-    builder: (column) => ColumnWithTypeConverterFilters(column),
-  );
+  ColumnWithTypeConverterFilters<ReminderStatus, ReminderStatus, String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => ColumnWithTypeConverterFilters(column));
 
-  ColumnFilters<String> get place => $composableBuilder(
-    column: $table.place,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get place =>
+      $composableBuilder(column: $table.place, builder: (column) => ColumnFilters(column));
 
-  Expression<bool> occurrencesRefs(
-    Expression<bool> Function($$OccurrencesTableFilterComposer f) f,
-  ) {
+  Expression<bool> occurrencesRefs(Expression<bool> Function($$OccurrencesTableFilterComposer f) f) {
     final $$OccurrencesTableFilterComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.occurrences,
       getReferencedColumn: (t) => t.reminderId,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$OccurrencesTableFilterComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$OccurrencesTableFilterComposer(
             $db: $db,
             $table: $db.occurrences,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
   }
 }
 
-class $$RemindersTableOrderingComposer
-    extends Composer<_$AppDatabase, $RemindersTable> {
+class $$RemindersTableOrderingComposer extends Composer<_$AppDatabase, $RemindersTable> {
   $$RemindersTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -4902,154 +4003,93 @@ class $$RemindersTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<String> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
-    column: $table.createdAt,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
-    column: $table.updatedAt,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get deviceId => $composableBuilder(
-    column: $table.deviceId,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get deviceId =>
+      $composableBuilder(column: $table.deviceId, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
-    column: $table.deletedAt,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get title => $composableBuilder(
-    column: $table.title,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get notes => $composableBuilder(
-    column: $table.notes,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get attachments => $composableBuilder(
-    column: $table.attachments,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get attachments =>
+      $composableBuilder(column: $table.attachments, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get amountMinor => $composableBuilder(
-    column: $table.amountMinor,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get amountMinor =>
+      $composableBuilder(column: $table.amountMinor, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get currency => $composableBuilder(
-    column: $table.currency,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get currency =>
+      $composableBuilder(column: $table.currency, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get billKind => $composableBuilder(
-    column: $table.billKind,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get billKind =>
+      $composableBuilder(column: $table.billKind, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get subKind => $composableBuilder(
-    column: $table.subKind,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get subKind =>
+      $composableBuilder(column: $table.subKind, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get rawInput => $composableBuilder(
-    column: $table.rawInput,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get rawInput =>
+      $composableBuilder(column: $table.rawInput, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get kind => $composableBuilder(
-    column: $table.kind,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get context => $composableBuilder(
-    column: $table.context,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get context =>
+      $composableBuilder(column: $table.context, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get timingType => $composableBuilder(
-    column: $table.timingType,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get timingType =>
+      $composableBuilder(column: $table.timingType, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get startLocal => $composableBuilder(
-    column: $table.startLocal,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get startLocal =>
+      $composableBuilder(column: $table.startLocal, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get endLocal => $composableBuilder(
-    column: $table.endLocal,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get endLocal =>
+      $composableBuilder(column: $table.endLocal, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get tz => $composableBuilder(
-    column: $table.tz,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get tz => $composableBuilder(column: $table.tz, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<bool> get tzSetManually => $composableBuilder(
-    column: $table.tzSetManually,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<bool> get tzSetManually =>
+      $composableBuilder(column: $table.tzSetManually, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get rrule => $composableBuilder(
-    column: $table.rrule,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get rrule =>
+      $composableBuilder(column: $table.rrule, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get repeatMode => $composableBuilder(
-    column: $table.repeatMode,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get repeatMode =>
+      $composableBuilder(column: $table.repeatMode, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get alertPlan => $composableBuilder(
-    column: $table.alertPlan,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get alertPlan =>
+      $composableBuilder(column: $table.alertPlan, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get nagMinutes => $composableBuilder(
-    column: $table.nagMinutes,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get nagMinutes =>
+      $composableBuilder(column: $table.nagMinutes, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<bool> get completable => $composableBuilder(
-    column: $table.completable,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<bool> get completable =>
+      $composableBuilder(column: $table.completable, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get source => $composableBuilder(
-    column: $table.source,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get source =>
+      $composableBuilder(column: $table.source, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get templateId => $composableBuilder(
-    column: $table.templateId,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get templateId =>
+      $composableBuilder(column: $table.templateId, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get status => $composableBuilder(
-    column: $table.status,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get place => $composableBuilder(
-    column: $table.place,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get place =>
+      $composableBuilder(column: $table.place, builder: (column) => ColumnOrderings(column));
 }
 
-class $$RemindersTableAnnotationComposer
-    extends Composer<_$AppDatabase, $RemindersTable> {
+class $$RemindersTableAnnotationComposer extends Composer<_$AppDatabase, $RemindersTable> {
   $$RemindersTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -5057,48 +4097,32 @@ class $$RemindersTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<String> get id =>
-      $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<String> get id => $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get createdAt =>
-      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+  GeneratedColumn<DateTime> get createdAt => $composableBuilder(column: $table.createdAt, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get updatedAt =>
-      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+  GeneratedColumn<DateTime> get updatedAt => $composableBuilder(column: $table.updatedAt, builder: (column) => column);
 
-  GeneratedColumn<String> get deviceId =>
-      $composableBuilder(column: $table.deviceId, builder: (column) => column);
+  GeneratedColumn<String> get deviceId => $composableBuilder(column: $table.deviceId, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get deletedAt =>
-      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+  GeneratedColumn<DateTime> get deletedAt => $composableBuilder(column: $table.deletedAt, builder: (column) => column);
 
-  GeneratedColumn<String> get title =>
-      $composableBuilder(column: $table.title, builder: (column) => column);
+  GeneratedColumn<String> get title => $composableBuilder(column: $table.title, builder: (column) => column);
 
-  GeneratedColumn<String> get notes =>
-      $composableBuilder(column: $table.notes, builder: (column) => column);
+  GeneratedColumn<String> get notes => $composableBuilder(column: $table.notes, builder: (column) => column);
 
-  GeneratedColumn<String> get attachments => $composableBuilder(
-    column: $table.attachments,
-    builder: (column) => column,
-  );
+  GeneratedColumn<String> get attachments =>
+      $composableBuilder(column: $table.attachments, builder: (column) => column);
 
-  GeneratedColumn<int> get amountMinor => $composableBuilder(
-    column: $table.amountMinor,
-    builder: (column) => column,
-  );
+  GeneratedColumn<int> get amountMinor => $composableBuilder(column: $table.amountMinor, builder: (column) => column);
 
-  GeneratedColumn<String> get currency =>
-      $composableBuilder(column: $table.currency, builder: (column) => column);
+  GeneratedColumn<String> get currency => $composableBuilder(column: $table.currency, builder: (column) => column);
 
-  GeneratedColumn<String> get billKind =>
-      $composableBuilder(column: $table.billKind, builder: (column) => column);
+  GeneratedColumn<String> get billKind => $composableBuilder(column: $table.billKind, builder: (column) => column);
 
-  GeneratedColumn<String> get subKind =>
-      $composableBuilder(column: $table.subKind, builder: (column) => column);
+  GeneratedColumn<String> get subKind => $composableBuilder(column: $table.subKind, builder: (column) => column);
 
-  GeneratedColumn<String> get rawInput =>
-      $composableBuilder(column: $table.rawInput, builder: (column) => column);
+  GeneratedColumn<String> get rawInput => $composableBuilder(column: $table.rawInput, builder: (column) => column);
 
   GeneratedColumnWithTypeConverter<Kind, String> get kind =>
       $composableBuilder(column: $table.kind, builder: (column) => column);
@@ -5107,83 +4131,50 @@ class $$RemindersTableAnnotationComposer
       $composableBuilder(column: $table.context, builder: (column) => column);
 
   GeneratedColumnWithTypeConverter<TimingType, String> get timingType =>
-      $composableBuilder(
-        column: $table.timingType,
-        builder: (column) => column,
-      );
+      $composableBuilder(column: $table.timingType, builder: (column) => column);
 
-  GeneratedColumn<String> get startLocal => $composableBuilder(
-    column: $table.startLocal,
-    builder: (column) => column,
-  );
+  GeneratedColumn<String> get startLocal => $composableBuilder(column: $table.startLocal, builder: (column) => column);
 
-  GeneratedColumn<String> get endLocal =>
-      $composableBuilder(column: $table.endLocal, builder: (column) => column);
+  GeneratedColumn<String> get endLocal => $composableBuilder(column: $table.endLocal, builder: (column) => column);
 
-  GeneratedColumn<String> get tz =>
-      $composableBuilder(column: $table.tz, builder: (column) => column);
+  GeneratedColumn<String> get tz => $composableBuilder(column: $table.tz, builder: (column) => column);
 
-  GeneratedColumn<bool> get tzSetManually => $composableBuilder(
-    column: $table.tzSetManually,
-    builder: (column) => column,
-  );
+  GeneratedColumn<bool> get tzSetManually =>
+      $composableBuilder(column: $table.tzSetManually, builder: (column) => column);
 
-  GeneratedColumn<String> get rrule =>
-      $composableBuilder(column: $table.rrule, builder: (column) => column);
+  GeneratedColumn<String> get rrule => $composableBuilder(column: $table.rrule, builder: (column) => column);
 
   GeneratedColumnWithTypeConverter<RecurrenceMode, String> get repeatMode =>
-      $composableBuilder(
-        column: $table.repeatMode,
-        builder: (column) => column,
-      );
+      $composableBuilder(column: $table.repeatMode, builder: (column) => column);
 
-  GeneratedColumn<String> get alertPlan =>
-      $composableBuilder(column: $table.alertPlan, builder: (column) => column);
+  GeneratedColumn<String> get alertPlan => $composableBuilder(column: $table.alertPlan, builder: (column) => column);
 
-  GeneratedColumn<int> get nagMinutes => $composableBuilder(
-    column: $table.nagMinutes,
-    builder: (column) => column,
-  );
+  GeneratedColumn<int> get nagMinutes => $composableBuilder(column: $table.nagMinutes, builder: (column) => column);
 
-  GeneratedColumn<bool> get completable => $composableBuilder(
-    column: $table.completable,
-    builder: (column) => column,
-  );
+  GeneratedColumn<bool> get completable => $composableBuilder(column: $table.completable, builder: (column) => column);
 
-  GeneratedColumn<String> get source =>
-      $composableBuilder(column: $table.source, builder: (column) => column);
+  GeneratedColumn<String> get source => $composableBuilder(column: $table.source, builder: (column) => column);
 
-  GeneratedColumn<String> get templateId => $composableBuilder(
-    column: $table.templateId,
-    builder: (column) => column,
-  );
+  GeneratedColumn<String> get templateId => $composableBuilder(column: $table.templateId, builder: (column) => column);
 
   GeneratedColumnWithTypeConverter<ReminderStatus, String> get status =>
       $composableBuilder(column: $table.status, builder: (column) => column);
 
-  GeneratedColumn<String> get place =>
-      $composableBuilder(column: $table.place, builder: (column) => column);
+  GeneratedColumn<String> get place => $composableBuilder(column: $table.place, builder: (column) => column);
 
-  Expression<T> occurrencesRefs<T extends Object>(
-    Expression<T> Function($$OccurrencesTableAnnotationComposer a) f,
-  ) {
+  Expression<T> occurrencesRefs<T extends Object>(Expression<T> Function($$OccurrencesTableAnnotationComposer a) f) {
     final $$OccurrencesTableAnnotationComposer composer = $composerBuilder(
       composer: this,
       getCurrentColumn: (t) => t.id,
       referencedTable: $db.occurrences,
       getReferencedColumn: (t) => t.reminderId,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$OccurrencesTableAnnotationComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$OccurrencesTableAnnotationComposer(
             $db: $db,
             $table: $db.occurrences,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return f(composer);
@@ -5210,12 +4201,9 @@ class $$RemindersTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$RemindersTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$RemindersTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$RemindersTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () => $$RemindersTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$RemindersTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$RemindersTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<String> id = const Value.absent(),
@@ -5345,12 +4333,7 @@ class $$RemindersTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map(
-                (e) => (
-                  e.readTable<$RemindersTable, ReminderRow>(table),
-                  $$RemindersTableReferences(db, table, e),
-                ),
-              )
+              .map((e) => (e.readTable<$RemindersTable, ReminderRow>(table), $$RemindersTableReferences(db, table, e)))
               .toList(),
           prefetchHooksCallback: ({occurrencesRefs = false}) {
             return PrefetchHooks(
@@ -5360,20 +4343,10 @@ class $$RemindersTableTableManager
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (occurrencesRefs)
-                    await $_getPrefetchedData<
-                      ReminderRow,
-                      $RemindersTable,
-                      OccurrenceRow
-                    >(
+                    await $_getPrefetchedData<ReminderRow, $RemindersTable, OccurrenceRow>(
                       currentTable: table,
-                      referencedTable: $$RemindersTableReferences
-                          ._occurrencesRefsTable(db),
-                      managerFromTypedResult: (p0) =>
-                          $$RemindersTableReferences(
-                            db,
-                            table,
-                            p0,
-                          ).occurrencesRefs,
+                      referencedTable: $$RemindersTableReferences._occurrencesRefsTable(db),
+                      managerFromTypedResult: (p0) => $$RemindersTableReferences(db, table, p0).occurrencesRefs,
                       referencedItemsForCurrentItem: (item, referencedItems) =>
                           referencedItems.where((e) => e.reminderId == item.id),
                       typedResults: items,
@@ -5400,49 +4373,46 @@ typedef $$RemindersTableProcessedTableManager =
       ReminderRow,
       PrefetchHooks Function({bool occurrencesRefs})
     >;
-typedef $$OccurrencesTableCreateCompanionBuilder =
-    OccurrencesCompanion Function({
-      required String id,
-      required DateTime createdAt,
-      required DateTime updatedAt,
-      required String deviceId,
-      Value<DateTime?> deletedAt,
-      required String reminderId,
-      required String occurrenceKey,
-      required OccurrenceState state,
-      Value<String?> overrideStart,
-      Value<String?> overrideEnd,
-      Value<String?> overrideAlertPlan,
-      Value<DateTime?> snoozedUntil,
-      Value<DateTime?> resolvedAt,
-      Value<String> alertsSent,
-      Value<DateTime?> firedAt,
-      Value<PlaceEvent?> firedBy,
-      Value<int> rowid,
-    });
-typedef $$OccurrencesTableUpdateCompanionBuilder =
-    OccurrencesCompanion Function({
-      Value<String> id,
-      Value<DateTime> createdAt,
-      Value<DateTime> updatedAt,
-      Value<String> deviceId,
-      Value<DateTime?> deletedAt,
-      Value<String> reminderId,
-      Value<String> occurrenceKey,
-      Value<OccurrenceState> state,
-      Value<String?> overrideStart,
-      Value<String?> overrideEnd,
-      Value<String?> overrideAlertPlan,
-      Value<DateTime?> snoozedUntil,
-      Value<DateTime?> resolvedAt,
-      Value<String> alertsSent,
-      Value<DateTime?> firedAt,
-      Value<PlaceEvent?> firedBy,
-      Value<int> rowid,
-    });
+typedef $$OccurrencesTableCreateCompanionBuilder = OccurrencesCompanion Function({
+  required String id,
+  required DateTime createdAt,
+  required DateTime updatedAt,
+  required String deviceId,
+  Value<DateTime?> deletedAt,
+  required String reminderId,
+  required String occurrenceKey,
+  required OccurrenceState state,
+  Value<String?> overrideStart,
+  Value<String?> overrideEnd,
+  Value<String?> overrideAlertPlan,
+  Value<DateTime?> snoozedUntil,
+  Value<DateTime?> resolvedAt,
+  Value<String> alertsSent,
+  Value<DateTime?> firedAt,
+  Value<PlaceEvent?> firedBy,
+  Value<int> rowid,
+});
+typedef $$OccurrencesTableUpdateCompanionBuilder = OccurrencesCompanion Function({
+  Value<String> id,
+  Value<DateTime> createdAt,
+  Value<DateTime> updatedAt,
+  Value<String> deviceId,
+  Value<DateTime?> deletedAt,
+  Value<String> reminderId,
+  Value<String> occurrenceKey,
+  Value<OccurrenceState> state,
+  Value<String?> overrideStart,
+  Value<String?> overrideEnd,
+  Value<String?> overrideAlertPlan,
+  Value<DateTime?> snoozedUntil,
+  Value<DateTime?> resolvedAt,
+  Value<String> alertsSent,
+  Value<DateTime?> firedAt,
+  Value<PlaceEvent?> firedBy,
+  Value<int> rowid,
+});
 
-final class $$OccurrencesTableReferences
-    extends BaseReferences<_$AppDatabase, $OccurrencesTable, OccurrenceRow> {
+final class $$OccurrencesTableReferences extends BaseReferences<_$AppDatabase, $OccurrencesTable, OccurrenceRow> {
   $$OccurrencesTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $RemindersTable _reminderIdTable(_$AppDatabase db) =>
@@ -5451,20 +4421,14 @@ final class $$OccurrencesTableReferences
   $$RemindersTableProcessedTableManager get reminderId {
     final $_column = $_itemColumn<String>('reminder_id')!;
 
-    final manager = $$RemindersTableTableManager(
-      $_db,
-      $_db.reminders,
-    ).filter((f) => f.id.sqlEquals($_column));
+    final manager = $$RemindersTableTableManager($_db, $_db.reminders).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_reminderIdTable($_db));
     if (item == null) return manager;
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: [item]),
-    );
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
   }
 }
 
-class $$OccurrencesTableFilterComposer
-    extends Composer<_$AppDatabase, $OccurrencesTable> {
+class $$OccurrencesTableFilterComposer extends Composer<_$AppDatabase, $OccurrencesTable> {
   $$OccurrencesTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -5472,82 +4436,49 @@ class $$OccurrencesTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<String> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get createdAt => $composableBuilder(
-    column: $table.createdAt,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
-    column: $table.updatedAt,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get deviceId => $composableBuilder(
-    column: $table.deviceId,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get deviceId =>
+      $composableBuilder(column: $table.deviceId, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
-    column: $table.deletedAt,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get occurrenceKey => $composableBuilder(
-    column: $table.occurrenceKey,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get occurrenceKey =>
+      $composableBuilder(column: $table.occurrenceKey, builder: (column) => ColumnFilters(column));
 
-  ColumnWithTypeConverterFilters<OccurrenceState, OccurrenceState, String>
-  get state => $composableBuilder(
-    column: $table.state,
-    builder: (column) => ColumnWithTypeConverterFilters(column),
-  );
+  ColumnWithTypeConverterFilters<OccurrenceState, OccurrenceState, String> get state =>
+      $composableBuilder(column: $table.state, builder: (column) => ColumnWithTypeConverterFilters(column));
 
-  ColumnFilters<String> get overrideStart => $composableBuilder(
-    column: $table.overrideStart,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get overrideStart =>
+      $composableBuilder(column: $table.overrideStart, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get overrideEnd => $composableBuilder(
-    column: $table.overrideEnd,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get overrideEnd =>
+      $composableBuilder(column: $table.overrideEnd, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get overrideAlertPlan => $composableBuilder(
-    column: $table.overrideAlertPlan,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get overrideAlertPlan =>
+      $composableBuilder(column: $table.overrideAlertPlan, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get snoozedUntil => $composableBuilder(
-    column: $table.snoozedUntil,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get snoozedUntil =>
+      $composableBuilder(column: $table.snoozedUntil, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get resolvedAt => $composableBuilder(
-    column: $table.resolvedAt,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get resolvedAt =>
+      $composableBuilder(column: $table.resolvedAt, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get alertsSent => $composableBuilder(
-    column: $table.alertsSent,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get alertsSent =>
+      $composableBuilder(column: $table.alertsSent, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get firedAt => $composableBuilder(
-    column: $table.firedAt,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get firedAt =>
+      $composableBuilder(column: $table.firedAt, builder: (column) => ColumnFilters(column));
 
   ColumnWithTypeConverterFilters<PlaceEvent?, PlaceEvent, String> get firedBy =>
-      $composableBuilder(
-        column: $table.firedBy,
-        builder: (column) => ColumnWithTypeConverterFilters(column),
-      );
+      $composableBuilder(column: $table.firedBy, builder: (column) => ColumnWithTypeConverterFilters(column));
 
   $$RemindersTableFilterComposer get reminderId {
     final $$RemindersTableFilterComposer composer = $composerBuilder(
@@ -5555,26 +4486,20 @@ class $$OccurrencesTableFilterComposer
       getCurrentColumn: (t) => t.reminderId,
       referencedTable: $db.reminders,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$RemindersTableFilterComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$RemindersTableFilterComposer(
             $db: $db,
             $table: $db.reminders,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
   }
 }
 
-class $$OccurrencesTableOrderingComposer
-    extends Composer<_$AppDatabase, $OccurrencesTable> {
+class $$OccurrencesTableOrderingComposer extends Composer<_$AppDatabase, $OccurrencesTable> {
   $$OccurrencesTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -5582,80 +4507,49 @@ class $$OccurrencesTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<String> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
-    column: $table.createdAt,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
-    column: $table.updatedAt,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get deviceId => $composableBuilder(
-    column: $table.deviceId,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get deviceId =>
+      $composableBuilder(column: $table.deviceId, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
-    column: $table.deletedAt,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get occurrenceKey => $composableBuilder(
-    column: $table.occurrenceKey,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get occurrenceKey =>
+      $composableBuilder(column: $table.occurrenceKey, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get state => $composableBuilder(
-    column: $table.state,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get state =>
+      $composableBuilder(column: $table.state, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get overrideStart => $composableBuilder(
-    column: $table.overrideStart,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get overrideStart =>
+      $composableBuilder(column: $table.overrideStart, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get overrideEnd => $composableBuilder(
-    column: $table.overrideEnd,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get overrideEnd =>
+      $composableBuilder(column: $table.overrideEnd, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get overrideAlertPlan => $composableBuilder(
-    column: $table.overrideAlertPlan,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get overrideAlertPlan =>
+      $composableBuilder(column: $table.overrideAlertPlan, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get snoozedUntil => $composableBuilder(
-    column: $table.snoozedUntil,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get snoozedUntil =>
+      $composableBuilder(column: $table.snoozedUntil, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get resolvedAt => $composableBuilder(
-    column: $table.resolvedAt,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get resolvedAt =>
+      $composableBuilder(column: $table.resolvedAt, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get alertsSent => $composableBuilder(
-    column: $table.alertsSent,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get alertsSent =>
+      $composableBuilder(column: $table.alertsSent, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get firedAt => $composableBuilder(
-    column: $table.firedAt,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get firedAt =>
+      $composableBuilder(column: $table.firedAt, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get firedBy => $composableBuilder(
-    column: $table.firedBy,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get firedBy =>
+      $composableBuilder(column: $table.firedBy, builder: (column) => ColumnOrderings(column));
 
   $$RemindersTableOrderingComposer get reminderId {
     final $$RemindersTableOrderingComposer composer = $composerBuilder(
@@ -5663,26 +4557,20 @@ class $$OccurrencesTableOrderingComposer
       getCurrentColumn: (t) => t.reminderId,
       referencedTable: $db.reminders,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$RemindersTableOrderingComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$RemindersTableOrderingComposer(
             $db: $db,
             $table: $db.reminders,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
   }
 }
 
-class $$OccurrencesTableAnnotationComposer
-    extends Composer<_$AppDatabase, $OccurrencesTable> {
+class $$OccurrencesTableAnnotationComposer extends Composer<_$AppDatabase, $OccurrencesTable> {
   $$OccurrencesTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -5690,61 +4578,40 @@ class $$OccurrencesTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<String> get id =>
-      $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<String> get id => $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get createdAt =>
-      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+  GeneratedColumn<DateTime> get createdAt => $composableBuilder(column: $table.createdAt, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get updatedAt =>
-      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+  GeneratedColumn<DateTime> get updatedAt => $composableBuilder(column: $table.updatedAt, builder: (column) => column);
 
-  GeneratedColumn<String> get deviceId =>
-      $composableBuilder(column: $table.deviceId, builder: (column) => column);
+  GeneratedColumn<String> get deviceId => $composableBuilder(column: $table.deviceId, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get deletedAt =>
-      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+  GeneratedColumn<DateTime> get deletedAt => $composableBuilder(column: $table.deletedAt, builder: (column) => column);
 
-  GeneratedColumn<String> get occurrenceKey => $composableBuilder(
-    column: $table.occurrenceKey,
-    builder: (column) => column,
-  );
+  GeneratedColumn<String> get occurrenceKey =>
+      $composableBuilder(column: $table.occurrenceKey, builder: (column) => column);
 
   GeneratedColumnWithTypeConverter<OccurrenceState, String> get state =>
       $composableBuilder(column: $table.state, builder: (column) => column);
 
-  GeneratedColumn<String> get overrideStart => $composableBuilder(
-    column: $table.overrideStart,
-    builder: (column) => column,
-  );
+  GeneratedColumn<String> get overrideStart =>
+      $composableBuilder(column: $table.overrideStart, builder: (column) => column);
 
-  GeneratedColumn<String> get overrideEnd => $composableBuilder(
-    column: $table.overrideEnd,
-    builder: (column) => column,
-  );
+  GeneratedColumn<String> get overrideEnd =>
+      $composableBuilder(column: $table.overrideEnd, builder: (column) => column);
 
-  GeneratedColumn<String> get overrideAlertPlan => $composableBuilder(
-    column: $table.overrideAlertPlan,
-    builder: (column) => column,
-  );
+  GeneratedColumn<String> get overrideAlertPlan =>
+      $composableBuilder(column: $table.overrideAlertPlan, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get snoozedUntil => $composableBuilder(
-    column: $table.snoozedUntil,
-    builder: (column) => column,
-  );
+  GeneratedColumn<DateTime> get snoozedUntil =>
+      $composableBuilder(column: $table.snoozedUntil, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get resolvedAt => $composableBuilder(
-    column: $table.resolvedAt,
-    builder: (column) => column,
-  );
+  GeneratedColumn<DateTime> get resolvedAt =>
+      $composableBuilder(column: $table.resolvedAt, builder: (column) => column);
 
-  GeneratedColumn<String> get alertsSent => $composableBuilder(
-    column: $table.alertsSent,
-    builder: (column) => column,
-  );
+  GeneratedColumn<String> get alertsSent => $composableBuilder(column: $table.alertsSent, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get firedAt =>
-      $composableBuilder(column: $table.firedAt, builder: (column) => column);
+  GeneratedColumn<DateTime> get firedAt => $composableBuilder(column: $table.firedAt, builder: (column) => column);
 
   GeneratedColumnWithTypeConverter<PlaceEvent?, String> get firedBy =>
       $composableBuilder(column: $table.firedBy, builder: (column) => column);
@@ -5755,18 +4622,13 @@ class $$OccurrencesTableAnnotationComposer
       getCurrentColumn: (t) => t.reminderId,
       referencedTable: $db.reminders,
       getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$RemindersTableAnnotationComposer(
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$RemindersTableAnnotationComposer(
             $db: $db,
             $table: $db.reminders,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
           ),
     );
     return composer;
@@ -5793,12 +4655,9 @@ class $$OccurrencesTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$OccurrencesTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$OccurrencesTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$OccurrencesTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () => $$OccurrencesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$OccurrencesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$OccurrencesTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<String> id = const Value.absent(),
@@ -5877,10 +4736,8 @@ class $$OccurrencesTableTableManager
               ),
           withReferenceMapper: (p0) => p0
               .map(
-                (e) => (
-                  e.readTable<$OccurrencesTable, OccurrenceRow>(table),
-                  $$OccurrencesTableReferences(db, table, e),
-                ),
+                (e) =>
+                    (e.readTable<$OccurrencesTable, OccurrenceRow>(table), $$OccurrencesTableReferences(db, table, e)),
               )
               .toList(),
           prefetchHooksCallback: ({reminderId = false}) {
@@ -5907,11 +4764,8 @@ class $$OccurrencesTableTableManager
                       state = state.withJoin(
                         currentTable: table,
                         currentColumn: table.reminderId,
-                        referencedTable: $$OccurrencesTableReferences
-                            ._reminderIdTable(db),
-                        referencedColumn: $$OccurrencesTableReferences
-                            ._reminderIdTable(db)
-                            .id,
+                        referencedTable: $$OccurrencesTableReferences._reminderIdTable(db),
+                        referencedColumn: $$OccurrencesTableReferences._reminderIdTable(db).id,
                       ) as T;
                     }
 
@@ -5940,43 +4794,40 @@ typedef $$OccurrencesTableProcessedTableManager =
       OccurrenceRow,
       PrefetchHooks Function({bool reminderId})
     >;
-typedef $$CalendarOverlaysTableCreateCompanionBuilder =
-    CalendarOverlaysCompanion Function({
-      required String id,
-      required DateTime createdAt,
-      required DateTime updatedAt,
-      required String deviceId,
-      Value<DateTime?> deletedAt,
-      required String calendarId,
-      required String eventId,
-      Value<String?> seriesId,
-      required String alertPlan,
-      Value<Kind?> kindOverride,
-      Value<ReminderContext?> contextOverride,
-      required String scope,
-      Value<DateTime?> orphanedAt,
-      Value<int> rowid,
-    });
-typedef $$CalendarOverlaysTableUpdateCompanionBuilder =
-    CalendarOverlaysCompanion Function({
-      Value<String> id,
-      Value<DateTime> createdAt,
-      Value<DateTime> updatedAt,
-      Value<String> deviceId,
-      Value<DateTime?> deletedAt,
-      Value<String> calendarId,
-      Value<String> eventId,
-      Value<String?> seriesId,
-      Value<String> alertPlan,
-      Value<Kind?> kindOverride,
-      Value<ReminderContext?> contextOverride,
-      Value<String> scope,
-      Value<DateTime?> orphanedAt,
-      Value<int> rowid,
-    });
+typedef $$CalendarOverlaysTableCreateCompanionBuilder = CalendarOverlaysCompanion Function({
+  required String id,
+  required DateTime createdAt,
+  required DateTime updatedAt,
+  required String deviceId,
+  Value<DateTime?> deletedAt,
+  required String calendarId,
+  required String eventId,
+  Value<String?> seriesId,
+  required String alertPlan,
+  Value<Kind?> kindOverride,
+  Value<ReminderContext?> contextOverride,
+  required String scope,
+  Value<DateTime?> orphanedAt,
+  Value<int> rowid,
+});
+typedef $$CalendarOverlaysTableUpdateCompanionBuilder = CalendarOverlaysCompanion Function({
+  Value<String> id,
+  Value<DateTime> createdAt,
+  Value<DateTime> updatedAt,
+  Value<String> deviceId,
+  Value<DateTime?> deletedAt,
+  Value<String> calendarId,
+  Value<String> eventId,
+  Value<String?> seriesId,
+  Value<String> alertPlan,
+  Value<Kind?> kindOverride,
+  Value<ReminderContext?> contextOverride,
+  Value<String> scope,
+  Value<DateTime?> orphanedAt,
+  Value<int> rowid,
+});
 
-class $$CalendarOverlaysTableFilterComposer
-    extends Composer<_$AppDatabase, $CalendarOverlaysTable> {
+class $$CalendarOverlaysTableFilterComposer extends Composer<_$AppDatabase, $CalendarOverlaysTable> {
   $$CalendarOverlaysTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -5984,76 +4835,46 @@ class $$CalendarOverlaysTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<String> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get createdAt => $composableBuilder(
-    column: $table.createdAt,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
-    column: $table.updatedAt,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get deviceId => $composableBuilder(
-    column: $table.deviceId,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get deviceId =>
+      $composableBuilder(column: $table.deviceId, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
-    column: $table.deletedAt,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get calendarId => $composableBuilder(
-    column: $table.calendarId,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get calendarId =>
+      $composableBuilder(column: $table.calendarId, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get eventId => $composableBuilder(
-    column: $table.eventId,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get eventId =>
+      $composableBuilder(column: $table.eventId, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get seriesId => $composableBuilder(
-    column: $table.seriesId,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get seriesId =>
+      $composableBuilder(column: $table.seriesId, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get alertPlan => $composableBuilder(
-    column: $table.alertPlan,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get alertPlan =>
+      $composableBuilder(column: $table.alertPlan, builder: (column) => ColumnFilters(column));
 
   ColumnWithTypeConverterFilters<Kind?, Kind, String> get kindOverride =>
-      $composableBuilder(
-        column: $table.kindOverride,
-        builder: (column) => ColumnWithTypeConverterFilters(column),
-      );
+      $composableBuilder(column: $table.kindOverride, builder: (column) => ColumnWithTypeConverterFilters(column));
 
-  ColumnWithTypeConverterFilters<ReminderContext?, ReminderContext, String>
-  get contextOverride => $composableBuilder(
-    column: $table.contextOverride,
-    builder: (column) => ColumnWithTypeConverterFilters(column),
-  );
+  ColumnWithTypeConverterFilters<ReminderContext?, ReminderContext, String> get contextOverride =>
+      $composableBuilder(column: $table.contextOverride, builder: (column) => ColumnWithTypeConverterFilters(column));
 
-  ColumnFilters<String> get scope => $composableBuilder(
-    column: $table.scope,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get scope =>
+      $composableBuilder(column: $table.scope, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get orphanedAt => $composableBuilder(
-    column: $table.orphanedAt,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get orphanedAt =>
+      $composableBuilder(column: $table.orphanedAt, builder: (column) => ColumnFilters(column));
 }
 
-class $$CalendarOverlaysTableOrderingComposer
-    extends Composer<_$AppDatabase, $CalendarOverlaysTable> {
+class $$CalendarOverlaysTableOrderingComposer extends Composer<_$AppDatabase, $CalendarOverlaysTable> {
   $$CalendarOverlaysTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -6061,74 +4882,46 @@ class $$CalendarOverlaysTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<String> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
-    column: $table.createdAt,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
-    column: $table.updatedAt,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get deviceId => $composableBuilder(
-    column: $table.deviceId,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get deviceId =>
+      $composableBuilder(column: $table.deviceId, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
-    column: $table.deletedAt,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get calendarId => $composableBuilder(
-    column: $table.calendarId,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get calendarId =>
+      $composableBuilder(column: $table.calendarId, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get eventId => $composableBuilder(
-    column: $table.eventId,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get eventId =>
+      $composableBuilder(column: $table.eventId, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get seriesId => $composableBuilder(
-    column: $table.seriesId,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get seriesId =>
+      $composableBuilder(column: $table.seriesId, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get alertPlan => $composableBuilder(
-    column: $table.alertPlan,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get alertPlan =>
+      $composableBuilder(column: $table.alertPlan, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get kindOverride => $composableBuilder(
-    column: $table.kindOverride,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get kindOverride =>
+      $composableBuilder(column: $table.kindOverride, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get contextOverride => $composableBuilder(
-    column: $table.contextOverride,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get contextOverride =>
+      $composableBuilder(column: $table.contextOverride, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get scope => $composableBuilder(
-    column: $table.scope,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get scope =>
+      $composableBuilder(column: $table.scope, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get orphanedAt => $composableBuilder(
-    column: $table.orphanedAt,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get orphanedAt =>
+      $composableBuilder(column: $table.orphanedAt, builder: (column) => ColumnOrderings(column));
 }
 
-class $$CalendarOverlaysTableAnnotationComposer
-    extends Composer<_$AppDatabase, $CalendarOverlaysTable> {
+class $$CalendarOverlaysTableAnnotationComposer extends Composer<_$AppDatabase, $CalendarOverlaysTable> {
   $$CalendarOverlaysTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -6136,54 +4929,34 @@ class $$CalendarOverlaysTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<String> get id =>
-      $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<String> get id => $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get createdAt =>
-      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+  GeneratedColumn<DateTime> get createdAt => $composableBuilder(column: $table.createdAt, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get updatedAt =>
-      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+  GeneratedColumn<DateTime> get updatedAt => $composableBuilder(column: $table.updatedAt, builder: (column) => column);
 
-  GeneratedColumn<String> get deviceId =>
-      $composableBuilder(column: $table.deviceId, builder: (column) => column);
+  GeneratedColumn<String> get deviceId => $composableBuilder(column: $table.deviceId, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get deletedAt =>
-      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+  GeneratedColumn<DateTime> get deletedAt => $composableBuilder(column: $table.deletedAt, builder: (column) => column);
 
-  GeneratedColumn<String> get calendarId => $composableBuilder(
-    column: $table.calendarId,
-    builder: (column) => column,
-  );
+  GeneratedColumn<String> get calendarId => $composableBuilder(column: $table.calendarId, builder: (column) => column);
 
-  GeneratedColumn<String> get eventId =>
-      $composableBuilder(column: $table.eventId, builder: (column) => column);
+  GeneratedColumn<String> get eventId => $composableBuilder(column: $table.eventId, builder: (column) => column);
 
-  GeneratedColumn<String> get seriesId =>
-      $composableBuilder(column: $table.seriesId, builder: (column) => column);
+  GeneratedColumn<String> get seriesId => $composableBuilder(column: $table.seriesId, builder: (column) => column);
 
-  GeneratedColumn<String> get alertPlan =>
-      $composableBuilder(column: $table.alertPlan, builder: (column) => column);
+  GeneratedColumn<String> get alertPlan => $composableBuilder(column: $table.alertPlan, builder: (column) => column);
 
   GeneratedColumnWithTypeConverter<Kind?, String> get kindOverride =>
-      $composableBuilder(
-        column: $table.kindOverride,
-        builder: (column) => column,
-      );
+      $composableBuilder(column: $table.kindOverride, builder: (column) => column);
 
-  GeneratedColumnWithTypeConverter<ReminderContext?, String>
-  get contextOverride => $composableBuilder(
-    column: $table.contextOverride,
-    builder: (column) => column,
-  );
+  GeneratedColumnWithTypeConverter<ReminderContext?, String> get contextOverride =>
+      $composableBuilder(column: $table.contextOverride, builder: (column) => column);
 
-  GeneratedColumn<String> get scope =>
-      $composableBuilder(column: $table.scope, builder: (column) => column);
+  GeneratedColumn<String> get scope => $composableBuilder(column: $table.scope, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get orphanedAt => $composableBuilder(
-    column: $table.orphanedAt,
-    builder: (column) => column,
-  );
+  GeneratedColumn<DateTime> get orphanedAt =>
+      $composableBuilder(column: $table.orphanedAt, builder: (column) => column);
 }
 
 class $$CalendarOverlaysTableTableManager
@@ -6197,30 +4970,18 @@ class $$CalendarOverlaysTableTableManager
           $$CalendarOverlaysTableAnnotationComposer,
           $$CalendarOverlaysTableCreateCompanionBuilder,
           $$CalendarOverlaysTableUpdateCompanionBuilder,
-          (
-            CalendarOverlayRow,
-            BaseReferences<
-              _$AppDatabase,
-              $CalendarOverlaysTable,
-              CalendarOverlayRow
-            >,
-          ),
+          (CalendarOverlayRow, BaseReferences<_$AppDatabase, $CalendarOverlaysTable, CalendarOverlayRow>),
           CalendarOverlayRow,
           PrefetchHooks Function()
         > {
-  $$CalendarOverlaysTableTableManager(
-    _$AppDatabase db,
-    $CalendarOverlaysTable table,
-  ) : super(
+  $$CalendarOverlaysTableTableManager(_$AppDatabase db, $CalendarOverlaysTable table)
+    : super(
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$CalendarOverlaysTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$CalendarOverlaysTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$CalendarOverlaysTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () => $$CalendarOverlaysTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$CalendarOverlaysTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$CalendarOverlaysTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<String> id = const Value.absent(),
@@ -6288,14 +5049,8 @@ class $$CalendarOverlaysTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable<$CalendarOverlaysTable, CalendarOverlayRow>(
-                    table,
-                  ),
-                  BaseReferences<
-                    _$AppDatabase,
-                    $CalendarOverlaysTable,
-                    CalendarOverlayRow
-                  >(db, table, e),
+                  e.readTable<$CalendarOverlaysTable, CalendarOverlayRow>(table),
+                  BaseReferences<_$AppDatabase, $CalendarOverlaysTable, CalendarOverlayRow>(db, table, e),
                 ),
               )
               .toList(),
@@ -6314,14 +5069,7 @@ typedef $$CalendarOverlaysTableProcessedTableManager =
       $$CalendarOverlaysTableAnnotationComposer,
       $$CalendarOverlaysTableCreateCompanionBuilder,
       $$CalendarOverlaysTableUpdateCompanionBuilder,
-      (
-        CalendarOverlayRow,
-        BaseReferences<
-          _$AppDatabase,
-          $CalendarOverlaysTable,
-          CalendarOverlayRow
-        >,
-      ),
+      (CalendarOverlayRow, BaseReferences<_$AppDatabase, $CalendarOverlaysTable, CalendarOverlayRow>),
       CalendarOverlayRow,
       PrefetchHooks Function()
     >;
@@ -6356,8 +5104,7 @@ typedef $$PlacesTableUpdateCompanionBuilder = PlacesCompanion Function({
   Value<int> rowid,
 });
 
-class $$PlacesTableFilterComposer
-    extends Composer<_$AppDatabase, $PlacesTable> {
+class $$PlacesTableFilterComposer extends Composer<_$AppDatabase, $PlacesTable> {
   $$PlacesTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -6365,71 +5112,42 @@ class $$PlacesTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<String> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get createdAt => $composableBuilder(
-    column: $table.createdAt,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
-    column: $table.updatedAt,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get deviceId => $composableBuilder(
-    column: $table.deviceId,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get deviceId =>
+      $composableBuilder(column: $table.deviceId, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
-    column: $table.deletedAt,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get name => $composableBuilder(
-    column: $table.name,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get name => $composableBuilder(column: $table.name, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<double> get latitude => $composableBuilder(
-    column: $table.latitude,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<double> get latitude =>
+      $composableBuilder(column: $table.latitude, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<double> get longitude => $composableBuilder(
-    column: $table.longitude,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<double> get longitude =>
+      $composableBuilder(column: $table.longitude, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get address => $composableBuilder(
-    column: $table.address,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get address =>
+      $composableBuilder(column: $table.address, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get radiusMeters => $composableBuilder(
-    column: $table.radiusMeters,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get radiusMeters =>
+      $composableBuilder(column: $table.radiusMeters, builder: (column) => ColumnFilters(column));
 
   ColumnWithTypeConverterFilters<PlaceIcon, PlaceIcon, String> get icon =>
-      $composableBuilder(
-        column: $table.icon,
-        builder: (column) => ColumnWithTypeConverterFilters(column),
-      );
+      $composableBuilder(column: $table.icon, builder: (column) => ColumnWithTypeConverterFilters(column));
 
   ColumnWithTypeConverterFilters<PlaceColor, PlaceColor, String> get color =>
-      $composableBuilder(
-        column: $table.color,
-        builder: (column) => ColumnWithTypeConverterFilters(column),
-      );
+      $composableBuilder(column: $table.color, builder: (column) => ColumnWithTypeConverterFilters(column));
 }
 
-class $$PlacesTableOrderingComposer
-    extends Composer<_$AppDatabase, $PlacesTable> {
+class $$PlacesTableOrderingComposer extends Composer<_$AppDatabase, $PlacesTable> {
   $$PlacesTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -6437,69 +5155,43 @@ class $$PlacesTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<String> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
-    column: $table.createdAt,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
-    column: $table.updatedAt,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get deviceId => $composableBuilder(
-    column: $table.deviceId,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get deviceId =>
+      $composableBuilder(column: $table.deviceId, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
-    column: $table.deletedAt,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get name => $composableBuilder(
-    column: $table.name,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<double> get latitude => $composableBuilder(
-    column: $table.latitude,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<double> get latitude =>
+      $composableBuilder(column: $table.latitude, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<double> get longitude => $composableBuilder(
-    column: $table.longitude,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<double> get longitude =>
+      $composableBuilder(column: $table.longitude, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get address => $composableBuilder(
-    column: $table.address,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get address =>
+      $composableBuilder(column: $table.address, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get radiusMeters => $composableBuilder(
-    column: $table.radiusMeters,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get radiusMeters =>
+      $composableBuilder(column: $table.radiusMeters, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get icon => $composableBuilder(
-    column: $table.icon,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get icon =>
+      $composableBuilder(column: $table.icon, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get color => $composableBuilder(
-    column: $table.color,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get color =>
+      $composableBuilder(column: $table.color, builder: (column) => ColumnOrderings(column));
 }
 
-class $$PlacesTableAnnotationComposer
-    extends Composer<_$AppDatabase, $PlacesTable> {
+class $$PlacesTableAnnotationComposer extends Composer<_$AppDatabase, $PlacesTable> {
   $$PlacesTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -6507,37 +5199,25 @@ class $$PlacesTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<String> get id =>
-      $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<String> get id => $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get createdAt =>
-      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+  GeneratedColumn<DateTime> get createdAt => $composableBuilder(column: $table.createdAt, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get updatedAt =>
-      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+  GeneratedColumn<DateTime> get updatedAt => $composableBuilder(column: $table.updatedAt, builder: (column) => column);
 
-  GeneratedColumn<String> get deviceId =>
-      $composableBuilder(column: $table.deviceId, builder: (column) => column);
+  GeneratedColumn<String> get deviceId => $composableBuilder(column: $table.deviceId, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get deletedAt =>
-      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+  GeneratedColumn<DateTime> get deletedAt => $composableBuilder(column: $table.deletedAt, builder: (column) => column);
 
-  GeneratedColumn<String> get name =>
-      $composableBuilder(column: $table.name, builder: (column) => column);
+  GeneratedColumn<String> get name => $composableBuilder(column: $table.name, builder: (column) => column);
 
-  GeneratedColumn<double> get latitude =>
-      $composableBuilder(column: $table.latitude, builder: (column) => column);
+  GeneratedColumn<double> get latitude => $composableBuilder(column: $table.latitude, builder: (column) => column);
 
-  GeneratedColumn<double> get longitude =>
-      $composableBuilder(column: $table.longitude, builder: (column) => column);
+  GeneratedColumn<double> get longitude => $composableBuilder(column: $table.longitude, builder: (column) => column);
 
-  GeneratedColumn<String> get address =>
-      $composableBuilder(column: $table.address, builder: (column) => column);
+  GeneratedColumn<String> get address => $composableBuilder(column: $table.address, builder: (column) => column);
 
-  GeneratedColumn<int> get radiusMeters => $composableBuilder(
-    column: $table.radiusMeters,
-    builder: (column) => column,
-  );
+  GeneratedColumn<int> get radiusMeters => $composableBuilder(column: $table.radiusMeters, builder: (column) => column);
 
   GeneratedColumnWithTypeConverter<PlaceIcon, String> get icon =>
       $composableBuilder(column: $table.icon, builder: (column) => column);
@@ -6566,12 +5246,9 @@ class $$PlacesTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$PlacesTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$PlacesTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$PlacesTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () => $$PlacesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$PlacesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$PlacesTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<String> id = const Value.absent(),
@@ -6636,11 +5313,7 @@ class $$PlacesTableTableManager
               .map(
                 (e) => (
                   e.readTable<$PlacesTable, PlaceRow>(table),
-                  BaseReferences<_$AppDatabase, $PlacesTable, PlaceRow>(
-                    db,
-                    table,
-                    e,
-                  ),
+                  BaseReferences<_$AppDatabase, $PlacesTable, PlaceRow>(db, table, e),
                 ),
               )
               .toList(),
@@ -6684,24 +5357,16 @@ class $$PrefsTableFilterComposer extends Composer<_$AppDatabase, $PrefsTable> {
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<String> get key => $composableBuilder(
-    column: $table.key,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get key => $composableBuilder(column: $table.key, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get value => $composableBuilder(
-    column: $table.value,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get value =>
+      $composableBuilder(column: $table.value, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
-    column: $table.updatedAt,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => ColumnFilters(column));
 }
 
-class $$PrefsTableOrderingComposer
-    extends Composer<_$AppDatabase, $PrefsTable> {
+class $$PrefsTableOrderingComposer extends Composer<_$AppDatabase, $PrefsTable> {
   $$PrefsTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -6709,24 +5374,17 @@ class $$PrefsTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<String> get key => $composableBuilder(
-    column: $table.key,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get key =>
+      $composableBuilder(column: $table.key, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get value => $composableBuilder(
-    column: $table.value,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get value =>
+      $composableBuilder(column: $table.value, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
-    column: $table.updatedAt,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => ColumnOrderings(column));
 }
 
-class $$PrefsTableAnnotationComposer
-    extends Composer<_$AppDatabase, $PrefsTable> {
+class $$PrefsTableAnnotationComposer extends Composer<_$AppDatabase, $PrefsTable> {
   $$PrefsTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -6734,14 +5392,11 @@ class $$PrefsTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<String> get key =>
-      $composableBuilder(column: $table.key, builder: (column) => column);
+  GeneratedColumn<String> get key => $composableBuilder(column: $table.key, builder: (column) => column);
 
-  GeneratedColumn<String> get value =>
-      $composableBuilder(column: $table.value, builder: (column) => column);
+  GeneratedColumn<String> get value => $composableBuilder(column: $table.value, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get updatedAt =>
-      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+  GeneratedColumn<DateTime> get updatedAt => $composableBuilder(column: $table.updatedAt, builder: (column) => column);
 }
 
 class $$PrefsTableTableManager
@@ -6764,45 +5419,26 @@ class $$PrefsTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$PrefsTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$PrefsTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$PrefsTableAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback:
-              ({
-                Value<String> key = const Value.absent(),
-                Value<String> value = const Value.absent(),
-                Value<DateTime> updatedAt = const Value.absent(),
-                Value<int> rowid = const Value.absent(),
-              }) => PrefsCompanion(
-                key: key,
-                value: value,
-                updatedAt: updatedAt,
-                rowid: rowid,
-              ),
-          createCompanionCallback:
-              ({
-                required String key,
-                required String value,
-                required DateTime updatedAt,
-                Value<int> rowid = const Value.absent(),
-              }) => PrefsCompanion.insert(
-                key: key,
-                value: value,
-                updatedAt: updatedAt,
-                rowid: rowid,
-              ),
+          createFilteringComposer: () => $$PrefsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$PrefsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$PrefsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> key = const Value.absent(),
+            Value<String> value = const Value.absent(),
+            Value<DateTime> updatedAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) => PrefsCompanion(key: key, value: value, updatedAt: updatedAt, rowid: rowid),
+          createCompanionCallback: ({
+            required String key,
+            required String value,
+            required DateTime updatedAt,
+            Value<int> rowid = const Value.absent(),
+          }) => PrefsCompanion.insert(key: key, value: value, updatedAt: updatedAt, rowid: rowid),
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
                   e.readTable<$PrefsTable, PrefRow>(table),
-                  BaseReferences<_$AppDatabase, $PrefsTable, PrefRow>(
-                    db,
-                    table,
-                    e,
-                  ),
+                  BaseReferences<_$AppDatabase, $PrefsTable, PrefRow>(db, table, e),
                 ),
               )
               .toList(),
@@ -6825,23 +5461,20 @@ typedef $$PrefsTableProcessedTableManager =
       PrefRow,
       PrefetchHooks Function()
     >;
-typedef $$MetricsQueueTableCreateCompanionBuilder =
-    MetricsQueueCompanion Function({
-      Value<int> id,
-      required String name,
-      required String props,
-      required DateTime at,
-    });
-typedef $$MetricsQueueTableUpdateCompanionBuilder =
-    MetricsQueueCompanion Function({
-      Value<int> id,
-      Value<String> name,
-      Value<String> props,
-      Value<DateTime> at,
-    });
+typedef $$MetricsQueueTableCreateCompanionBuilder = MetricsQueueCompanion Function({
+  Value<int> id,
+  required String name,
+  required String props,
+  required DateTime at,
+});
+typedef $$MetricsQueueTableUpdateCompanionBuilder = MetricsQueueCompanion Function({
+  Value<int> id,
+  Value<String> name,
+  Value<String> props,
+  Value<DateTime> at,
+});
 
-class $$MetricsQueueTableFilterComposer
-    extends Composer<_$AppDatabase, $MetricsQueueTable> {
+class $$MetricsQueueTableFilterComposer extends Composer<_$AppDatabase, $MetricsQueueTable> {
   $$MetricsQueueTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -6849,29 +5482,17 @@ class $$MetricsQueueTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get name => $composableBuilder(
-    column: $table.name,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get name => $composableBuilder(column: $table.name, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get props => $composableBuilder(
-    column: $table.props,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get props =>
+      $composableBuilder(column: $table.props, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get at => $composableBuilder(
-    column: $table.at,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get at => $composableBuilder(column: $table.at, builder: (column) => ColumnFilters(column));
 }
 
-class $$MetricsQueueTableOrderingComposer
-    extends Composer<_$AppDatabase, $MetricsQueueTable> {
+class $$MetricsQueueTableOrderingComposer extends Composer<_$AppDatabase, $MetricsQueueTable> {
   $$MetricsQueueTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -6879,29 +5500,19 @@ class $$MetricsQueueTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get name => $composableBuilder(
-    column: $table.name,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get props => $composableBuilder(
-    column: $table.props,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get props =>
+      $composableBuilder(column: $table.props, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get at => $composableBuilder(
-    column: $table.at,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get at =>
+      $composableBuilder(column: $table.at, builder: (column) => ColumnOrderings(column));
 }
 
-class $$MetricsQueueTableAnnotationComposer
-    extends Composer<_$AppDatabase, $MetricsQueueTable> {
+class $$MetricsQueueTableAnnotationComposer extends Composer<_$AppDatabase, $MetricsQueueTable> {
   $$MetricsQueueTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -6909,17 +5520,13 @@ class $$MetricsQueueTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<int> get id =>
-      $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<int> get id => $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<String> get name =>
-      $composableBuilder(column: $table.name, builder: (column) => column);
+  GeneratedColumn<String> get name => $composableBuilder(column: $table.name, builder: (column) => column);
 
-  GeneratedColumn<String> get props =>
-      $composableBuilder(column: $table.props, builder: (column) => column);
+  GeneratedColumn<String> get props => $composableBuilder(column: $table.props, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get at =>
-      $composableBuilder(column: $table.at, builder: (column) => column);
+  GeneratedColumn<DateTime> get at => $composableBuilder(column: $table.at, builder: (column) => column);
 }
 
 class $$MetricsQueueTableTableManager
@@ -6933,10 +5540,7 @@ class $$MetricsQueueTableTableManager
           $$MetricsQueueTableAnnotationComposer,
           $$MetricsQueueTableCreateCompanionBuilder,
           $$MetricsQueueTableUpdateCompanionBuilder,
-          (
-            MetricRow,
-            BaseReferences<_$AppDatabase, $MetricsQueueTable, MetricRow>,
-          ),
+          (MetricRow, BaseReferences<_$AppDatabase, $MetricsQueueTable, MetricRow>),
           MetricRow,
           PrefetchHooks Function()
         > {
@@ -6945,39 +5549,26 @@ class $$MetricsQueueTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$MetricsQueueTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$MetricsQueueTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$MetricsQueueTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () => $$MetricsQueueTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$MetricsQueueTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$MetricsQueueTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback: ({
             Value<int> id = const Value.absent(),
             Value<String> name = const Value.absent(),
             Value<String> props = const Value.absent(),
             Value<DateTime> at = const Value.absent(),
           }) => MetricsQueueCompanion(id: id, name: name, props: props, at: at),
-          createCompanionCallback:
-              ({
-                Value<int> id = const Value.absent(),
-                required String name,
-                required String props,
-                required DateTime at,
-              }) => MetricsQueueCompanion.insert(
-                id: id,
-                name: name,
-                props: props,
-                at: at,
-              ),
+          createCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            required String name,
+            required String props,
+            required DateTime at,
+          }) => MetricsQueueCompanion.insert(id: id, name: name, props: props, at: at),
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
                   e.readTable<$MetricsQueueTable, MetricRow>(table),
-                  BaseReferences<_$AppDatabase, $MetricsQueueTable, MetricRow>(
-                    db,
-                    table,
-                    e,
-                  ),
+                  BaseReferences<_$AppDatabase, $MetricsQueueTable, MetricRow>(db, table, e),
                 ),
               )
               .toList(),
@@ -7004,16 +5595,11 @@ typedef $$MetricsQueueTableProcessedTableManager =
 class $AppDatabaseManager {
   final _$AppDatabase _db;
   $AppDatabaseManager(this._db);
-  $$RemindersTableTableManager get reminders =>
-      $$RemindersTableTableManager(_db, _db.reminders);
-  $$OccurrencesTableTableManager get occurrences =>
-      $$OccurrencesTableTableManager(_db, _db.occurrences);
+  $$RemindersTableTableManager get reminders => $$RemindersTableTableManager(_db, _db.reminders);
+  $$OccurrencesTableTableManager get occurrences => $$OccurrencesTableTableManager(_db, _db.occurrences);
   $$CalendarOverlaysTableTableManager get calendarOverlays =>
       $$CalendarOverlaysTableTableManager(_db, _db.calendarOverlays);
-  $$PlacesTableTableManager get places =>
-      $$PlacesTableTableManager(_db, _db.places);
-  $$PrefsTableTableManager get prefs =>
-      $$PrefsTableTableManager(_db, _db.prefs);
-  $$MetricsQueueTableTableManager get metricsQueue =>
-      $$MetricsQueueTableTableManager(_db, _db.metricsQueue);
+  $$PlacesTableTableManager get places => $$PlacesTableTableManager(_db, _db.places);
+  $$PrefsTableTableManager get prefs => $$PrefsTableTableManager(_db, _db.prefs);
+  $$MetricsQueueTableTableManager get metricsQueue => $$MetricsQueueTableTableManager(_db, _db.metricsQueue);
 }

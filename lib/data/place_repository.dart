@@ -46,10 +46,9 @@ class PlaceRepository {
   }
 
   /// DAT-1 soft delete / Undo.
-  Future<void> setDeleted(String id, bool deleted) =>
-      (_db.update(_db.places)..where((t) => t.id.equals(id))).write(
-        PlacesCompanion(deletedAt: Value(deleted ? _now() : null), updatedAt: Value(_now())),
-      );
+  Future<void> setDeleted(String id, bool deleted) => (_db.update(_db.places)..where((t) => t.id.equals(id))).write(
+    PlacesCompanion(deletedAt: Value(deleted ? _now() : null), updatedAt: Value(_now())),
+  );
 
   Future<Place?> byId(String id) async {
     final row = await (_db.select(_db.places)..where((t) => t.id.equals(id))).getSingleOrNull();

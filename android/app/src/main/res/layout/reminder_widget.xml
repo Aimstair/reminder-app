@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- S-61 home-screen widget (mockup 05), 4×2 by default: on the left the day + date and "N left",
-     then the next 3 items with type-colored bars; on the right a tall [+ Add]. Fixed row heights
-     and single-line text so nothing overlaps. -->
+     then up to 3 items with type-colored bars; on the right a tall [+ Add]. The three row slots
+     share the height under the header evenly, so the list fills the widget at any size. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
@@ -70,26 +70,32 @@
             android:textSize="14sp" />
 
         <LinearLayout android:id="@+id/widget_row1" style="@style/WidgetRow">
-            <ImageView android:id="@+id/widget_row1_bar" style="@style/WidgetBar" />
-            <LinearLayout style="@style/WidgetRowText">
-                <TextView android:id="@+id/widget_row1_title" style="@style/WidgetRowTitle" />
-                <TextView android:id="@+id/widget_row1_when" style="@style/WidgetRowWhen" />
+            <LinearLayout style="@style/WidgetRowContent">
+                <ImageView android:id="@+id/widget_row1_bar" style="@style/WidgetBar" />
+                <LinearLayout style="@style/WidgetRowText">
+                    <TextView android:id="@+id/widget_row1_title" style="@style/WidgetRowTitle" />
+                    <TextView android:id="@+id/widget_row1_when" style="@style/WidgetRowWhen" />
+                </LinearLayout>
             </LinearLayout>
         </LinearLayout>
 
         <LinearLayout android:id="@+id/widget_row2" style="@style/WidgetRow">
-            <ImageView android:id="@+id/widget_row2_bar" style="@style/WidgetBar" />
-            <LinearLayout style="@style/WidgetRowText">
-                <TextView android:id="@+id/widget_row2_title" style="@style/WidgetRowTitle" />
-                <TextView android:id="@+id/widget_row2_when" style="@style/WidgetRowWhen" />
+            <LinearLayout style="@style/WidgetRowContent">
+                <ImageView android:id="@+id/widget_row2_bar" style="@style/WidgetBar" />
+                <LinearLayout style="@style/WidgetRowText">
+                    <TextView android:id="@+id/widget_row2_title" style="@style/WidgetRowTitle" />
+                    <TextView android:id="@+id/widget_row2_when" style="@style/WidgetRowWhen" />
+                </LinearLayout>
             </LinearLayout>
         </LinearLayout>
 
         <LinearLayout android:id="@+id/widget_row3" style="@style/WidgetRow">
-            <ImageView android:id="@+id/widget_row3_bar" style="@style/WidgetBar" />
-            <LinearLayout style="@style/WidgetRowText">
-                <TextView android:id="@+id/widget_row3_title" style="@style/WidgetRowTitle" />
-                <TextView android:id="@+id/widget_row3_when" style="@style/WidgetRowWhen" />
+            <LinearLayout style="@style/WidgetRowContent">
+                <ImageView android:id="@+id/widget_row3_bar" style="@style/WidgetBar" />
+                <LinearLayout style="@style/WidgetRowText">
+                    <TextView android:id="@+id/widget_row3_title" style="@style/WidgetRowTitle" />
+                    <TextView android:id="@+id/widget_row3_when" style="@style/WidgetRowWhen" />
+                </LinearLayout>
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>

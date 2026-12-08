@@ -1,6 +1,6 @@
 # Types ${TEXT} into a fresh capture sheet and saves it. First save with alerts runs PRM-6
 # (precise-timing explainer + test-reminder sheet on the emulator) — dismissed if shown.
-appId: app.aimstair.reminder_app
+appId: com.aimteralabs.reminderapp
 ---
 - tapOn: "New reminder"
 - inputText: ${TEXT}

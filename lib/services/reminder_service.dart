@@ -31,8 +31,11 @@ class ReminderService {
   List<Reminder> Function() calendarReminders = () => const [];
 
   /// Extra alarms computed from the same data (DIG-3 digest notification); set by AppServices.
-  List<PlannedAlarm> Function(List<Reminder> active, Map<String, Occurrence> saved, DateTime now) extraAlarms =
-      (_, _, _) => const [];
+  List<PlannedAlarm> Function(List<Reminder> active, Map<String, Occurrence> saved, DateTime now) extraAlarms = (
+    _,
+    _,
+    _,
+  ) => const [];
 
   /// LOC-13: runs after every alarm sync (geofences follow the same data); set by AppServices.
   Future<void> Function() afterSync = () async {};
@@ -230,22 +233,24 @@ class ReminderService {
   Future<void> reschedule(Reminder r, DateTime occurrenceKey, DateTime newStart) async {
     final occ = await occurrences.find(r.id, occurrenceKey);
     final currentStart = occ?.overrideStart ?? occurrenceKey;
-    final currentEnd = occ?.overrideEnd ??
-        (r.timing.end == null ? null : currentStart.add(r.timing.end!.difference(r.timing.start)));
+    final currentEnd =
+        occ?.overrideEnd ?? (r.timing.end == null ? null : currentStart.add(r.timing.end!.difference(r.timing.start)));
     final newEnd = currentEnd?.add(newStart.difference(currentStart));
     final type = r.timing.type;
     final start = type == TimingType.date ? dateOnly(newStart) : newStart;
 
     if (r.rrule == null || r.repeatMode == RecurrenceMode.afterCompletion) {
-      await reminders.update(r.copyWith(
-        timing: Timing(
-          type: type,
-          start: start,
-          end: newEnd,
-          timeZone: r.timing.timeZone,
-          timeZoneSetManually: r.timing.timeZoneSetManually,
+      await reminders.update(
+        r.copyWith(
+          timing: Timing(
+            type: type,
+            start: start,
+            end: newEnd,
+            timeZone: r.timing.timeZone,
+            timeZoneSetManually: r.timing.timeZoneSetManually,
+          ),
         ),
-      ));
+      );
     } else {
       await occurrences.save(
         reminderId: r.id,
@@ -331,9 +336,11 @@ class ReminderService {
   Future<int> moveUpcomingToZone(String from, String to) async {
     final list = await upcomingInZone(from);
     for (final r in list) {
-      await reminders.update(r.copyWith(
-        timing: Timing(type: r.timing.type, start: r.timing.start, end: r.timing.end, timeZone: to),
-      ));
+      await reminders.update(
+        r.copyWith(
+          timing: Timing(type: r.timing.type, start: r.timing.start, end: r.timing.end, timeZone: to),
+        ),
+      );
     }
     await resync();
     return list.length;

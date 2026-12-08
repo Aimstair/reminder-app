@@ -33,6 +33,10 @@
               android:name="io.flutter.embedding.android.NormalTheme"
               android:resource="@style/NormalTheme"
               />
+            <!-- Notification taps carry a reminder://open/… URI (unique per alarm). Flutter would
+                 hand it to go_router as a route and show "Page not found"; the app reads the
+                 launch action itself (NTF-3), so deep linking stays off. -->
+            <meta-data android:name="flutter_deeplinking_enabled" android:value="false" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
@@ -67,8 +71,6 @@
         <receiver android:name=".alarms.ActionReceiver" android:exported="false" />
         <!-- LOC-7: place geofences fire natively too -->
         <receiver android:name=".places.GeofenceReceiver" android:exported="false" />
-        <!-- S-19 / S-24 maps: key from android/local.properties MAPS_API_KEY (not in git) -->
-        <meta-data android:name="com.google.android.geo.API_KEY" android:value="${mapsApiKey}" />
         <receiver android:name=".alarms.BootReceiver" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />

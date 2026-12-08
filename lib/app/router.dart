@@ -12,6 +12,8 @@ import '../features/places/places_page.dart';
 import '../features/search/search_page.dart';
 import '../features/settings/settings_pages.dart';
 import '../spike/alarm_spike_page.dart';
+import '../ui/motion.dart';
+import '../ui/tokens.dart';
 import 'home_shell.dart';
 
 final rootNavigatorKey = GlobalKey<NavigatorState>();
@@ -27,6 +29,24 @@ DateTime? parseOccurrenceSegment(String s) {
     int.parse(s.substring(10, 12)),
   );
 }
+
+/// Opening a reminder or Places: the page rises in with a fade and a small zoom, and settles back
+/// out the same way. Fade only under Reduce Motion.
+Page<void> zoomPage(GoRouterState state, Widget child) => CustomTransitionPage<void>(
+  key: state.pageKey,
+  child: child,
+  transitionDuration: Motion.emphasized,
+  reverseTransitionDuration: Motion.standard,
+  transitionsBuilder: (context, animation, _, child) {
+    final a = CurvedAnimation(parent: animation, curve: Curves.easeOutCubic, reverseCurve: Curves.easeInCubic);
+    final fade = FadeTransition(opacity: a, child: child);
+    if (reduceMotion(context)) return fade;
+    return SlideTransition(
+      position: Tween(begin: const Offset(0, 0.04), end: Offset.zero).animate(a),
+      child: ScaleTransition(scale: Tween(begin: 0.94, end: 1.0).animate(a), child: fade),
+    );
+  },
+);
 
 GoRouter buildRouter(PrefsRepository prefs) => GoRouter(
   navigatorKey: rootNavigatorKey,
@@ -46,14 +66,17 @@ GoRouter buildRouter(PrefsRepository prefs) => GoRouter(
     ),
     GoRoute(
       path: '/item/:id/:key',
-      builder: (_, state) => DetailPage(
-        reminderId: Uri.decodeComponent(state.pathParameters['id']!),
-        occurrenceKey: parseOccurrenceSegment(state.pathParameters['key']!) ?? DateTime.utc(1970),
+      pageBuilder: (_, state) => zoomPage(
+        state,
+        DetailPage(
+          reminderId: Uri.decodeComponent(state.pathParameters['id']!),
+          occurrenceKey: parseOccurrenceSegment(state.pathParameters['key']!) ?? DateTime.utc(1970),
+        ),
       ),
     ),
     GoRoute(path: '/search', builder: (_, _) => const SearchPage()),
     GoRoute(path: '/completed', builder: (_, _) => const CompletedPage()),
-    GoRoute(path: '/places', builder: (_, _) => const PlacesPage()), // S-19
+    GoRoute(path: '/places', pageBuilder: (_, state) => zoomPage(state, const PlacesPage())), // S-19
     GoRoute(
       path: '/settings',
       builder: (_, _) => const SettingsPage(),

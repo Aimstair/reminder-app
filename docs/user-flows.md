@@ -200,12 +200,13 @@ Entry points: swipe left on a list item · **[Reschedule]** on detail · from di
 
 ### FL-15 Daily digest
 1. At digest time (08:00 default) → if there's content, notification *"3 overdue · 1 missed · 1 birthday this week"* **[Open]** (`DIG-3`).
-2. Home shows the **digest card** at the top with sections (`DIG-2`):
-   - Overdue — each with **[Done]** / **[Reschedule]**; after 30 days overdue: *"Still relevant?"* **[Keep]** / **[Skip]** (`OVD-3`)
-   - Missed alerts — each with **[Done]** / **[Reschedule]**
-   - Coming up — occasions in the next 7 days not prepared — **[I'm prepared]**
+2. Home shows the **digest card** at the top — only when there's something the list doesn't already show (`DIG-1`):
+   - Overdue for 30+ days: *"Still relevant?"* **[Keep]** / **[Skip]** (`OVD-3`)
+   - Missed alerts
    - Removed from calendar — informational
-3. **[Dismiss]** hides the card until tomorrow's digest. Nothing in it → no card, no notification.
+   - New birthdays in your contacts — **[Add]** (`CON-6`)
+   Ordinary overdue items and upcoming occasions stay in the list only (Overdue group, Today, This week).
+3. **[Dismiss]** hides the card until tomorrow's digest. Nothing in it → no card; no notification when `DIG-2` is empty too.
 
 ---
 
@@ -252,7 +253,7 @@ Entry points: swipe left on a list item · **[Reschedule]** on detail · from di
 1. Drawer → **Places** (or view menu → Places) → **S-19**: map of saved places with their circles + list. First visit with no places → empty state *No places yet* + **[+]**.
 2. **[+]** → **place picker (S-24)**. First time: *System dialog* precise location "while using the app" (`PRM-9`); denied → picker still works by search and dragging the map.
 3. Search "trader joe's" → pick a result → map centers, name filled → choose icon 🛒 and color → drag **Within** to 300 m → **[Use this place]**.
-   ⤷ Or tap a saved place chip (Home) — no setup needed. ⤷ Or long-press the map on S-19 to start here at that point.
+   ⤷ Or tap a saved place chip (Home) — no setup needed. ⤷ Or tap the map on S-19 (or search) to drop the pin there, then **[+]** starts here at that point.
 4. **Form (S-25):** type "Buy milk" · Arrive ✓ · Active **Any day** · Hours *Any time* · Remind me **First time** → **[Save]**.
 5. First place reminder ever → **S-09** explainer → **[Open settings]** → user picks *Allow all the time* → back → reminder active (green dot). ⤷ **[Not now]** → saved, *Waiting for location access* (G11).
 6. Days later the user walks into Trader Joe's → notification **Buy milk** · *Arrived at Trader Joe's* · **[In 1 hour]** **[Next time]** **[Done]** (`LOC-9`).

@@ -33,8 +33,13 @@ class Digest {
   /// DIG-2 §4 (CAL-8): titles of events with alerts that disappeared from the calendar.
   final List<String> removedFromCalendar;
 
+  /// DIG-3: nothing to notify about.
   bool get isEmpty =>
       overdue.isEmpty && missed == 0 && upcomingOccasions.isEmpty && removedFromCalendar.isEmpty;
+
+  /// DIG-1: the in-app card only shows what the list can't — "Still relevant?" items, missed alerts,
+  /// events removed from the calendar. Plain overdue items and upcoming occasions are already listed.
+  bool get showsCard => stale.isNotEmpty || missed > 0 || removedFromCalendar.isNotEmpty;
 }
 
 Digest buildDigest({

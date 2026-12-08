@@ -18,22 +18,19 @@ bool get crashReportingEnabled => _dsn.isNotEmpty && kReleaseMode;
 /// Runs [app] inside Sentry when enabled, otherwise just runs it.
 Future<void> runWithCrashReporting(FutureOr<void> Function() app) async {
   if (!crashReportingEnabled) return app();
-  await SentryFlutter.init(
-    (o) {
-      o.dsn = _dsn;
-      o.release = 'reminder-app@$appVersion';
-      o.sendDefaultPii = false;
-      o.attachScreenshot = false; // view hierarchy is off by default too
-      o.attachThreads = false;
-      o.enableUserInteractionBreadcrumbs = false;
-      o.enableAutoNativeBreadcrumbs = false;
-      o.maxBreadcrumbs = 0;
-      o.beforeBreadcrumb = (_, _) => null;
-      o.beforeSend = (event, _) => scrubEvent(event);
-      o.tracesSampleRate = 0; // crashes only, no performance tracing
-    },
-    appRunner: app,
-  );
+  await SentryFlutter.init((o) {
+    o.dsn = _dsn;
+    o.release = 'reminder-app@$appVersion';
+    o.sendDefaultPii = false;
+    o.attachScreenshot = false; // view hierarchy is off by default too
+    o.attachThreads = false;
+    o.enableUserInteractionBreadcrumbs = false;
+    o.enableAutoNativeBreadcrumbs = false;
+    o.maxBreadcrumbs = 0;
+    o.beforeBreadcrumb = (_, _) => null;
+    o.beforeSend = (event, _) => scrubEvent(event);
+    o.tracesSampleRate = 0; // crashes only, no performance tracing
+  }, appRunner: app);
 }
 
 /// Removes everything that could contain user text; keeps error types, stack traces and

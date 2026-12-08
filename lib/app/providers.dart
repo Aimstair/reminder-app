@@ -189,7 +189,17 @@ final digestProvider = Provider<Digest?>((ref) {
     missed: ref.watch(missedCountProvider).value ?? 0,
     removedFromCalendar: s.calendar.removedTitles,
   );
-  return d.isEmpty && s.contacts.suggestions.isEmpty ? null : d;
+  // OVD-3 Keep: a kept item isn't asked about again.
+  final kept = repo.stringSet('stale_kept');
+  final card = Digest(
+    overdue: d.overdue,
+    stale: d.stale.where((i) => !kept.contains(i.occurrenceId)).toList(),
+    missed: d.missed,
+    upcomingOccasions: d.upcomingOccasions,
+    removedFromCalendar: d.removedFromCalendar,
+  );
+  // DIG-1: only when there's something the list doesn't already show.
+  return card.showsCard || s.contacts.suggestions.isNotEmpty ? card : null;
 });
 
 /// PRM-5 permission state; refreshed on resume.
@@ -265,7 +275,9 @@ final geofenceStateProvider = StreamProvider<GeofenceState>((ref) async* {
 });
 
 /// PRM-10: location permission and services. Invalidate after returning from Settings.
-final locationStatusProvider = FutureProvider<LocationStatus>((ref) => ref.watch(servicesProvider).places.refreshStatus());
+final locationStatusProvider = FutureProvider<LocationStatus>(
+  (ref) => ref.watch(servicesProvider).places.refreshStatus(),
+);
 
 /// Where the phone is, for distances on Places screens — only when location is already allowed (PRM-9).
 final hereProvider = FutureProvider<GeoPoint?>((ref) async {

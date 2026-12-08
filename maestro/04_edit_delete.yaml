@@ -1,5 +1,5 @@
 # FL-13: edit the title in the full editor, then delete; Undo brings it back.
-appId: app.aimstair.reminder_app
+appId: com.aimteralabs.reminderapp
 name: FL-13 edit and delete
 ---
 - runFlow: common/fresh_app.yaml

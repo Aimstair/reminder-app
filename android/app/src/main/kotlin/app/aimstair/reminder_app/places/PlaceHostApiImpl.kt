@@ -113,17 +113,30 @@ class PlaceHostApiImpl(private val activity: Activity) : PlaceHostApi {
         }.getOrNull()
     }
 
-    /** A business name when the geocoder has one ("Trader Joe's"), else the street line. */
+    /**
+     * A business name when the geocoder has one ("Trader Joe's"), else the street line. Google plus codes
+     * ("H24F+X35") are not names: then what the user searched for, or the street / area.
+     */
     private fun Address.toResult(query: String?): PlaceResult {
-        val line = getAddressLine(0) ?: listOfNotNull(thoroughfare, locality).joinToString(", ")
-        val feature = featureName?.takeIf { f -> f.isNotBlank() && f.any { it.isLetter() } && f != thoroughfare }
-        val name = feature ?: line.substringBefore(',').ifBlank { query ?: line }
+        val raw = getAddressLine(0) ?: listOfNotNull(thoroughfare, locality).joinToString(", ")
+        val line = if (raw.substringBefore(',').trim().isPlusCode()) raw.substringAfter(',').trim() else raw
+        val feature = featureName?.takeIf { f ->
+            f.isNotBlank() && f.any { it.isLetter() } && f != thoroughfare && !f.isPlusCode()
+        }
+        val name = feature
+            ?: query?.trim()?.takeIf { it.isNotEmpty() && raw.substringBefore(',').trim().isPlusCode() }
+            ?: line.substringBefore(',').trim().ifBlank { null }
+            ?: query?.trim()
+            ?: line
         return PlaceResult(name, line, latitude, longitude)
     }
+
+    private fun String.isPlusCode() = PLUS_CODE.matches(trim().substringBefore(' '))
 
     companion object {
         private const val REQ_LOCATION = 4711
         private const val REQ_BACKGROUND = 4712
         private const val MAX_RESULTS = 8
+        private val PLUS_CODE = Regex("""^[2-9CFGHJMPQRVWX]{2,8}\+[2-9CFGHJMPQRVWX]*$""") // Google plus code, e.g. H24F+X35
     }
 }

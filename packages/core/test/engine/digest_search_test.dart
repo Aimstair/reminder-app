@@ -35,6 +35,29 @@ void main() {
     expect(d.isEmpty, isFalse);
   });
 
+  test('DIG-1 card only for what the list cannot show; DIG-3 still notifies', () {
+    Digest build(List<Reminder> reminders, {int missed = 0, List<String> removed = const []}) => buildDigest(
+      reminders: reminders,
+      saved: {},
+      prefs: _prefs,
+      now: _now,
+      missed: missed,
+      removedFromCalendar: removed,
+    );
+    // Overdue yesterday + a birthday this week: both are in the list already.
+    final listed = build([
+      _r('Yesterday', Kind.task, DateTime.utc(2026, 10, 4)),
+      _r("Mom's birthday", Kind.occasion, DateTime.utc(2026, 10, 9)),
+    ]);
+    expect(listed.showsCard, isFalse);
+    expect(listed.isEmpty, isFalse, reason: 'the digest notification still goes out');
+
+    expect(build([_r('Old bill', Kind.task, DateTime.utc(2026, 8, 20))]).showsCard, isTrue, reason: 'OVD-3');
+    expect(build([], missed: 2).showsCard, isTrue);
+    expect(build([], removed: ['Dentist']).showsCard, isTrue);
+    expect(build([]).showsCard, isFalse);
+  });
+
   test('DIG-1 card shows from digest time until dismissed for the day', () {
     final early = wallToInstant(DateTime.utc(2026, 10, 5, 7), _ny);
     expect(digestVisible(prefs: _prefs, now: early), isFalse);

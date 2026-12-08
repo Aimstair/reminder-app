@@ -130,7 +130,7 @@ Walk or drive in and out of a test place (200 m radius). Pass = notification wit
 - [ ] Performance budgets met
 - [ ] **Permissions declared & justified:** `POST_NOTIFICATIONS`, `SCHEDULE_EXACT_ALARM` (and Play's exact-alarm declaration — check whether the app qualifies for `USE_EXACT_ALARM`), `RECEIVE_BOOT_COMPLETED`, `READ_CALENDAR`, `READ_CONTACTS` (prominent in-app disclosure before the request, `PRM-8`), `ACCESS_FINE_LOCATION` + `ACCESS_BACKGROUND_LOCATION` (prominent disclosure S-09; **Play Console background-location declaration + demo video** — allow extra review time)
 - [ ] **Data safety form**: data stays on device in v1.0; crash/analytics data described; no contact or calendar data collected off-device
-- [ ] Privacy policy published (covers calendar, contacts and location access; Google Maps / Geocoder requests)
+- [ ] Privacy policy published (covers calendar, contacts and location access; OpenFreeMap map tiles / Google Geocoder requests)
 - [ ] Maps API key restricted to the release package + SHA-1, not in git
 - [ ] Final app name, icon, store listing, screenshots (D2) — lead with occasions + bills
 - [ ] Translation keys complete (no hard-coded strings)

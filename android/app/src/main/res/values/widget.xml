@@ -15,12 +15,30 @@
     <color name="widget_text_secondary">#993C3C43</color>
     <color name="widget_accent">#FF007AFF</color>
 
-    <!-- Fixed 34dp rows, 6dp apart (12 + 36 + 3 × 40 + 12 = 180dp): three fit in a 4×2 widget. -->
+    <!-- Light and dark sets: the widget follows the app's theme setting (Settings → Views), which
+         can differ from the phone's dark mode, so ReminderWidget picks one when it renders. -->
+    <color name="widget_surface_light">#FFFFFFFF</color>
+    <color name="widget_text_light">#FF000000</color>
+    <color name="widget_text_secondary_light">#993C3C43</color>
+    <color name="widget_accent_light">#FF007AFF</color>
+    <color name="widget_surface_dark">#FF1C1C1E</color>
+    <color name="widget_text_dark">#FFFFFFFF</color>
+    <color name="widget_text_secondary_dark">#99EBEBF5</color>
+    <color name="widget_accent_dark">#FF0A84FF</color>
+
+    <!-- Three equal slots fill the space under the header; each row is centred in its slot. -->
     <style name="WidgetRow">
         <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">34dp</item>
-        <item name="android:layout_marginTop">6dp</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:layout_weight">1</item>
         <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+    </style>
+
+    <!-- Bar + two text lines; the bar stretches to the text's height. -->
+    <style name="WidgetRowContent">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
         <item name="android:orientation">horizontal</item>
     </style>
 

@@ -5,3 +5,6 @@ const appVersion = '1.0.0';
 
 /// Send feedback (S-58) goes here.
 const feedbackEmail = 'aimteralabs@gmail.com';
+
+/// Full privacy policy (S-58, Play listing). Source: docs/release/privacy-policy.md.
+const privacyPolicyUrl = 'https://aimstair.app/reminderapp/privacy';

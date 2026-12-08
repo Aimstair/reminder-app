@@ -490,7 +490,8 @@ class ViewSettingsPage extends ConsumerWidget {
         GroupCaption(l10n.setTheme),
         PreviewChoices<String>(
           selected: theme,
-          onChanged: (v) => repo.set(PrefKeys.theme, v),
+          // The widget follows the app's theme too, so redraw it.
+          onChanged: (v) => repo.set(PrefKeys.theme, v).then((_) => ref.read(servicesProvider).updateWidget()),
           items: [
             (value: 'system', label: l10n.themeSystem, preview: const MiniScreen.system()),
             (value: 'light', label: l10n.themeLight, preview: const MiniScreen.light()),
@@ -714,7 +715,13 @@ class AboutPage extends ConsumerWidget {
                 builder: (ctx) => AlertDialog(
                   title: Text(l10n.aboutPrivacy),
                   content: Text(l10n.privacyText),
-                  actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: Text(l10n.actionClose))],
+                  actions: [
+                    TextButton(
+                      onPressed: () => launchUrl(Uri.parse(privacyPolicyUrl), mode: LaunchMode.externalApplication),
+                      child: Text(l10n.privacyReadFull),
+                    ),
+                    TextButton(onPressed: () => Navigator.pop(ctx), child: Text(l10n.actionClose)),
+                  ],
                 ),
               ),
             ),

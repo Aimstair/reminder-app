@@ -199,7 +199,7 @@ Calendars section is collapsed by default; when some are filtered out it shows "
 
 ### Digest card (S-41)
 - Title: **Your day** · Dismiss: **Dismiss**
-- Sections: **Overdue** · **Missed while you were away** · **Coming up** · **Removed from your calendar**
+- Sections: **Overdue** (only items overdue for a month, `OVD-3`) · **Missed while you were away** · **Removed from your calendar** · **New birthdays in your contacts**
 - Old overdue (`OVD-3`): "Overdue for a month. Still relevant?" — **Keep** / **Skip**
 
 ---
@@ -208,7 +208,7 @@ Calendars section is collapsed by default; when some are filtered out it shows "
 
 **Entry points:** drawer item *Places* (count of waiting reminders) · view menu *Places*.
 
-**Places screen (S-19):** title *Places* · filter chips *All · Active now · Paused* · sheet title *Nearby* + "{n} reminders" · place header distance "{distance}" (e.g. *0.2 mi*) · row subline "{Arrive · Leave · Arrive or leave} · {active}, {hours}" ("Arrive · Tue, 6 – 10 PM"; any day is left out: "Leave · Any time") · pill *Active* — active: *Any day* · *{date}* · {repeat summary}; hours: *Any time* · "{from} – {to}" · status *Active now* (green dot) · *Paused* · *Waiting for location access* · place menu *Edit place* · *Delete place* · count "{n} reminders".
+**Places screen (S-19):** search placeholder *Search places* (no results and offline reuse the S-24 and §9 texts) · filter chips *All · Active now · Paused* · sheet title *Nearby* + "{n} reminders" · place header distance "{distance}" (e.g. *0.2 mi*) · row subline "{Arrive · Leave · Arrive or leave} · {active}, {hours}" ("Arrive · Tue, 6 – 10 PM"; any day is left out: "Leave · Any time") · pill *Active* — active: *Any day* · *{date}* · {repeat summary}; hours: *Any time* · "{from} – {to}" · status *Active now* (green dot) · *Paused* · *Waiting for location access* · place menu *Edit place* · *Delete place* · count "{n} reminders".
 Empty state (bell + pin): **No places yet** · Pin a place and get reminded when you arrive or leave. · **Add a place**
 Banners: `PRM-10` *Place reminders need location set to "Allow all the time".* — **Fix** · *Turn on Precise location so arrivals are noticed.* — **Fix** · *Location is off — place reminders are paused.* — **Turn on** · `LOC-14` *Only the 100 nearest places are being watched.*
 Delete dialog: **Delete {place}?** · "Its {n} reminders will be deleted too." · **Delete** / **Cancel** · snackbar "Deleted {place} — Undo".
@@ -235,6 +235,11 @@ Saved snackbar: "Saved · rings at {place}" — **Undo**
 
 **Reminder detail buttons:** Done · I'm prepared · Reschedule · Skip · Edit · Delete
 **Detail status card:** Pending · Overdue · Done · Skipped · Prepared · Passed · "Snoozed until {time}" (while a snooze is pending, even if the item is past due)
+
+**Stat cards (detail, place detail, All clear):** a short value with a lowercase label right under it. Values are only numbers, times, amounts or distances; a state is shown as a symbol with its word as the label (✓ *done* · ⚠ *overdue* · 🕒 *open* · 💤 *snoozed* · 🎁 *prepared* · ⏭ *skipped* · ⌛ *over*), so nothing truncates. Amounts drop whole cents and go compact from 10,000 (*$1,200* · *₱12K*); times draw AM/PM smaller.
+- Detail card 1: *{n} days to go* · *{n} days late* (overdue) · *{n} days ago* (past, not overdue) · today: the time + *today*, or **Today** + *all day*.
+- Detail card 2: *{x}/{n} nudges sent* · bills: amount + *amount* · no alerts: 🔕 *no nudges*.
+- Place detail card 1: ✓ *done* · {time} *rang* · ⏸ *paused* · ⚠ *no access* · ● **Active** *watching* · ⌛ *waiting*. Card 3: {distance} *from you*, or when the phone's location is unknown the trigger: *on arrival* · *on leaving* · *arrive or leave*.
 **Calendar event detail:** "From {calendar name}" · **Remind me**
 **Remind me picker:** 10 min before · 1 hour before · 1 day before · Custom…
 

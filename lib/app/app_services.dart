@@ -175,20 +175,25 @@ class AppServices {
           .length;
       final f = Fmt(l10n, l10n.localeName);
       final today = dateOnly(instantToWall(now, prefs.deviceTimeZone));
-      await p.updateWidget(jsonEncode({
-        'day': DateFormat.E(l10n.localeName).format(today).toUpperCase(), // mockup 05: "MON 5 · 4 left"
-        'date': '${today.day}',
-        'left': open,
-        'items': [
-          for (final i in items)
-            {
-              'title': i.reminder.title,
-              'when': f.when(i.start, allDay: i.reminder.timing.type == TimingType.date, today: today),
-              'color': AppColors.light.kind(i.reminder.kind).toARGB32(), // widget is light-only
-            },
-        ],
-        'empty': l10n.widgetEmpty,
-      }));
+      await p.updateWidget(
+        jsonEncode({
+          'day': DateFormat.E(l10n.localeName).format(today).toUpperCase(), // mockup 05: "MON 5 · 4 left"
+          'date': '${today.day}',
+          'left': open,
+          // The widget follows the app's theme setting, not only the phone's dark mode.
+          'theme': prefs.string(PrefKeys.theme) ?? 'system',
+          'items': [
+            for (final i in items)
+              {
+                'title': i.reminder.title,
+                'when': f.when(i.start, allDay: i.reminder.timing.type == TimingType.date, today: today),
+                'color': AppColors.light.kind(i.reminder.kind).toARGB32(),
+                'colorDark': AppColors.dark.kind(i.reminder.kind).toARGB32(),
+              },
+          ],
+          'empty': l10n.widgetEmpty,
+        }),
+      );
     } catch (_) {}
   }
 
@@ -248,6 +253,9 @@ class _NoCalendar implements CalendarReader {
   @override
   Future<List<DeviceCalendar>> calendars() async => const [];
   @override
-  Future<List<CalendarEvent>> events({required DateTime from, required DateTime to, required Set<String> calendarIds}) async =>
-      const [];
+  Future<List<CalendarEvent>> events({
+    required DateTime from,
+    required DateTime to,
+    required Set<String> calendarIds,
+  }) async => const [];
 }

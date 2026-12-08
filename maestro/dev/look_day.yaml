@@ -1,5 +1,5 @@
 # Dev helper: Day view (mockup 06). Needs dev/seed_home.yaml data.
-appId: app.aimstair.reminder_app
+appId: com.aimteralabs.reminderapp
 ---
 - launchApp
 - runFlow: { file: ../common/save_reminder.yaml, env: { TEXT: "Pick up dry cleaning today" } }

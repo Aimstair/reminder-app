@@ -33,3 +33,22 @@ List<String> currencyChoices(String preferred) => [
   for (final c in const ['USD', 'EUR', 'GBP', 'PHP', 'JPY', 'CAD', 'AUD', 'INR', 'SGD', 'MXN', 'CHF'])
     ?(c == preferred ? null : c),
 ];
+
+/// A short amount for stat cards: no cents on whole amounts ("$1,200"), and compact from 10,000
+/// up ("₱12K", "$1.2M").
+String formatMoneyShort(Money m, String locale) {
+  try {
+    final value = m.value;
+    if (value.abs() >= 10000) {
+      return NumberFormat.compactSimpleCurrency(locale: locale, name: m.currency).format(value);
+    }
+    final whole = value == value.roundToDouble();
+    return NumberFormat.simpleCurrency(
+      locale: locale,
+      name: m.currency,
+      decimalDigits: whole ? 0 : m.decimals,
+    ).format(value);
+  } catch (_) {
+    return formatMoney(m, locale);
+  }
+}

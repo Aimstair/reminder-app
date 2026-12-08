@@ -123,6 +123,8 @@ class PigeonPlaceGateway extends PlaceGateway {
   @override
   Future<FoundPlace?> reverseGeocode(double latitude, double longitude) async {
     final r = await _api.reverseGeocode(latitude, longitude);
-    return r == null ? null : FoundPlace(name: r.name, address: r.address, latitude: r.latitude, longitude: r.longitude);
+    return r == null
+        ? null
+        : FoundPlace(name: r.name, address: r.address, latitude: r.latitude, longitude: r.longitude);
   }
 }

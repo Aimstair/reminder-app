@@ -1,5 +1,5 @@
 # FL-11: open a reminder → Reschedule → Next week; it moves out of Tomorrow.
-appId: app.aimstair.reminder_app
+appId: com.aimteralabs.reminderapp
 name: FL-11 reschedule from detail
 ---
 - runFlow: common/fresh_app.yaml

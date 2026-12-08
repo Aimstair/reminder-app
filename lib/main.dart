@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:maplibre_gl/maplibre_gl.dart';
 
 import 'app/app_services.dart';
 import 'app/providers.dart';
@@ -28,6 +29,9 @@ Future<void> main() => runWithCrashReporting(() async {
     yield LicenseEntryWithLineBreaks(['Inter'], await rootBundle.loadString('assets/fonts/Inter-OFL.txt'));
     yield LicenseEntryWithLineBreaks(['Phosphor Icons'], await rootBundle.loadString('assets/fonts/Phosphor-MIT.txt'));
   });
+  // S-19 maps in a TextureView: Flutter keeps them alive under other screens (a SurfaceView falls
+  // back to virtual-display mode, which drops the map whenever a route covers it).
+  MapLibreMap.useHybridComposition = true;
   final platform = PlatformGateway();
   final services = await AppServices.start(platform: platform);
   runApp(ProviderScope(overrides: [servicesProvider.overrideWithValue(services)], child: const ReminderApp()));

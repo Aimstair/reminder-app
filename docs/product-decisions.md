@@ -4,7 +4,7 @@ Decisions that shape scope, design, and specs. Change them deliberately — each
 
 | # | Decision | Value | Decided |
 |---|---|---|---|
-| D1 | Monetization | **Free for now** | 2026-10-05 |
+| D1 | Monetization | **Free app + lifetime Pro with early-bird price ladder** (was "Free for now", 2026-10-05) | 2026-12-08 |
 | D2 | App name | **"Reminder App"** (working name) | 2026-10-05 |
 | D3 | Launch market & language | **English, global** | 2026-10-05 |
 | D4 | v1.0 success focus | **Reliability & retention** | 2026-10-05 |
@@ -12,22 +12,44 @@ Decisions that shape scope, design, and specs. Change them deliberately — each
 
 ---
 
-## D1 — Monetization: free for now
+## D1 — Monetization: free app + lifetime Pro (early-bird ladder)
+
+**Decided 2026-12-08** (replaces "free for now" from 2026-10-05).
+
+**The offer at launch**
+- **Every v1.0 feature stays free, forever.** Nothing that runs on the device for free today is ever moved behind Pro.
+- **Pro Lifetime**: one-time in-app purchase (Google Play Billing, one product). Buyers get:
+  - **Pro themes** on day one (decided 2026-12-08): **Christmas, Sakura, Medieval, Night Sky**. A theme is colors (light + dark), header art, a bell costume, gentle falling particles (off with Reduce Motion or a switch), a themed completion moment, themed empty states and a matching app icon. The reminder list stays on plain cards with the standard type colors. The default look (Classic) stays free and calm.
+  - **Launch (decided 2026-12-08):** all four themes ship together with Pro in early January 2027 (Christmas is then the first theme of next December's season spotlight).
+  - **Pro screen price display (decided 2026-12-08):** the Get Pro button shows the regular price crossed out next to the current price and the real number of spots left at the current price (e.g. *7 of 25 spots left at this price*). Never a made-up count: if the real count can't be loaded, the spots line is hidden. Source of the count still to decide (a small server counting Play purchases, or a hand-updated file).
+  - Free users can **preview a theme for 30 seconds** on their own reminders before buying.
+  - Seasonal themes are **kept all year once bought**; the app spotlights the theme of the season. New themes ship through the year (Lunar New Year, Valentine's, Summer, Autumn, Halloween…) as Pro updates.
+  - **every future Pro feature** as it ships (candidates from v1.2: 3-day/Week views, Year view, custom templates, more widget styles, statistics)
+  - a supporter badge.
+- **Not in Lifetime:** cloud features that cost money to run (sync, cloud backup, email, LLM parsing) — a separate subscription later (v1.1), with an early-subscriber locked-in price (Play keeps existing subscribers on their price).
+- **No ads**, ever (store listing and privacy policy promise it).
+
+**Early-bird price ladder** (US price; Play sets local prices)
+- Buyers 1–25: **$2.99**, then **+$1 every 25 buyers**: 26–50 $3.99 · 51–75 $4.99 · 76–100 $5.99 · 101–125 $6.99 · 126–150 $7.99 · 151–175 $8.99 · **176+ $9.99 regular**.
+- Tiers only, no deadline: the price rises when a tier sells out.
+- The price is changed by hand in Play Console from the order count; the app shows Play's live price, so no app update is needed per tier.
+- **Never fake scarcity:** the app and listing show a remaining count only when it is real (needs a server — not in v1.0). Tiers are announced on the website and social media.
+- Every buyer keeps Pro at whatever price they paid.
 
 **Implications**
-- No paywall, purchase, or subscription flows in v1.0 – v1.2 specs or designs.
+- A Pro screen, purchase, restore and an on-device entitlement check come into v1.0; specs and mockups needed (screens, copy).
 - **Keep the option open:** every cloud feature (sync, backup, email, LLM parsing) sits behind one `isFeatureEnabled(feature)` check so it can be gated later without refactoring.
 - **Avoid future backlash:** if paid tiers are likely, label cloud features "Free during early access" from v1.1 onward. Never take away a feature that already runs on-device for free.
 - **Control server costs** (from v1.1) without revenue: hard caps per user — LLM parses/day, emails/day — and an overall monthly budget alert.
 
-**Revisit when:** before v1.1 ships (cloud costs start), or at 1,000 active users.
+**Revisit when:** the ladder reaches the regular price, before v1.1 ships (subscription for cloud costs), or at 1,000 active users.
 
 ## D2 — App name: "Reminder App" (working name)
 
 **Implications**
 - Used in specs, code, and internal builds.
 - **A final name is needed before the Play Store listing (end of v1.0).** "Reminder App" is generic: hard to find in search, impossible to trademark, and likely to collide with existing listings.
-- Code identifiers use a neutral package ID that won't need renaming (e.g. `app.aimstair.reminders`).
+- Code identifiers use a neutral package ID that won't need renaming. Play application ID: **`com.aimteralabs.reminderapp`** (2026-10-12, permanent); the Kotlin namespace stays `app.aimstair.reminder_app` (internal only).
 
 **Revisit when:** before the closed beta (v1.0).
 

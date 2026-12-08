@@ -23,7 +23,10 @@ Future<void> showCelebration(BuildContext context, Celebration kind) => showGene
   pageBuilder: (_, _, _) => _CelebrationCard(kind: kind),
   transitionBuilder: (ctx, a, _, child) {
     final curved = CurvedAnimation(parent: a, curve: Curves.easeOutBack, reverseCurve: Curves.easeIn);
-    return FadeTransition(opacity: a, child: ScaleTransition(scale: Tween(begin: 0.9, end: 1.0).animate(curved), child: child));
+    return FadeTransition(
+      opacity: a,
+      child: ScaleTransition(scale: Tween(begin: 0.9, end: 1.0).animate(curved), child: child),
+    );
   },
 );
 
@@ -81,9 +84,13 @@ class _CelebrationCard extends ConsumerWidget {
                         bottom: 0,
                         child: Row(
                           children: [
-                            Expanded(child: _Stat(value: '${progress.done}', label: l10n.stateDone, color: c.success)),
+                            Expanded(
+                              child: _Stat(value: '${progress.done}', label: l10n.stateDone, color: c.success),
+                            ),
                             const SizedBox(width: Space.m),
-                            Expanded(child: _Stat(value: '$upcoming', label: l10n.groupTomorrow, color: c.accent)),
+                            Expanded(
+                              child: _Stat(value: '$upcoming', label: l10n.groupTomorrow, color: c.accent),
+                            ),
                           ],
                         ),
                       ),
@@ -102,10 +109,7 @@ class _CelebrationCard extends ConsumerWidget {
                   padding: const EdgeInsets.all(Space.l),
                   child: SizedBox(
                     width: double.infinity,
-                    child: FilledButton(
-                      onPressed: () => Navigator.pop(context),
-                      child: Text(l10n.actionContinue),
-                    ),
+                    child: FilledButton(onPressed: () => Navigator.pop(context), child: Text(l10n.actionContinue)),
                   ),
                 ),
               ],

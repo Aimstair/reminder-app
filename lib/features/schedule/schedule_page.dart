@@ -893,7 +893,9 @@ class _SwipeRowState extends ConsumerState<_SwipeRow> with TickerProviderStateMi
           nagLabel: r.nagInterval == null ? null : l10n.nagEvery(_short(l10n, r.nagInterval!)), // ALR-9
           onTap: () => openDetail(context, r, item.occurrenceKey),
           onCheck: r.completable && !r.isCalendarEvent ? _tick : null,
-          trailing: place == null ? null : IconTile(icon: placeIcon(place.icon, solid: true), color: c.place(place.color)),
+          trailing: place == null
+              ? null
+              : IconTile(icon: placeIcon(place.icon, solid: true), color: c.place(place.color)),
         ),
         // Centered on the checkbox: 4 row padding + 8 touch padding + 12 half circle.
         Positioned(

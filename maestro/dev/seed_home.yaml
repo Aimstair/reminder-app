@@ -1,6 +1,6 @@
 # Dev helper (not part of the suite): fills a fresh app with data like mockup 02 for visual checks.
 # Run: maestro/run.sh dev/seed_home.yaml   (emulator only)
-appId: app.aimstair.reminder_app
+appId: com.aimteralabs.reminderapp
 ---
 - runFlow: ../common/fresh_app.yaml
 - runFlow: { file: ../common/save_reminder.yaml, env: { TEXT: "Client call meeting in 45 minutes" } }

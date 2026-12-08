@@ -15,7 +15,22 @@ import '../../ui/widgets.dart';
 import 'setup_widgets.dart';
 
 /// Phones known to stop background apps (PRM-4, dontkillmyapp.com).
-const _aggressive = {'samsung', 'xiaomi', 'redmi', 'poco', 'oneplus', 'oppo', 'vivo', 'realme', 'huawei', 'honor', 'meizu', 'asus', 'tecno', 'infinix'};
+const _aggressive = {
+  'samsung',
+  'xiaomi',
+  'redmi',
+  'poco',
+  'oneplus',
+  'oppo',
+  'vivo',
+  'realme',
+  'huawei',
+  'honor',
+  'meizu',
+  'asus',
+  'tecno',
+  'infinix',
+};
 
 Future<void> runPermissionFlowOnce(BuildContext context) async {
   final container = ProviderScope.containerOf(context, listen: false);
@@ -34,15 +49,29 @@ Future<void> runPermissionFlowOnce(BuildContext context) async {
     perms = await s.alarms.permissions();
   }
   if (!perms.exactAlarms && context.mounted) {
-    final go = await _explain(context, BellMood.calm, l10n.exactTitle, l10n.exactSub, l10n.actionOpenSettings,
-        secondary: l10n.actionNotNow);
+    final go = await _explain(
+      context,
+      BellMood.calm,
+      l10n.exactTitle,
+      l10n.exactSub,
+      l10n.actionOpenSettings,
+      secondary: l10n.actionNotNow,
+    );
     if (go) await s.alarms.openExactAlarmSettings();
   }
   final brand = (await s.platform?.deviceBrand() ?? '').toLowerCase();
-  if (!perms.batteryUnrestricted && _aggressive.contains(brand) && !s.prefs.flag(PrefKeys.batteryTipDismissed) && context.mounted) {
-    final go = await _explain(context, BellMood.thinking, l10n.batteryTitle,
-        l10n.batterySub(brand.isEmpty ? '' : brand[0].toUpperCase() + brand.substring(1)), l10n.actionShowMe,
-        secondary: l10n.actionLater);
+  if (!perms.batteryUnrestricted &&
+      _aggressive.contains(brand) &&
+      !s.prefs.flag(PrefKeys.batteryTipDismissed) &&
+      context.mounted) {
+    final go = await _explain(
+      context,
+      BellMood.thinking,
+      l10n.batteryTitle,
+      l10n.batterySub(brand.isEmpty ? '' : brand[0].toUpperCase() + brand.substring(1)),
+      l10n.actionShowMe,
+      secondary: l10n.actionLater,
+    );
     await s.prefs.set(PrefKeys.batteryTipDismissed, true);
     if (go) await s.alarms.openBatteryOptimizationSettings();
   }
@@ -66,8 +95,14 @@ Future<void> runPermissionFlowOnce(BuildContext context) async {
 }
 
 /// A permission explainer sheet; true = primary button.
-Future<bool> _explain(BuildContext context, BellMood mood, String title, String sub, String primary,
-    {String? secondary}) async {
+Future<bool> _explain(
+  BuildContext context,
+  BellMood mood,
+  String title,
+  String sub,
+  String primary, {
+  String? secondary,
+}) async {
   final r = await showAppSheet<bool>(
     context,
     (ctx) => Padding(

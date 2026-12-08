@@ -90,6 +90,15 @@ object Notifications {
             R.string.notif_tomorrow to ActionReceiver.TOMORROW, R.string.notif_done to ActionReceiver.DONE)
     }
 
+    /** The type's color (VW-4, tokens in lib/ui/tokens.dart) tints the icon, app name and buttons. */
+    private fun colorFor(kind: String): Int = when (kind) {
+        "occasion_prep", "occasion_day" -> 0xFFFF2D55
+        "meeting" -> 0xFF5856D6
+        "bill", "bill_subscription", "bill_trial" -> 0xFF34C759
+        "place" -> 0xFF30B0C7
+        else -> 0xFF007AFF // tasks, digest, test
+    }.toInt()
+
     /** Pseudo-action: the button opens the reminder like tapping the body (NTF-3). */
     private const val OPEN = "open"
 
@@ -106,6 +115,7 @@ object Notifications {
             .setContentTitle(alarm.title)
             .setContentText(body)
             .setCategory(Notification.CATEGORY_REMINDER)
+            .setColor(colorFor(alarm.kind))
             .setWhen(alarm.fireAtUtcMs)
             .setShowWhen(true)
             .setAutoCancel(true)

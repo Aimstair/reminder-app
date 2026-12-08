@@ -9,22 +9,14 @@ import 'dart:typed_data' show Float64List, Int32List, Int64List;
 import 'package:flutter/services.dart';
 import 'package:meta/meta.dart' show immutable, protected, visibleForTesting;
 
-Object? _extractReplyValueOrThrow(
-    List<Object?>? replyList,
-    String channelName, {
-    required bool isNullValid,
-}) {
+Object? _extractReplyValueOrThrow(List<Object?>? replyList, String channelName, {required bool isNullValid}) {
   if (replyList == null) {
     throw PlatformException(
       code: 'channel-error',
       message: 'Unable to establish connection on channel: "$channelName".',
     );
   } else if (replyList.length > 1) {
-    throw PlatformException(
-      code: replyList[0]! as String,
-      message: replyList[1] as String?,
-      details: replyList[2],
-    );
+    throw PlatformException(code: replyList[0]! as String, message: replyList[1] as String?, details: replyList[2]);
   } else if (!isNullValid && (replyList.isNotEmpty && replyList[0] == null)) {
     throw PlatformException(
       code: 'null-error',
@@ -45,9 +37,7 @@ bool _deepEquals(Object? a, Object? b) {
     return a == b;
   }
   if (a is List && b is List) {
-    return a.length == b.length &&
-        a.indexed
-            .every(((int, dynamic) item) => _deepEquals(item.$2, b[item.$1]));
+    return a.length == b.length && a.indexed.every(((int, dynamic) item) => _deepEquals(item.$2, b[item.$1]));
   }
   if (a is Map && b is Map) {
     if (a.length != b.length) {
@@ -96,7 +86,6 @@ int _deepHash(Object? value) {
   return value.hashCode;
 }
 
-
 /// One geofence per place (LOC-13). [payloadJson] holds the place's reminders, their active days,
 /// hours, remind mode and notification text — Kotlin checks LOC-7 itself when it fires.
 class GeofenceSpec {
@@ -125,19 +114,12 @@ class GeofenceSpec {
   String payloadJson;
 
   List<Object?> _toList() {
-    return <Object?>[
-      placeId,
-      latitude,
-      longitude,
-      radiusMeters,
-      arrive,
-      leave,
-      payloadJson,
-    ];
+    return <Object?>[placeId, latitude, longitude, radiusMeters, arrive, leave, payloadJson];
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static GeofenceSpec decode(Object result) {
     result as List<Object?>;
@@ -161,7 +143,13 @@ class GeofenceSpec {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(placeId, other.placeId) && _deepEquals(latitude, other.latitude) && _deepEquals(longitude, other.longitude) && _deepEquals(radiusMeters, other.radiusMeters) && _deepEquals(arrive, other.arrive) && _deepEquals(leave, other.leave) && _deepEquals(payloadJson, other.payloadJson);
+    return _deepEquals(placeId, other.placeId) &&
+        _deepEquals(latitude, other.latitude) &&
+        _deepEquals(longitude, other.longitude) &&
+        _deepEquals(radiusMeters, other.radiusMeters) &&
+        _deepEquals(arrive, other.arrive) &&
+        _deepEquals(leave, other.leave) &&
+        _deepEquals(payloadJson, other.payloadJson);
   }
 
   @override
@@ -200,17 +188,12 @@ class LocationState {
   bool playServices;
 
   List<Object?> _toList() {
-    return <Object?>[
-      foreground,
-      background,
-      precise,
-      servicesOn,
-      playServices,
-    ];
+    return <Object?>[foreground, background, precise, servicesOn, playServices];
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static LocationState decode(Object result) {
     result as List<Object?>;
@@ -232,7 +215,11 @@ class LocationState {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(foreground, other.foreground) && _deepEquals(background, other.background) && _deepEquals(precise, other.precise) && _deepEquals(servicesOn, other.servicesOn) && _deepEquals(playServices, other.playServices);
+    return _deepEquals(foreground, other.foreground) &&
+        _deepEquals(background, other.background) &&
+        _deepEquals(precise, other.precise) &&
+        _deepEquals(servicesOn, other.servicesOn) &&
+        _deepEquals(playServices, other.playServices);
   }
 
   @override
@@ -246,31 +233,23 @@ class LocationState {
 }
 
 class LatLng {
-  LatLng({
-    required this.latitude,
-    required this.longitude,
-  });
+  LatLng({required this.latitude, required this.longitude});
 
   double latitude;
 
   double longitude;
 
   List<Object?> _toList() {
-    return <Object?>[
-      latitude,
-      longitude,
-    ];
+    return <Object?>[latitude, longitude];
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static LatLng decode(Object result) {
     result as List<Object?>;
-    return LatLng(
-      latitude: result[0]! as double,
-      longitude: result[1]! as double,
-    );
+    return LatLng(latitude: result[0]! as double, longitude: result[1]! as double);
   }
 
   @override
@@ -297,12 +276,7 @@ class LatLng {
 
 /// A search or reverse-geocoding result (Android Geocoder).
 class PlaceResult {
-  PlaceResult({
-    required this.name,
-    required this.address,
-    required this.latitude,
-    required this.longitude,
-  });
+  PlaceResult({required this.name, required this.address, required this.latitude, required this.longitude});
 
   /// Feature name ("Trader Joe's") or the first address line.
   String name;
@@ -314,16 +288,12 @@ class PlaceResult {
   double longitude;
 
   List<Object?> _toList() {
-    return <Object?>[
-      name,
-      address,
-      latitude,
-      longitude,
-    ];
+    return <Object?>[name, address, latitude, longitude];
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static PlaceResult decode(Object result) {
     result as List<Object?>;
@@ -344,7 +314,10 @@ class PlaceResult {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(name, other.name) && _deepEquals(address, other.address) && _deepEquals(latitude, other.latitude) && _deepEquals(longitude, other.longitude);
+    return _deepEquals(name, other.name) &&
+        _deepEquals(address, other.address) &&
+        _deepEquals(latitude, other.latitude) &&
+        _deepEquals(longitude, other.longitude);
   }
 
   @override
@@ -359,11 +332,7 @@ class PlaceResult {
 
 /// Result of a geofence sync (LOC-14).
 class GeofenceSyncResult {
-  GeofenceSyncResult({
-    required this.registered,
-    required this.requested,
-    this.error,
-  });
+  GeofenceSyncResult({required this.registered, required this.requested, this.error});
 
   int registered;
 
@@ -373,23 +342,16 @@ class GeofenceSyncResult {
   String? error;
 
   List<Object?> _toList() {
-    return <Object?>[
-      registered,
-      requested,
-      error,
-    ];
+    return <Object?>[registered, requested, error];
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static GeofenceSyncResult decode(Object result) {
     result as List<Object?>;
-    return GeofenceSyncResult(
-      registered: result[0]! as int,
-      requested: result[1]! as int,
-      error: result[2] as String?,
-    );
+    return GeofenceSyncResult(registered: result[0]! as int, requested: result[1]! as int, error: result[2] as String?);
   }
 
   @override
@@ -401,7 +363,9 @@ class GeofenceSyncResult {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(registered, other.registered) && _deepEquals(requested, other.requested) && _deepEquals(error, other.error);
+    return _deepEquals(registered, other.registered) &&
+        _deepEquals(requested, other.requested) &&
+        _deepEquals(error, other.error);
   }
 
   @override
@@ -414,7 +378,6 @@ class GeofenceSyncResult {
   }
 }
 
-
 class _PigeonCodec extends StandardMessageCodec {
   const _PigeonCodec();
   @override
@@ -422,19 +385,19 @@ class _PigeonCodec extends StandardMessageCodec {
     if (value is int) {
       buffer.putUint8(4);
       buffer.putInt64(value);
-    }    else if (value is GeofenceSpec) {
+    } else if (value is GeofenceSpec) {
       buffer.putUint8(129);
       writeValue(buffer, value.encode());
-    }    else if (value is LocationState) {
+    } else if (value is LocationState) {
       buffer.putUint8(130);
       writeValue(buffer, value.encode());
-    }    else if (value is LatLng) {
+    } else if (value is LatLng) {
       buffer.putUint8(131);
       writeValue(buffer, value.encode());
-    }    else if (value is PlaceResult) {
+    } else if (value is PlaceResult) {
       buffer.putUint8(132);
       writeValue(buffer, value.encode());
-    }    else if (value is GeofenceSyncResult) {
+    } else if (value is GeofenceSyncResult) {
       buffer.putUint8(133);
       writeValue(buffer, value.encode());
     } else {
@@ -465,22 +428,19 @@ class PlaceHostApi {
   /// Constructor for [PlaceHostApi]. The [binaryMessenger] named argument is
   /// available for dependency injection. If it is left null, the default
   /// BinaryMessenger will be used which routes to the host platform.
-  PlaceHostApi({
-      BinaryMessenger? binaryMessenger, 
-      String messageChannelSuffix = '', 
-      })
-      : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
+  PlaceHostApi({BinaryMessenger? binaryMessenger, String messageChannelSuffix = ''})
+    : pigeonVar_binaryMessenger = binaryMessenger,
+      pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
-
   /// Replace the registered geofences with [specs] (LOC-13); over 100 → the nearest 100 (LOC-14).
   Future<GeofenceSyncResult> syncGeofences(List<GeofenceSpec> specs) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.reminder_app.PlaceHostApi.syncGeofences$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.reminder_app.PlaceHostApi.syncGeofences$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -490,16 +450,16 @@ class PlaceHostApi {
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as GeofenceSyncResult;
   }
 
   Future<LocationState> getLocationState() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.reminder_app.PlaceHostApi.getLocationState$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.reminder_app.PlaceHostApi.getLocationState$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -509,17 +469,17 @@ class PlaceHostApi {
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as LocationState;
   }
 
   /// PRM-9: precise "while using the app". Returns whether it's granted now.
   Future<bool> requestForegroundLocation() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.reminder_app.PlaceHostApi.requestForegroundLocation$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.reminder_app.PlaceHostApi.requestForegroundLocation$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -529,17 +489,17 @@ class PlaceHostApi {
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as bool;
   }
 
   /// PRM-9 / PRM-10: "Allow all the time" lives in the app's location settings (Android 11+).
   Future<void> openAppLocationSettings() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.reminder_app.PlaceHostApi.openAppLocationSettings$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.reminder_app.PlaceHostApi.openAppLocationSettings$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -548,17 +508,13 @@ class PlaceHostApi {
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+    _extractReplyValueOrThrow(pigeonVar_replyList, pigeonVar_channelName, isNullValid: true);
   }
 
   /// PRM-10: location services off → the system Location screen.
   Future<void> openLocationSettings() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.reminder_app.PlaceHostApi.openLocationSettings$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.reminder_app.PlaceHostApi.openLocationSettings$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -567,17 +523,13 @@ class PlaceHostApi {
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+    _extractReplyValueOrThrow(pigeonVar_replyList, pigeonVar_channelName, isNullValid: true);
   }
 
   /// Last known or a fresh fix; null without permission or when nothing is available quickly.
   Future<LatLng?> currentLocation() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.reminder_app.PlaceHostApi.currentLocation$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.reminder_app.PlaceHostApi.currentLocation$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -587,17 +539,17 @@ class PlaceHostApi {
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue as LatLng?;
   }
 
   /// S-24 search, biased to [near] when given. Empty when offline or nothing matched.
   Future<List<PlaceResult>> searchPlaces(String query, LatLng? near) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.reminder_app.PlaceHostApi.searchPlaces$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.reminder_app.PlaceHostApi.searchPlaces$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -607,17 +559,17 @@ class PlaceHostApi {
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return (pigeonVar_replyValue! as List<Object?>).cast<PlaceResult>();
   }
 
   /// S-24: the address under a dropped pin.
   Future<PlaceResult?> reverseGeocode(double latitude, double longitude) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.reminder_app.PlaceHostApi.reverseGeocode$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.reminder_app.PlaceHostApi.reverseGeocode$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -627,11 +579,10 @@ class PlaceHostApi {
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
 
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue as PlaceResult?;
   }
 }

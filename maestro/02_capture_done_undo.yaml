@@ -1,5 +1,5 @@
 # FL-2 capture, then OCC-5: swipe right = Done, Undo restores it.
-appId: app.aimstair.reminder_app
+appId: com.aimteralabs.reminderapp
 name: FL-2 capture, swipe Done, Undo
 ---
 - runFlow: common/fresh_app.yaml

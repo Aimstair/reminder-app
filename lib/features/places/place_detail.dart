@@ -3,10 +3,12 @@
 /// trigger, active days/hours and Paused (LOC-12); notes; Done / Skip / Delete.
 library;
 
+import 'dart:math' show Point;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:maplibre_gl/maplibre_gl.dart';
 import 'package:reminder_core/reminder_core.dart';
 
 import '../../app/providers.dart';
@@ -50,18 +52,30 @@ class PlaceDetailPage extends ConsumerWidget {
     final activeNow = key != null && placeActiveNow(r, wall, occurrence: saved[AlarmPlanner.occurrenceId(r.id, key)]);
     final ready = status?.ready ?? true;
 
-    // Status card: Done · Rang 5:42 PM · Paused · Waiting for access · Active · Waiting.
-    final (String statusValue, String statusLabel, Color? statusColor) = state.isResolved
-        ? (f.state(state), l10n.statStatus, c.success)
-        : fired != null
-        ? (f.time(instantToWall(fired, prefs.deviceTimeZone)), l10n.detailPlaceRang, color)
+    // Status card: ✓ done · 5:42 PM rang · ⏸ paused · ⚠ no access · ● Active watching · ⌛ waiting.
+    // States are symbols with the word as the label, so the card never truncates.
+    final firedParts = fired == null ? null : f.timeParts(instantToWall(fired, prefs.deviceTimeZone));
+    final statusCard = state.isResolved
+        ? StatCard(
+            icon: state == OccurrenceState.skipped ? AppIcons.skip : AppIcons.ok,
+            label: f.state(state).toLowerCase(),
+            color: c.success,
+          )
+        : firedParts != null
+        ? StatCard(value: firedParts.$1, suffix: firedParts.$2, label: l10n.detailPlaceRang.toLowerCase(), color: color)
         : t.paused
-        ? (l10n.placeStatusPaused, l10n.statStatus, c.textSecondary)
+        ? StatCard(icon: AppIcons.pause, label: l10n.placeStatusPaused.toLowerCase(), color: c.textSecondary)
         : !ready
-        ? (l10n.detailPlaceWaiting, l10n.placeStatusWaitingAccess, c.warning)
+        ? StatCard(icon: AppIcons.warning, label: l10n.statNoAccess, color: c.warning)
         : activeNow
-        ? (l10n.placeStatusActive, l10n.detailPlaceWatching, c.success)
-        : (l10n.detailPlaceWaiting, l10n.statStatus, null);
+        ? StatCard(
+            icon: AppIcons.dot,
+            iconSize: 12,
+            value: l10n.placeStatusActive,
+            label: l10n.detailPlaceWatching,
+            color: c.success,
+          )
+        : StatCard(icon: AppIcons.waiting, label: l10n.detailPlaceWaiting.toLowerCase(), color: c.textSecondary);
 
     final whenLabel = t.onArrive && t.onLeave
         ? l10n.detailPlaceWhenBoth
@@ -80,27 +94,41 @@ class PlaceDetailPage extends ConsumerWidget {
           SliverToBoxAdapter(
             child: Column(
               children: [
-                _Banner(reminder: r, place: place, color: color, line: '${f.trigger(t)} · ${place?.name ?? ''}\n$activeLine'),
+                _Banner(
+                  reminder: r,
+                  place: place,
+                  color: color,
+                  line: '${f.trigger(t)} · ${place?.name ?? ''}\n$activeLine',
+                ),
                 Transform.translate(
                   offset: const Offset(0, -Space.xxxl),
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: Space.l),
                     child: Row(
                       children: [
-                        Expanded(child: _Stat(value: statusValue, label: statusLabel, color: statusColor, dot: activeNow && ready)),
+                        Expanded(child: statusCard),
                         const SizedBox(width: Space.m),
                         Expanded(
-                          child: _Stat(
+                          child: StatCard(
                             value: place == null ? '–' : f.distance(place.radiusMeters.toDouble()),
                             label: l10n.detailPlaceRadius,
                           ),
                         ),
                         const SizedBox(width: Space.m),
+                        // Distance when location is known; otherwise the trigger as a symbol (the
+                        // hours are already in the banner and were too long for a card).
                         Expanded(
-                          child: _Stat(
-                            value: away == null ? f.hours(t) : f.distance(away),
-                            label: away == null ? l10n.placeFormHours.toLowerCase() : l10n.detailPlaceFromYou,
-                          ),
+                          child: away != null
+                              ? StatCard(value: f.distance(away), label: l10n.detailPlaceFromYou)
+                              : StatCard(
+                                  icon: t.onLeave && !t.onArrive ? AppIcons.leave : AppIcons.arrive,
+                                  label: t.onArrive && t.onLeave
+                                      ? l10n.statOnBoth
+                                      : t.onArrive
+                                      ? l10n.statOnArrive
+                                      : l10n.statOnLeave,
+                                  color: color,
+                                ),
                         ),
                       ],
                     ),
@@ -217,17 +245,35 @@ class _Banner extends ConsumerWidget {
                     border: Border.all(color: c.surface.withValues(alpha: 0.7), width: 5),
                   ),
                   child: ClipOval(
-                    child: IgnorePointer(
-                      child: GoogleMap(
-                        liteModeEnabled: true,
-                        initialCameraPosition: CameraPosition(target: LatLng(p.latitude, p.longitude), zoom: _zoomFor(p.radiusMeters)),
-                        style: mapStyleFor(context),
-                        circles: {placeCircle(p, color)},
-                        markers: {Marker(markerId: MarkerId(p.id), position: LatLng(p.latitude, p.longitude))},
-                        zoomControlsEnabled: false,
-                        mapToolbarEnabled: false,
-                        myLocationButtonEnabled: false,
-                      ),
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        Positioned.fill(
+                          child: MapLibreMap(
+                            initialCameraPosition: CameraPosition(
+                              target: LatLng(p.latitude, p.longitude),
+                              zoom: _zoomFor(p.radiusMeters),
+                            ),
+                            styleString: mapStyleFor(context),
+                            foregroundLoadColor: mapGroundFor(context),
+                            compassEnabled: false,
+                            scrollGesturesEnabled: false,
+                            zoomGesturesEnabled: false,
+                            rotateGesturesEnabled: false,
+                            tiltGesturesEnabled: false,
+                            // ⓘ credit at the bottom middle, inside the circle.
+                            attributionButtonPosition: AttributionButtonPosition.bottomRight,
+                            attributionButtonMargins: const Point(84, Space.s),
+                          ),
+                        ),
+                        RadiusOverlay(
+                          color: color,
+                          radiusPx: p.radiusMeters * pixelsPerMeter(_zoomFor(p.radiusMeters), p.latitude),
+                        ),
+                        IgnorePointer(
+                          child: PlacePinBadge(color: color, icon: p.icon, size: 30),
+                        ),
+                      ],
                     ),
                   ),
                 ),
@@ -270,7 +316,12 @@ class _Banner extends ConsumerWidget {
                         const SizedBox(height: Space.m),
                         Text(reminder.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: text.headlineLarge),
                         const SizedBox(height: Space.xs),
-                        Text(line, maxLines: 3, overflow: TextOverflow.ellipsis, style: text.bodyLarge?.copyWith(color: deep)),
+                        Text(
+                          line,
+                          maxLines: 3,
+                          overflow: TextOverflow.ellipsis,
+                          style: text.bodyLarge?.copyWith(color: deep),
+                        ),
                       ],
                     ),
                   ),
@@ -284,7 +335,14 @@ class _Banner extends ConsumerWidget {
   }
 
   /// Zoom that fits the circle inside the snapshot.
-  static double _zoomFor(int radius) => radius <= 150 ? 16 : radius <= 400 ? 15 : radius <= 900 ? 14 : 13;
+  // MapLibre zoom (512-px tiles): one level below the Google Maps zoom for the same view.
+  static double _zoomFor(int radius) => radius <= 150
+      ? 15
+      : radius <= 400
+      ? 14
+      : radius <= 900
+      ? 13
+      : 12;
 }
 
 class _Chip extends StatelessWidget {
@@ -298,52 +356,10 @@ class _Chip extends StatelessWidget {
     decoration: BoxDecoration(color: AppColors.of(context).surface, borderRadius: BorderRadius.circular(Radii.chip)),
     child: Text(
       text,
-      style: Theme.of(context).textTheme.labelMedium?.copyWith(color: color, fontWeight: FontWeight.w700, letterSpacing: 0.4),
+      style: Theme.of(context).textTheme.labelMedium
+          ?.copyWith(color: color, fontWeight: FontWeight.w700, letterSpacing: 0.4),
     ),
   );
-}
-
-class _Stat extends StatelessWidget {
-  const _Stat({required this.value, required this.label, this.color, this.dot = false});
-  final String value;
-  final String label;
-  final Color? color;
-  final bool dot;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = AppColors.of(context);
-    final text = Theme.of(context).textTheme;
-    return Container(
-      height: 84,
-      padding: const EdgeInsets.fromLTRB(Space.m + 2, Space.m, Space.m, Space.m),
-      decoration: BoxDecoration(
-        color: c.surface,
-        borderRadius: BorderRadius.circular(Radii.card + 4),
-        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.06), blurRadius: 12, offset: const Offset(0, 3))],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: Alignment.centerLeft,
-            child: Row(
-              children: [
-                if (dot) ...[
-                  Container(width: 10, height: 10, decoration: BoxDecoration(color: c.success, shape: BoxShape.circle)),
-                  const SizedBox(width: Space.s),
-                ],
-                Text(value, maxLines: 1, style: text.headlineMedium?.copyWith(color: color ?? c.textPrimary, fontSize: 22)),
-              ],
-            ),
-          ),
-          Text(label, style: text.bodySmall, maxLines: 1, overflow: TextOverflow.ellipsis),
-        ],
-      ),
-    );
-  }
 }
 
 /// Done (place color) · Skip · Delete; "Mark as not done" once resolved (OCC-5).

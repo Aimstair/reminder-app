@@ -1,5 +1,5 @@
 # Dev helper: capture sheet like mockup 03 (Bill due template + "Pay rent on the 1st").
-appId: app.aimstair.reminder_app
+appId: com.aimteralabs.reminderapp
 ---
 - launchApp
 - tapOn: "New reminder"

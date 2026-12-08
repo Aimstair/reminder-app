@@ -77,8 +77,12 @@ class BackupRepository {
         final existing = await (db.select(db.occurrences)..where((t) => t.id.equals(o.id))).getSingleOrNull();
         if (existing == null || o.updatedAt.isAfter(existing.updatedAt)) {
           // Unique (reminder, key): drop a different local row for the same occurrence first.
-          await (db.delete(db.occurrences)
-                ..where((t) => t.reminderId.equals(o.reminderId) & t.occurrenceKey.equals(o.occurrenceKey) & t.id.equals(o.id).not()))
+          await (db.delete(db.occurrences)..where(
+                (t) =>
+                    t.reminderId.equals(o.reminderId) &
+                    t.occurrenceKey.equals(o.occurrenceKey) &
+                    t.id.equals(o.id).not(),
+              ))
               .go();
           await db.into(db.occurrences).insertOnConflictUpdate(o);
         }

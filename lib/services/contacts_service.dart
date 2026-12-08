@@ -104,11 +104,13 @@ class ContactsService {
         await reminders.insert(reminderFromContact(c, meta: await reminders.newMeta(), today: t));
       }
       for (final (r, c) in plan.update) {
-        await reminders.update(r.copyWith(
-          title: contactTitle(c),
-          rrule: () => contactRrule(c),
-          timing: Timing(type: TimingType.date, start: nextDate(c, t)),
-        ));
+        await reminders.update(
+          r.copyWith(
+            title: contactTitle(c),
+            rrule: () => contactRrule(c),
+            timing: Timing(type: TimingType.date, start: nextDate(c, t)),
+          ),
+        );
       }
       suggestions = plan.suggest;
       if (plan.add.isNotEmpty || plan.update.isNotEmpty) await service.resync();

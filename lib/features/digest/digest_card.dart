@@ -1,5 +1,6 @@
-/// S-41 Digest card (DIG-1…3, OVD-3, CON-6 suggestions): Overdue · Missed · Coming up · Removed from
-/// your calendar, at the top of Schedule (and today's Day view) until dismissed or the day ends.
+/// S-41 Digest card (DIG-1…3, OVD-3, CON-6 suggestions): only what the list can't show — Still relevant? ·
+/// Missed · Removed from your calendar · new contact birthdays, at the top of Schedule (and today's
+/// Day view) until dismissed or the day ends.
 library;
 
 import 'package:flutter/material.dart';
@@ -35,8 +36,11 @@ class _DigestBarState extends ConsumerState<DigestBar> {
     final c = AppColors.of(context);
     final text = Theme.of(context).textTheme;
     final parts = [
-      if (d.overdue.isNotEmpty) l10n.digestPartOverdue(d.overdue.length),
-      if (d.upcomingOccasions.isNotEmpty) l10n.digestPartComing(d.upcomingOccasions.length),
+      // Same sections as the card (DIG-1).
+      if (d.stale.isNotEmpty) l10n.digestPartOverdue(d.stale.length),
+      if (d.missed > 0) l10n.digestMissedCount(d.missed),
+      if (d.removedFromCalendar.isNotEmpty) l10n.digestRemoved,
+      if (ref.read(servicesProvider).contacts.suggestions.isNotEmpty) l10n.digestSuggestions,
     ];
     return AnimatedSize(
       duration: Motion.standard,
@@ -141,7 +145,6 @@ class DigestCard extends ConsumerWidget {
         ? (i.start == today ? l10n.groupToday : f.date(i.start))
         : f.when(i.start, allDay: false, today: today);
     final kept = s.prefs.stringSet('stale_kept');
-    final stale = d.stale.map((i) => i.occurrenceId).where((id) => !kept.contains(id)).toSet();
     return Padding(
       padding: const EdgeInsets.fromLTRB(Space.l, Space.s, Space.l, 0),
       child: Material(
@@ -176,53 +179,36 @@ class DigestCard extends ConsumerWidget {
                   ),
                 ],
               ),
-              if (d.overdue.isNotEmpty)
+              // DIG-1: only the month-old ones asking "Still relevant?" — the rest are in the Overdue group.
+              if (d.stale.isNotEmpty)
                 section(l10n.digestOverdue, [
-                  for (final i in d.overdue.take(5))
-                    stale.contains(i.occurrenceId)
-                        ? Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 4),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                line(i.reminder.title, short((reminder: i.reminder, start: i.start)), color: c.danger),
-                                Row(
-                                  children: [
-                                    Expanded(child: Text(l10n.digestStale, style: text.bodySmall)), // OVD-3
-                                    TextButton(
-                                      // OVD-3 Keep: stays overdue, the question isn't asked again.
-                                      onPressed: () => s.prefs.set('stale_kept', [...kept, i.occurrenceId]),
-                                      child: Text(l10n.actionKeep),
-                                    ),
-                                    TextButton(
-                                      onPressed: () =>
-                                          OccurrenceActions(context, ref).skip(i.reminder, i.occurrenceKey),
-                                      child: Text(l10n.actionSkip),
-                                    ),
-                                  ],
-                                ),
-                              ],
-                            ),
-                          )
-                        : line(
-                            i.reminder.title,
-                            short((reminder: i.reminder, start: i.start)),
-                            color: c.danger,
-                            onTap: () => openDetail(context, i.reminder, i.occurrenceKey),
+                  for (final i in d.stale.take(5))
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 4),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          line(i.reminder.title, short((reminder: i.reminder, start: i.start)), color: c.danger),
+                          Row(
+                            children: [
+                              Expanded(child: Text(l10n.digestStale, style: text.bodySmall)), // OVD-3
+                              TextButton(
+                                // OVD-3 Keep: stays overdue, the question isn't asked again.
+                                onPressed: () => s.prefs.set('stale_kept', [...kept, i.occurrenceId]),
+                                child: Text(l10n.actionKeep),
+                              ),
+                              TextButton(
+                                onPressed: () => OccurrenceActions(context, ref).skip(i.reminder, i.occurrenceKey),
+                                child: Text(l10n.actionSkip),
+                              ),
+                            ],
                           ),
+                        ],
+                      ),
+                    ),
                 ]),
               if (d.missed > 0)
                 section(l10n.digestMissed, [line(l10n.digestMissedCount(d.missed), '', color: c.warning)]),
-              if (d.upcomingOccasions.isNotEmpty)
-                section(l10n.digestComingUp, [
-                  for (final i in d.upcomingOccasions.take(5))
-                    line(
-                      i.reminder.title,
-                      short((reminder: i.reminder, start: i.start)),
-                      color: c.occasion,
-                      onTap: () => openDetail(context, i.reminder, i.occurrenceKey),
-                    ),
-                ]),
               if (d.removedFromCalendar.isNotEmpty)
                 section(l10n.digestRemoved, [line('${d.removedFromCalendar.length}', '', color: c.event)]),
               if (suggestions.isNotEmpty)

@@ -80,11 +80,6 @@ class _HomeShellState extends ConsumerState<HomeShell> {
               icon: const Icon(AppIcons.search),
               onPressed: () => context.push('/search'),
             ),
-            IconButton(
-              tooltip: l10n.drawerSettings,
-              icon: const Icon(AppIcons.settings),
-              onPressed: () => context.push('/settings'),
-            ),
           ] else
             Padding(
               padding: const EdgeInsets.only(right: Space.s),
@@ -136,15 +131,18 @@ class _ViewPill extends StatelessWidget {
   final HomeView view;
   final ValueChanged<HomeView> onSelected;
 
+  static const _places = 'places';
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final c = AppColors.of(context);
-    // null = Places (S-19): its own screen, listed under the views.
-    return PopupMenuButton<HomeView?>(
+    // _places = Places (S-19): its own screen, listed under the views. Not null — a null value
+    // counts as dismissing the menu, so onSelected never ran.
+    return PopupMenuButton<Object>(
       tooltip: '',
       initialValue: view,
-      onSelected: (v) => v == null ? context.push('/places') : onSelected(v),
+      onSelected: (v) => v is HomeView ? onSelected(v) : context.push('/places'),
       position: PopupMenuPosition.under,
       itemBuilder: (_) => [
         for (final v in HomeView.values)
@@ -160,7 +158,7 @@ class _ViewPill extends StatelessWidget {
           ),
         const PopupMenuDivider(),
         PopupMenuItem(
-          value: null,
+          value: _places,
           child: Row(
             children: [
               Icon(AppIcons.place, size: 20, color: c.memorial),

@@ -24,28 +24,29 @@ class OccurrenceRepository {
   }
 
   /// Live view of [byPlannerId] for the UI.
-  Stream<Map<String, Occurrence>> watchByPlannerId() =>
-      (_db.select(_db.occurrences)..where((o) => o.deletedAt.isNull())).watch().map(
-        (rows) => {for (final r in rows) _plannerId(r): _fromRow(r)},
-      );
+  Stream<Map<String, Occurrence>> watchByPlannerId() => (_db.select(
+    _db.occurrences,
+  )..where((o) => o.deletedAt.isNull())).watch().map((rows) => {for (final r in rows) _plannerId(r): _fromRow(r)});
 
   /// All saved occurrences of one reminder, newest key first.
   Future<List<Occurrence>> forReminder(String reminderId) async {
-    final rows = await (_db.select(_db.occurrences)
-          ..where((o) => o.reminderId.equals(reminderId) & o.deletedAt.isNull())
-          ..orderBy([(o) => OrderingTerm.desc(o.occurrenceKey)]))
-        .get();
+    final rows =
+        await (_db.select(_db.occurrences)
+              ..where((o) => o.reminderId.equals(reminderId) & o.deletedAt.isNull())
+              ..orderBy([(o) => OrderingTerm.desc(o.occurrenceKey)]))
+            .get();
     return rows.map(_fromRow).toList();
   }
 
   /// Resolved occurrences (S-42 Completed), newest first.
-  Stream<List<Occurrence>> watchResolved() => (_db.select(_db.occurrences)
-        ..where((o) =>
-            o.deletedAt.isNull() &
-            o.state.isIn([OccurrenceState.done.name, OccurrenceState.skipped.name]))
-        ..orderBy([(o) => OrderingTerm.desc(o.resolvedAt)]))
-      .watch()
-      .map((rows) => rows.map(_fromRow).toList());
+  Stream<List<Occurrence>> watchResolved() =>
+      (_db.select(_db.occurrences)
+            ..where(
+              (o) => o.deletedAt.isNull() & o.state.isIn([OccurrenceState.done.name, OccurrenceState.skipped.name]),
+            )
+            ..orderBy([(o) => OrderingTerm.desc(o.resolvedAt)]))
+          .watch()
+          .map((rows) => rows.map(_fromRow).toList());
 
   Future<Occurrence?> find(String reminderId, DateTime occurrenceKey) async {
     final row =

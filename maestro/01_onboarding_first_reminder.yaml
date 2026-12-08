@@ -1,5 +1,5 @@
 # FL-1: Welcome → Just type it → Save this → permissions (PRM-6) → rest of onboarding → Home.
-appId: app.aimstair.reminder_app
+appId: com.aimteralabs.reminderapp
 name: FL-1 onboarding saves the first reminder
 ---
 - launchApp:

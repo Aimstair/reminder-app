@@ -803,3 +803,83 @@ class _ScrollingTrackState extends State<_ScrollingTrack> {
     child: SizedBox(width: widget.width, child: widget.child),
   );
 }
+
+/// Stat card that overlaps a colored banner (mockups 04, 10, 14): a big value with its small label
+/// right under it. Values stay short — a number, a time, a distance; states are shown as an [icon]
+/// (alone, or before the value) so nothing truncates. Very long values still shrink to fit.
+class StatCard extends StatelessWidget {
+  const StatCard({super.key, required this.label, this.value, this.suffix, this.icon, this.iconSize, this.color});
+  final String? value;
+
+  /// Smaller trailing part: "/3", " PM".
+  final String? suffix;
+  final IconData? icon;
+
+  /// Defaults to 28 alone, 22 before a value.
+  final double? iconSize;
+  final String label;
+
+  /// Value and icon color (defaults to the primary text color).
+  final Color? color;
+
+  static const height = 68.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = AppColors.of(context);
+    final text = Theme.of(context).textTheme;
+    final tint = color ?? c.textPrimary;
+    final big = text.headlineMedium?.copyWith(color: tint, fontSize: 26, fontWeight: FontWeight.w700, height: 1.1);
+    return Container(
+      height: height,
+      padding: const EdgeInsets.symmetric(horizontal: Space.m + 2),
+      decoration: BoxDecoration(
+        color: c.surface,
+        borderRadius: BorderRadius.circular(Radii.card + 4),
+        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.06), blurRadius: 12, offset: const Offset(0, 3))],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          SizedBox(
+            height: 30,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (icon != null) Icon(icon, size: iconSize ?? (value == null ? 28 : 22), color: tint),
+                  if (icon != null && value != null) const SizedBox(width: Space.xs + 2),
+                  if (value != null)
+                    Text.rich(
+                      TextSpan(
+                        text: value,
+                        style: big,
+                        children: [
+                          if (suffix != null)
+                            TextSpan(
+                              text: suffix,
+                              style: text.titleMedium?.copyWith(color: c.textSecondary, fontWeight: FontWeight.w600),
+                            ),
+                        ],
+                      ),
+                      maxLines: 1,
+                    ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            label,
+            style: text.bodyMedium?.copyWith(color: c.textSecondary),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ],
+      ),
+    );
+  }
+}

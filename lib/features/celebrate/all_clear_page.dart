@@ -154,11 +154,11 @@ class AllClearPage extends ConsumerWidget {
                     child: Row(
                       children: [
                         Expanded(
-                          child: _Stat(value: '${done.length}', label: l10n.statCompleted, color: green),
+                          child: StatCard(value: '${done.length}', label: l10n.statCompleted, color: green),
                         ),
                         const SizedBox(width: Space.m),
                         Expanded(
-                          child: _Stat(
+                          child: StatCard(
                             value: '$onTime',
                             suffix: '/${done.length}',
                             label: l10n.statOnTime,
@@ -167,7 +167,7 @@ class AllClearPage extends ConsumerWidget {
                         ),
                         const SizedBox(width: Space.m),
                         Expanded(
-                          child: _Stat(
+                          child: StatCard(
                             value: '$missed',
                             label: l10n.statMissedAlerts,
                             color: missed > 0 ? c.danger : c.textPrimary,
@@ -286,49 +286,6 @@ class AllClearPage extends ConsumerWidget {
             ),
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _Stat extends StatelessWidget {
-  const _Stat({required this.value, required this.label, required this.color, this.suffix});
-  final String value;
-  final String? suffix;
-  final String label;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = AppColors.of(context);
-    final text = Theme.of(context).textTheme;
-    return Container(
-      height: 92,
-      padding: const EdgeInsets.all(Space.m),
-      decoration: BoxDecoration(
-        color: c.surface,
-        borderRadius: BorderRadius.circular(Radii.card + 4),
-        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.06), blurRadius: 12, offset: const Offset(0, 3))],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text.rich(
-            TextSpan(
-              text: value,
-              style: text.displaySmall?.copyWith(color: color, fontWeight: FontWeight.w700),
-              children: [
-                if (suffix != null)
-                  TextSpan(
-                    text: suffix,
-                    style: text.titleMedium?.copyWith(color: c.textSecondary),
-                  ),
-              ],
-            ),
-          ),
-          Text(label, style: text.bodySmall, maxLines: 2, overflow: TextOverflow.ellipsis),
-        ],
       ),
     );
   }

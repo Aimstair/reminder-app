@@ -95,7 +95,7 @@ Sizing: **S** = small, **M** = medium, **L** = large. No calendar dates — each
 | Feature | Size |
 |---|---|
 | **Place reminders** — arrive / leave / both, active any day · on a date · repeating, optional hours, first time or every time; own Kotlin geofencing (Play Services) | L |
-| **Places screen** — Google Maps with every place's pin (icon + color) and radius circle, list sheet, active-now dots; place picker with search (Android Geocoder), icon, color, radius | L |
+| **Places screen** — a map (MapLibre + OpenFreeMap) with every place's pin (icon + color) and radius circle, list sheet, active-now dots; place picker with search (Android Geocoder), icon, color, radius | L |
 | Location permission flow (while using → "Allow all the time"), degraded states, Reliability rows; Play Console background-location declaration + demo video | M |
 | "Remind me when I get there" on meetings/events · quick-capture place phrases (`PRS-43`) | S |
 
@@ -107,7 +107,7 @@ Sizing: **S** = small, **M** = medium, **L** = large. No calendar dates — each
 | Completion animation + sounds | S |
 
 ### Release basics
-Local export/import backup file (S) · crash reporting (S) · privacy policy & Play Store listing (S)
+Local export/import backup file (S) · crash reporting (S) · privacy policy & Play Store listing (S) · **Pro Lifetime** one-time purchase with early-bird price ladder, 1–2 Pro extras (M, added 2026-12-08, `product-decisions.md` D1)
 
 ### Exit criteria
 - Alarm delivery ≥ 99.5% on the device test matrix

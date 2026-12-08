@@ -30,28 +30,31 @@ class OverlayRepository {
     ReminderContext? contextOverride,
   }) async {
     final scope = instanceBegin == null ? 'series' : 'event:${instanceBegin.millisecondsSinceEpoch}';
-    final existing = await (_db.select(_db.calendarOverlays)
-          ..where((o) => o.calendarId.equals(calendarId) & o.eventId.equals(eventId) & o.scope.equals(scope)))
-        .getSingleOrNull();
+    final existing =
+        await (_db.select(_db.calendarOverlays)
+              ..where((o) => o.calendarId.equals(calendarId) & o.eventId.equals(eventId) & o.scope.equals(scope)))
+            .getSingleOrNull();
     final now = _now();
     final meta = existing == null ? await _reminders.newMeta() : null;
-    await _db.into(_db.calendarOverlays).insertOnConflictUpdate(
-      CalendarOverlayRow(
-        id: existing?.id ?? meta!.id,
-        createdAt: existing?.createdAt ?? now,
-        updatedAt: now,
-        deviceId: existing?.deviceId ?? meta!.deviceId,
-        deletedAt: null,
-        calendarId: calendarId,
-        eventId: eventId,
-        seriesId: null,
-        alertPlan: jsonEncode([for (final s in alertPlan ?? _plan(existing)) s.toJson()]),
-        kindOverride: kindOverride ?? existing?.kindOverride,
-        contextOverride: contextOverride ?? existing?.contextOverride,
-        scope: scope,
-        orphanedAt: null,
-      ),
-    );
+    await _db
+        .into(_db.calendarOverlays)
+        .insertOnConflictUpdate(
+          CalendarOverlayRow(
+            id: existing?.id ?? meta!.id,
+            createdAt: existing?.createdAt ?? now,
+            updatedAt: now,
+            deviceId: existing?.deviceId ?? meta!.deviceId,
+            deletedAt: null,
+            calendarId: calendarId,
+            eventId: eventId,
+            seriesId: null,
+            alertPlan: jsonEncode([for (final s in alertPlan ?? _plan(existing)) s.toJson()]),
+            kindOverride: kindOverride ?? existing?.kindOverride,
+            contextOverride: contextOverride ?? existing?.contextOverride,
+            scope: scope,
+            orphanedAt: null,
+          ),
+        );
   }
 
   /// CAL-8: overlays whose event is gone get `orphaned_at` (once); purged after 30 days.
@@ -62,11 +65,13 @@ class OverlayRepository {
     for (final r in rows) {
       final live = liveEventKeys.contains('${r.calendarId}/${r.eventId}');
       if (live && r.orphanedAt != null) {
-        await (_db.update(_db.calendarOverlays)..where((o) => o.id.equals(r.id)))
-            .write(const CalendarOverlaysCompanion(orphanedAt: Value(null)));
+        await (_db.update(
+          _db.calendarOverlays,
+        )..where((o) => o.id.equals(r.id))).write(const CalendarOverlaysCompanion(orphanedAt: Value(null)));
       } else if (!live && r.orphanedAt == null) {
-        await (_db.update(_db.calendarOverlays)..where((o) => o.id.equals(r.id)))
-            .write(CalendarOverlaysCompanion(orphanedAt: Value(now)));
+        await (_db.update(
+          _db.calendarOverlays,
+        )..where((o) => o.id.equals(r.id))).write(CalendarOverlaysCompanion(orphanedAt: Value(now)));
         if (_plan(r).isNotEmpty) newlyOrphaned.add(_fromRow(r));
       } else if (!live && now.difference(r.orphanedAt!) > const Duration(days: 30)) {
         await (_db.delete(_db.calendarOverlays)..where((o) => o.id.equals(r.id))).go();

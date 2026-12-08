@@ -1828,6 +1828,12 @@ abstract class AppLocalizations {
   /// **'Send feedback'**
   String get aboutFeedback;
 
+  /// copy.md S-58 privacy dialog button — opens the policy web page
+  ///
+  /// In en, this message translates to:
+  /// **'Read full policy'**
+  String get privacyReadFull;
+
   /// No description provided for @privacyText.
   ///
   /// In en, this message translates to:
@@ -2361,6 +2367,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'status'**
   String get statStatus;
+
+  /// copy.md §6 detail — stat card label for a past item that isn't overdue
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{day ago} other{days ago}}'**
+  String statDaysAgo(int count);
+
+  /// copy.md §6 detail — stat card label when the item has no alerts
+  ///
+  /// In en, this message translates to:
+  /// **'no nudges'**
+  String get statNoNudges;
+
+  /// copy.md §6 place detail — stat card label while location access is missing
+  ///
+  /// In en, this message translates to:
+  /// **'no access'**
+  String get statNoAccess;
+
+  /// copy.md §6 place detail — stat card label (trigger)
+  ///
+  /// In en, this message translates to:
+  /// **'on arrival'**
+  String get statOnArrive;
+
+  /// copy.md §6 place detail — stat card label (trigger)
+  ///
+  /// In en, this message translates to:
+  /// **'on leaving'**
+  String get statOnLeave;
+
+  /// copy.md §6 place detail — stat card label (trigger)
+  ///
+  /// In en, this message translates to:
+  /// **'arrive or leave'**
+  String get statOnBoth;
 
   /// copy.md §6 detail — card caption
   ///
@@ -3045,6 +3087,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Places'**
   String get placesTitle;
+
+  /// copy.md §5b S-19 search field
+  ///
+  /// In en, this message translates to:
+  /// **'Search places'**
+  String get placesSearchHint;
 
   /// copy.md §5b S-19 chip
   ///

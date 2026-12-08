@@ -118,37 +118,54 @@ class DetailPage extends ConsumerWidget {
                     padding: const EdgeInsets.symmetric(horizontal: Space.l),
                     child: Row(
                       children: [
+                        // When: days to go · days late · days ago · today's time · Today (all day).
                         Expanded(
-                          child: days > 0 && !resolved
-                              ? _StatCard(value: '$days', label: l10n.statDaysToGo(days), color: c.kind(r.kind))
-                              : overdue && days < 0
-                              ? _StatCard(value: '${-days}', label: l10n.statDaysLate(-days), color: c.danger)
-                              : _StatCard(
-                                  value: allDay ? l10n.groupToday : f.time(startLocal),
-                                  label: allDay ? l10n.allDay.toLowerCase() : l10n.groupToday.toLowerCase(),
-                                  color: c.kind(r.kind),
-                                  small: true,
+                          child: days > 0
+                              ? StatCard(value: '$days', label: l10n.statDaysToGo(days), color: c.kind(r.kind))
+                              : days < 0
+                              ? StatCard(
+                                  value: '${-days}',
+                                  label: overdue ? l10n.statDaysLate(-days) : l10n.statDaysAgo(-days),
+                                  color: overdue ? c.danger : c.textSecondary,
+                                )
+                              : allDay
+                              ? StatCard(
+                                  value: l10n.groupToday,
+                                  label: l10n.allDay.toLowerCase(),
+                                  color: overdue ? c.danger : c.kind(r.kind),
+                                )
+                              : StatCard(
+                                  value: f.timeParts(startLocal).$1,
+                                  suffix: f.timeParts(startLocal).$2,
+                                  label: l10n.groupToday.toLowerCase(),
+                                  color: overdue ? c.danger : c.kind(r.kind),
                                 ),
                         ),
                         const SizedBox(width: Space.m),
                         Expanded(
                           child: r.kind == Kind.bill && r.amount != null
-                              ? _StatCard(value: f.money(r.amount!), label: l10n.statAmount, color: c.bill, small: true)
-                              : _StatCard(value: '$sent', suffix: '/${fires.length}', label: l10n.statNudgesSent),
+                              ? StatCard(value: f.moneyShort(r.amount!), label: l10n.statAmount, color: c.bill)
+                              : fires.isEmpty
+                              ? StatCard(
+                                  icon: AppIcons.notificationsOff,
+                                  label: l10n.statNoNudges,
+                                  color: c.textSecondary,
+                                )
+                              : StatCard(value: '$sent', suffix: '/${fires.length}', label: l10n.statNudgesSent),
                         ),
                         const SizedBox(width: Space.m),
+                        // History for repeating items (DS13), else the state as an icon + word.
                         Expanded(
                           child: r.repeats
-                              ? _StatCard(
+                              ? StatCard(
                                   value: '$doneCount',
                                   label: yearly ? l10n.statYearsDone(doneCount) : l10n.statTimesDone(doneCount),
                                   color: c.success,
                                 )
-                              : _StatCard(
-                                  value: f.state(state, overdue: overdue),
-                                  label: l10n.statStatus,
-                                  color: overdue ? c.danger : (resolved ? c.success : null),
-                                  small: true,
+                              : StatCard(
+                                  icon: _stateIcon(state, overdue: overdue),
+                                  label: f.state(state, overdue: overdue).toLowerCase(),
+                                  color: overdue ? c.danger : (resolved ? c.success : c.accent),
                                 ),
                         ),
                       ],
@@ -191,7 +208,8 @@ class DetailPage extends ConsumerWidget {
                       icon: AppIcons.place,
                       color: c.memorial,
                       label: l10n.remindWhenThere,
-                      onTap: () => remindWhenThere( // LOC-11
+                      onTap: () => remindWhenThere(
+                        // LOC-11
                         context,
                         ref,
                         r,
@@ -429,59 +447,17 @@ class _Chip extends StatelessWidget {
   );
 }
 
-/// Overlapping stat card (mockup 04): big number (optionally "/n"), small label.
-class _StatCard extends StatelessWidget {
-  const _StatCard({required this.value, required this.label, this.suffix, this.color, this.small = false});
-  final String value;
-  final String? suffix;
-  final String label;
-  final Color? color;
-
-  /// Words instead of a number ("Today", "Overdue") — a smaller size so they fit.
-  final bool small;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = AppColors.of(context);
-    final text = Theme.of(context).textTheme;
-    // One value size for all three cards so they line up; long words shrink to fit.
-    final big = text.headlineMedium?.copyWith(color: color ?? c.textPrimary, fontSize: small ? 20 : 24);
-    return Container(
-      height: 84,
-      padding: const EdgeInsets.fromLTRB(Space.m + 2, Space.m, Space.m, Space.m),
-      decoration: BoxDecoration(
-        color: c.surface,
-        borderRadius: BorderRadius.circular(Radii.card + 4),
-        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.06), blurRadius: 12, offset: const Offset(0, 3))],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: Alignment.centerLeft,
-            child: Text.rich(
-              TextSpan(
-                text: value,
-                style: big,
-                children: [
-                  if (suffix != null)
-                    TextSpan(
-                      text: suffix,
-                      style: text.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
-                    ),
-                ],
-              ),
-              maxLines: 1,
-            ),
-          ),
-          Text(label, style: text.bodySmall, maxLines: 1, overflow: TextOverflow.ellipsis),
-        ],
-      ),
-    );
-  }
-}
+/// Status stat card (S-30): the occurrence state as a symbol, its word as the label.
+IconData _stateIcon(OccurrenceState s, {required bool overdue}) => overdue
+    ? AppIcons.warning
+    : switch (s) {
+        OccurrenceState.pending => AppIcons.time,
+        OccurrenceState.snoozed => AppIcons.snooze,
+        OccurrenceState.prepared => AppIcons.gift,
+        OccurrenceState.done => AppIcons.ok,
+        OccurrenceState.skipped => AppIcons.skip,
+        OccurrenceState.passed => AppIcons.endTime,
+      };
 
 /// Nudges timeline (mockup 04): one row per alert stage — dot + line, "1 week before", its date,
 /// a badge (Sent · Next · Day-of); nag line when on; "Change" opens the alert picker.

@@ -1,5 +1,5 @@
 # Dev helper: All clear screen (mockup 10). Needs dev/seed_home.yaml (+ dry cleaning) data.
-appId: app.aimstair.reminder_app
+appId: com.aimteralabs.reminderapp
 ---
 - launchApp
 - tapOn: "(Schedule|Day|Month)"

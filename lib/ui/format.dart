@@ -176,6 +176,16 @@ class Fmt {
   /// BIL-2: "$1,200.00".
   String money(Money m) => formatMoney(m, locale);
 
+  /// Stat cards: "$1,200", "₱12K".
+  String moneyShort(Money m) => formatMoneyShort(m, locale);
+
+  /// Stat cards: "10:30 AM" → ("10:30", " AM"), so the day period can be drawn smaller.
+  (String, String?) timeParts(DateTime wall) {
+    final t = time(wall);
+    final i = t.lastIndexOf(RegExp(r'[\s  ]'));
+    return i <= 0 ? (t, null) : (t.substring(0, i), ' ${t.substring(i + 1)}');
+  }
+
   String context(ReminderContext c) => c == ReminderContext.work ? l10n.ctxWork : l10n.ctxPersonal;
 
   /// "America/New_York" → "New York".

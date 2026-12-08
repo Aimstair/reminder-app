@@ -3,6 +3,7 @@
 library;
 
 import 'package:flutter/material.dart';
+
 import '../../l10n/gen/app_localizations.dart';
 import '../../ui/art.dart';
 import '../../ui/icons.dart';
@@ -37,7 +38,9 @@ class _Explainer extends StatelessWidget {
             children: [
               Icon(AppIcons.privacy, size: 16, color: c.success),
               const SizedBox(width: Space.xs + 2),
-              Flexible(child: Text(l10n.placeBgFoot, style: text.bodySmall, textAlign: TextAlign.center)),
+              Flexible(
+                child: Text(l10n.placeBgFoot, style: text.bodySmall, textAlign: TextAlign.center),
+              ),
             ],
           ),
           const SizedBox(height: Space.xl),

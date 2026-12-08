@@ -169,8 +169,13 @@ class _BellPainter extends CustomPainter {
     final blink = mood == BellMood.calm && t > 0.92;
     for (final x in [s * 0.42, s * 0.58]) {
       if (mood == BellMood.happy || mood == BellMood.party) {
-        canvas.drawArc(Rect.fromCenter(center: Offset(x, eyeY + s * 0.01), width: s * 0.07, height: s * 0.06),
-            math.pi, math.pi, false, stroke);
+        canvas.drawArc(
+          Rect.fromCenter(center: Offset(x, eyeY + s * 0.01), width: s * 0.07, height: s * 0.06),
+          math.pi,
+          math.pi,
+          false,
+          stroke,
+        );
       } else if (blink) {
         canvas.drawLine(Offset(x - s * 0.025, eyeY), Offset(x + s * 0.025, eyeY), stroke);
       } else {
@@ -188,8 +193,13 @@ class _BellPainter extends CustomPainter {
       case BellMood.ringing:
         canvas.drawOval(Rect.fromCenter(center: Offset(s * 0.5, s * 0.6), width: s * 0.06, height: s * 0.07), ink);
       default:
-        canvas.drawArc(Rect.fromCenter(center: Offset(s * 0.5, s * 0.575), width: s * 0.1, height: s * 0.07),
-            0.15, math.pi - 0.3, false, stroke);
+        canvas.drawArc(
+          Rect.fromCenter(center: Offset(s * 0.5, s * 0.575), width: s * 0.1, height: s * 0.07),
+          0.15,
+          math.pi - 0.3,
+          false,
+          stroke,
+        );
     }
   }
 
@@ -203,8 +213,13 @@ class _BellPainter extends CustomPainter {
       for (var i = 0; i < 2; i++) {
         final r = s * (0.12 + i * 0.08) * (1 + wave.abs() * 0.1);
         final c = Offset(s * 0.5 + side * s * 0.36, s * 0.42);
-        canvas.drawArc(Rect.fromCircle(center: c, radius: r), side < 0 ? math.pi * 0.75 : -math.pi * 0.25,
-            math.pi * 0.5, false, p);
+        canvas.drawArc(
+          Rect.fromCircle(center: c, radius: r),
+          side < 0 ? math.pi * 0.75 : -math.pi * 0.25,
+          math.pi * 0.5,
+          false,
+          p,
+        );
       }
     }
   }
@@ -218,8 +233,10 @@ class _BellPainter extends CustomPainter {
       canvas.save();
       canvas.translate(x, y);
       canvas.rotate(t * 6 + i);
-      canvas.drawRect(Rect.fromCenter(center: Offset.zero, width: s * 0.04, height: s * 0.018),
-          Paint()..color = colors[i % colors.length]);
+      canvas.drawRect(
+        Rect.fromCenter(center: Offset.zero, width: s * 0.04, height: s * 0.018),
+        Paint()..color = colors[i % colors.length],
+      );
       canvas.restore();
     }
   }

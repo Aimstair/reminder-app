@@ -1,5 +1,5 @@
 # Dev helper: onboarding "Just type it" (mockup 01). Wipes app data — emulator only.
-appId: app.aimstair.reminder_app
+appId: com.aimteralabs.reminderapp
 ---
 - launchApp:
     clearState: true

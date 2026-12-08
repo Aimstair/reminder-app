@@ -957,6 +957,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aboutFeedback => 'Send feedback';
 
   @override
+  String get privacyReadFull => 'Read full policy';
+
+  @override
   String get privacyText =>
       'Your reminders stay on this phone. Reminder App has no account and no server in this version: nothing you type, no calendar event and no contact leaves your device. Backups are files you save yourself.';
 
@@ -1373,6 +1376,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get statStatus => 'status';
+
+  @override
+  String statDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'days ago',
+      one: 'day ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statNoNudges => 'no nudges';
+
+  @override
+  String get statNoAccess => 'no access';
+
+  @override
+  String get statOnArrive => 'on arrival';
+
+  @override
+  String get statOnLeave => 'on leaving';
+
+  @override
+  String get statOnBoth => 'arrive or leave';
 
   @override
   String get nudgesTitle => 'Nudges';
@@ -1825,6 +1854,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get placesTitle => 'Places';
+
+  @override
+  String get placesSearchHint => 'Search places';
 
   @override
   String get placesFilterAll => 'All';
