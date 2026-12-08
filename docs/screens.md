@@ -161,7 +161,20 @@ The home screen can show reminders in several **views**, switched from the top b
 | S-55 | **Calendars & contacts** | Connect/disconnect calendars, pick calendars · contact birthdays on/off, review list, auto-add new birthdays (`PRF-13`) · permission status |
 | S-56 | **Views & appearance** | Start in (last used / Schedule / Day / Month), show completed, theme (system / light / dark), completion sounds (`PRF-12`) |
 | S-57 | **Reliability** | Status of notifications, exact alarms, battery optimization, and — once a place reminder exists — **location** (all the time · precise · location services, `PRM-10`) — each with **[Fix]** · **[Send test reminder]** with last result (`PRM-7`) |
+| S-50b | **Settings → Pro row** | Top of Settings home: not Pro → *Reminder App Pro* + *Themes, icons and every future Pro feature* → S-70 · Pro → *Supporter since {month year}* (PRO-8) |
 | S-58 | **Backup & about** | Export / import (FL-17), privacy policy, feedback, **Replay intro** (FL-1 again; data and settings kept, ends back here), licences, version |
+
+### Pro & themes (D1, `PRO-*`, `THM-*` — designs `docs/design/themes/`)
+
+| ID | Screen | Contents | Actions → |
+|---|---|---|---|
+| S-59 | **Themes** (T08) | Pushed from Settings → Themes. ‹ back · **Themes** · *Theme of the season* card (scene, costumed bell, **Preview for 30 seconds** / **Use it**, THM-6) · **ALL THEMES** grid of cards (scene thumbnail + bell, name, *Free* or **PRO** chip, ✓ on the theme in use) · dashed *More themes every season* card · note *Pro themes are yours forever…* · **Falling effects** switch (PRF-15) | Card → apply (THM-7) or S-70 · Preview → S-72 |
+| S-70 | **Pro** (T10) | Full-screen page. ✕ · **Restore purchase** · fan of four theme previews · **Make it yours** · *Pay once. Pro is yours forever.* · benefits card (Pro themes · Matching app icons · Every future Pro feature · Support a small team) · early-bird card (rising-bars chart) · **Get Pro · ~~regular~~ current** button with *{n} of 25 spots left at this price* (PRO-5, PRO-6) · *One-time purchase through Google Play* | Get Pro → Play purchase sheet → S-71 · Restore → PRO-4 · ✕ → back |
+| S-71 | **Thank-you sheet** (T11) | Confetti, happy bell, **You're Pro. Thank you!**, supporter badge (PRO-8), **Choose a theme** | → S-59 |
+| S-72 | **Theme preview** (T12, T13) | The whole app in the previewed theme + floating bar: countdown ring, *Previewing {theme}* / *Back to Classic in {n} s*, **Get Pro**, ✕ (THM-5). At 0 s: sheet with costumed bell, **That was {theme}**, **Get Pro · {price}**, **Back to Classic** | Get Pro → S-70 · ✕ / Back → theme in use |
+| S-73 | **App icon** (T18) | Pushed from Settings → Views & appearance. Grid of icons (Classic *Free*, four *Pro*, *More soon*) · **Match my theme** switch (PRF-16) + launcher note · home-screen preview | Pro icon without Pro → S-70 |
+
+The themed **All clear** (T14–T17) is S-10's celebration (mockup 10) in the theme: scene, burst particles, costumed happy bell; Medieval uses a wax-seal check.
 
 ### Outside the app
 

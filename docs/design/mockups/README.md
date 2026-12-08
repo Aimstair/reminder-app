@@ -22,6 +22,10 @@ mockup disagree, the mockup wins unless a spec rule says otherwise (then ask).
 | Place reminder detail | `14-place-reminder-detail.png` | S-30 (place) |
 | Places · dark | `15-places-dark.png` | S-19, DS2 |
 
+| **Pro & themes (T01–T18)** | `../themes/01-…18-….png` | S-10/S-12 per theme, S-59, S-70–S-73, All clear (DS18, `PRO-*`, `THM-*`) |
+
 Rendered at 390 × 844 pt, 2×. Source: canvas export (HTML) from 2026-10-08.
 
 **11–15 (Places, 2026-10-11)** were drawn to match 02–04 (same tokens, Inter, Phosphor icons, iOS forms, banner header) from [`src/places.html`](src/places.html) — **awaiting the user's approval**. Re-render with headless Edge (command at the top of that file). The map is a stand-in for the styled Google map (DS17).
+
+**T01–T18 (Pro & themes, 2026-12-08/09)** — approved by the user. Files in [`../themes/`](../themes/), drawn from [`src/themes.html`](src/themes.html) (render command at its top). Medieval headings use Palatino as a stand-in for Cinzel (OFL), which the app bundles.

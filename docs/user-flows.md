@@ -266,6 +266,17 @@ Entry points: swipe left on a list item · **[Reschedule]** on detail · from di
 
 ---
 
+## I. Pro & themes
+
+### FL-20 Try a theme and buy Pro
+1. Settings → **Themes** (S-59). The season card shows the theme of the season (THM-6).
+2. **Preview for 30 seconds** → the whole app switches to the theme with the preview bar (S-72, THM-5). The user browses normally.
+3. Time runs out → *That was {theme}* sheet → **Get Pro** (or **Back to Classic**). ✕ or leaving the app ends the preview quietly.
+4. **Get Pro** → Pro screen (S-70): Play prices + spots left (PRO-5, PRO-6) → **Get Pro** → Google Play's purchase sheet.
+5. Paid → acknowledged, Pro flag saved (PRO-2) → thank-you sheet (S-71) → **Choose a theme** → Themes; tapping a theme applies it (THM-7), and the app icon follows if *Match my theme* is on (THM-8).
+6. **Cancelled** in Play's sheet → back on S-70, nothing changes. **Pending** → button shows *Payment pending* (PRO-3). **Error** → *Couldn't reach Google Play. Try again.*
+7. New phone / reinstall → Pro returns on first start via Play (PRO-2), or with **Restore purchase** (PRO-4).
+
 ## Coverage check — use cases → flows
 
 | Use case | Flow(s) |

@@ -313,6 +313,32 @@ Settings: "Private by design. Everything stays on this phone." · Your schedule:
 
 ---
 
+## 8b. Pro & themes (S-59, S-70 – S-73 — `PRO-*`, `THM-*`)
+
+Pro copy is warm and plain. No urgency words (*hurry*, *last chance*, *only today*), no guilt, no fake numbers (PRO-6, PRO-9).
+
+| Where | Text |
+|---|---|
+| Settings row (not Pro) | **Reminder App Pro** · Themes, icons and every future Pro feature |
+| Settings row (Pro) | **Supporter since {month year}** |
+| Themes title | **Themes** |
+| Season card | THEME OF THE SEASON · **{Theme} is here** · button **Preview for 30 seconds** / **Use it** / **In use** |
+| Grid | ALL THEMES · *Free* · chip **PRO** · dashed card *More themes every season* |
+| Themes note | Pro themes are yours forever, including every new theme we add. Light and dark follow your phone. |
+| Falling effects | **Falling effects** · Snow, petals and stars on the home screen. |
+| Preview bar | **Previewing {theme}** · *Back to Classic in {n} s* · **Get Pro** |
+| Preview ended | **That was {theme}** · Keep it with Pro, along with every other theme. One payment, yours forever. · **Get Pro · {price}** · **Back to Classic** |
+| Pro screen | **Restore purchase** · **Make it yours** · Pay once. Pro is yours forever. |
+| Benefits | **Pro themes** · Christmas, Sakura, Medieval, Night Sky… · **Matching app icons** · Your home screen dresses up too · **Every future Pro feature** · Included. No subscription, no ads, ever · **Support a small team** · And get a supporter badge in Settings |
+| Early-bird card | **Early-bird price** · It goes up a little as more people join. You keep Pro forever at the price you paid. |
+| Button | **Get Pro · ~~{regular}~~ {price}** · second line *{n} of 25 spots left at this price* (one spot: *1 of 25 spots left at this price*) · without prices **Get Pro** · pending **Payment pending** |
+| Under the button | One-time purchase through Google Play |
+| Thank you | **You're Pro. Thank you!** · Every theme is yours, today and every one we add. Pick one to start. · badge *Supporter since {month year}* · **Choose a theme** |
+| Restore | Found → thank-you sheet · *No Pro purchase on this Google account.* |
+| Errors | *Couldn't reach Google Play. Try again.* · *Google Play isn't available on this phone.* |
+| App icon page | **App icon** · Pick the icon on your home screen. Pro icons match the Pro themes. · *More soon* · **Match my theme** · The icon changes when you change themes. On some phones the home screen shortcut moves to the app drawer when the icon changes. |
+| Theme names | Classic · Christmas · Sakura · Medieval · Night Sky |
+
 ## 9. Errors
 
 | Situation | Message |
