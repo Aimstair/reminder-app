@@ -1,0 +1,25 @@
+{
+  "name": "pro-ladder",
+  "private": true,
+  "description": "Reminder App Pro seat counter (architecture.md §10): counts real Pro sales, publishes spots left, raises the Play price when a step fills.",
+  "main": "dist/src/index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "gcp-build": "tsc -p .",
+    "test": "tsc -p . && node --test \"dist/test/**/*.test.js\"",
+    "start": "functions-framework --target=app --source=."
+  },
+  "dependencies": {
+    "@google-cloud/firestore": "^7.11.0",
+    "@google-cloud/functions-framework": "^3.4.0",
+    "google-auth-library": "^9.15.0",
+    "googleapis": "^191.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "typescript": "^5.7.0"
+  }
+}
