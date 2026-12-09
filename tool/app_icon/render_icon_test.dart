@@ -1,48 +1,35 @@
-// Renders the launcher and Play Store icons from the bell mascot (lib/ui/bell.dart), so the icon
-// always matches the in-app bell. Run after changing the bell or the icon colors:
+// Renders the launcher and Play Store icons: the simple gold bell on the accent blue (bell_glyph.dart).
 //   flutter test tool/app_icon/render_icon_test.dart
 // Writes:
 //   android/app/src/main/res/mipmap-*/ic_launcher.png             (fallback, full icon)
-//   android/app/src/main/res/mipmap-*/ic_launcher_foreground.png  (adaptive layer: bell only)
+//   android/app/src/main/res/mipmap-*/ic_launcher_foreground.png  (adaptive layer + monochrome: bell only)
 //   docs/release/play-icon-512.png                                (Play listing icon)
-// The adaptive background color lives in res/values/ic_launcher_background.xml.
+// The adaptive background lives in res/drawable/ic_launcher_background.xml.
 import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reminder_app/ui/bell.dart';
 
-/// Keep in sync with res/values/ic_launcher_background.xml.
-const _top = Color(0xFF2F95FF);
-const _bottom = Color(0xFF0062E0);
+import 'bell_glyph.dart';
 
 const _densities = {'mdpi': 1.0, 'hdpi': 1.5, 'xhdpi': 2.0, 'xxhdpi': 3.0, 'xxxhdpi': 4.0};
 
-/// [full] = background + bell (legacy and Play icons); otherwise the bell alone on transparent,
-/// sized for the adaptive icon's 66/108 safe zone.
-Widget _icon({required bool full}) => MediaQuery(
-  data: const MediaQueryData(disableAnimations: true), // bell at rest (t = 0)
-  child: Directionality(
-    textDirection: TextDirection.ltr,
-    child: Container(
-      decoration: full
-          ? const BoxDecoration(
-              gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [_top, _bottom]),
-            )
-          : null,
-      alignment: Alignment.center,
-      child: LayoutBuilder(
-        builder: (_, box) => Padding(
-          // The bell's drawing sits a little high in its square; nudge it down to look centred.
-          padding: EdgeInsets.only(top: box.maxWidth * 0.03),
-          child: Bell(size: box.maxWidth * (full ? 0.74 : 0.62)),
-        ),
-      ),
-    ),
-  ),
-);
+class _Icon extends CustomPainter {
+  const _Icon({required this.full});
+
+  /// Background + bell (legacy and Play icons); otherwise the bell alone on transparent. The
+  /// adaptive layer is 108dp of which ~72dp shows, so its bell is drawn smaller to match.
+  final bool full;
+
+  @override
+  void paint(Canvas canvas, Size size) =>
+      paintBell(canvas, size, glyph: size.width * (full ? 0.62 : 0.44), bell: iconGold, bg: full ? iconBg : null);
+
+  @override
+  bool shouldRepaint(_Icon old) => old.full != full;
+}
 
 Future<void> _render(WidgetTester tester, {required bool full, required int px, required String path}) async {
   final key = GlobalKey();
@@ -50,7 +37,7 @@ Future<void> _render(WidgetTester tester, {required bool full, required int px, 
     Center(
       child: RepaintBoundary(
         key: key,
-        child: SizedBox.square(dimension: 432, child: _icon(full: full)),
+        child: SizedBox.square(dimension: 432, child: CustomPaint(painter: _Icon(full: full))),
       ),
     ),
   );

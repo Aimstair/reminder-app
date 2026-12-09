@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+ splash icon: the app-icon bell (tool/app_icon) rings once — swing, then settle with the
+     clapper trailing a little. 240dp canvas; the bell sits inside the 160dp icon circle. -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector android:width="240dp" android:height="240dp" android:viewportWidth="240" android:viewportHeight="240">
+            <group android:name="bell" android:pivotX="120" android:pivotY="74.5">
+                <group android:name="clapper" android:pivotX="120" android:pivotY="74.5">
+                    <path android:fillColor="#FFFFA81F"
+                        android:pathData="M109.5,162 A10.5,10.5 0 1 0 130.5,162 A10.5,10.5 0 1 0 109.5,162 Z" />
+                </group>
+                <path android:pathData="M73.8,150.8 C85,139.6 86.4,128.4 86.4,114.4 C86.4,90.6 100.4,76.6 120,76.6 C139.6,76.6 153.6,90.6 153.6,114.4 C153.6,128.4 155,139.6 166.2,150.8 Z M75.2,146.6 H164.8 A5.6,5.6 0 0 1 170.4,152.2 A5.6,5.6 0 0 1 164.8,157.8 H75.2 A5.6,5.6 0 0 1 69.6,152.2 A5.6,5.6 0 0 1 75.2,146.6 Z M113,74.5 A7,7 0 1 0 127,74.5 A7,7 0 1 0 113,74.5 Z">
+                    <aapt:attr name="android:fillColor">
+                        <gradient android:type="linear" android:startX="0" android:startY="68.2" android:endX="0" android:endY="171.8"
+                            android:startColor="#FFFFD25A" android:endColor="#FFFFA81F" />
+                    </aapt:attr>
+                </path>
+            </group>
+        </vector>
+    </aapt:attr>
+    <target android:name="bell">
+        <aapt:attr name="android:animation">
+            <set android:ordering="sequentially">
+                <objectAnimator android:propertyName="rotation" android:duration="140" android:valueFrom="0" android:valueTo="-16" android:interpolator="@android:interpolator/fast_out_slow_in" />
+                <objectAnimator android:propertyName="rotation" android:duration="200" android:valueFrom="-16" android:valueTo="13" android:interpolator="@android:interpolator/fast_out_slow_in" />
+                <objectAnimator android:propertyName="rotation" android:duration="180" android:valueFrom="13" android:valueTo="-8" android:interpolator="@android:interpolator/fast_out_slow_in" />
+                <objectAnimator android:propertyName="rotation" android:duration="160" android:valueFrom="-8" android:valueTo="4" android:interpolator="@android:interpolator/fast_out_slow_in" />
+                <objectAnimator android:propertyName="rotation" android:duration="160" android:valueFrom="4" android:valueTo="0" android:interpolator="@android:interpolator/fast_out_slow_in" />
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="clapper">
+        <aapt:attr name="android:animation">
+            <set android:ordering="sequentially">
+                <objectAnimator android:propertyName="rotation" android:duration="200" android:valueFrom="0" android:valueTo="7" android:interpolator="@android:interpolator/fast_out_slow_in" />
+                <objectAnimator android:propertyName="rotation" android:duration="220" android:valueFrom="7" android:valueTo="-6" android:interpolator="@android:interpolator/fast_out_slow_in" />
+                <objectAnimator android:propertyName="rotation" android:duration="200" android:valueFrom="-6" android:valueTo="3" android:interpolator="@android:interpolator/fast_out_slow_in" />
+                <objectAnimator android:propertyName="rotation" android:duration="220" android:valueFrom="3" android:valueTo="0" android:interpolator="@android:interpolator/fast_out_slow_in" />
+            </set>
+        </aapt:attr>
+    </target>
+</animated-vector>

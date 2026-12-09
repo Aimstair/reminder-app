@@ -100,28 +100,34 @@ class _ProPageState extends ConsumerState<ProPage> {
                   ],
                 ),
               ),
+              // Sized to fit one screen on a typical phone: the fan takes what the compact cards leave
+              // and shrinks first; very small screens (or large text) still scroll.
               Expanded(
-                child: ListView(
-                  padding: const EdgeInsets.fromLTRB(Space.l, 0, Space.l, Space.l),
-                  children: [
-                    FadeSlideIn(
-                      child: AspectRatio(
-                        aspectRatio: 390 / 250,
-                        child: Image.asset('assets/themes/pro-fan.png', excludeFromSemantics: true),
-                      ),
-                    ),
-                    Text(l10n.proTitle, textAlign: TextAlign.center, style: text.displaySmall),
-                    const SizedBox(height: Space.xs),
-                    Text(
-                      l10n.proSub,
-                      textAlign: TextAlign.center,
-                      style: text.bodyLarge?.copyWith(color: c.textSecondary),
-                    ),
-                    const SizedBox(height: Space.xl),
-                    FadeSlideIn(index: 1, child: _Benefits()),
-                    const SizedBox(height: Space.m),
-                    FadeSlideIn(index: 2, child: _EarlyBird()),
-                  ],
+                child: LayoutBuilder(
+                  builder: (context, box) {
+                    final fan = (box.maxHeight - 470).clamp(110.0, 250.0);
+                    return ListView(
+                      padding: const EdgeInsets.fromLTRB(Space.l, 0, Space.l, Space.s),
+                      children: [
+                        FadeSlideIn(
+                          child: SizedBox(
+                            height: fan,
+                            child: Image.asset('assets/themes/pro-fan.png', excludeFromSemantics: true),
+                          ),
+                        ),
+                        Text(l10n.proTitle, textAlign: TextAlign.center, style: text.headlineMedium),
+                        Text(
+                          l10n.proSub,
+                          textAlign: TextAlign.center,
+                          style: text.bodyLarge?.copyWith(color: c.textSecondary),
+                        ),
+                        const SizedBox(height: Space.m),
+                        FadeSlideIn(index: 1, child: _Benefits()),
+                        const SizedBox(height: Space.s),
+                        FadeSlideIn(index: 2, child: _EarlyBird()),
+                      ],
+                    );
+                  },
                 ),
               ),
               if (owned)
@@ -163,7 +169,7 @@ class _Benefits extends StatelessWidget {
           for (final (i, (icon, color, title, sub)) in rows.indexed) ...[
             if (i > 0) Divider(indent: 64 + Space.l, height: 0.5),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: Space.l, vertical: Space.m),
+              padding: const EdgeInsets.symmetric(horizontal: Space.l, vertical: Space.s + 2),
               child: Row(
                 children: [
                   Container(
@@ -181,7 +187,12 @@ class _Benefits extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(title, style: Theme.of(context).textTheme.titleMedium),
-                        Text(sub, style: Theme.of(context).textTheme.bodyMedium),
+                        Text(
+                          sub,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
                       ],
                     ),
                   ),
@@ -204,7 +215,7 @@ class _EarlyBird extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     return Container(
       decoration: BoxDecoration(color: c.surface, borderRadius: BorderRadius.circular(Radii.card + 6)),
-      padding: const EdgeInsets.all(Space.l),
+      padding: const EdgeInsets.symmetric(horizontal: Space.l, vertical: Space.m),
       child: Row(
         children: [
           ExcludeSemantics(
@@ -230,7 +241,7 @@ class _EarlyBird extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(l10n.proEarlyTitle, style: text.titleMedium),
-                Text(l10n.proEarlyBody, style: text.bodyMedium),
+                Text(l10n.proEarlyBody, style: text.bodySmall),
               ],
             ),
           ),

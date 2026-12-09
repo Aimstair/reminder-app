@@ -129,6 +129,12 @@ class AppServices {
       service: service,
     );
     final backup = BackupRepository(database);
+    // PRM-1: read permissions before the first frame, so the notifications banner is there from the
+    // start instead of popping in and pushing the screen down.
+    var permissions = Permissions.allGranted;
+    try {
+      permissions = await alarms.permissions();
+    } catch (_) {}
     return AppServices._(
       db: database,
       prefs: prefs,
@@ -143,7 +149,7 @@ class AppServices {
       backup: backup,
       l10n: l10n,
       places: places,
-    );
+    )..permissions = permissions;
   }
 
   /// App start / resume: zone change (TIM-15), permissions (PRM-5), calendar (CAL-2), contacts

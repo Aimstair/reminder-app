@@ -261,33 +261,39 @@ class _Banners extends ConsumerWidget {
     final s = ref.read(servicesProvider);
     ref.watch(calendarRemindersProvider);
     final calendarLost = s.calendar.connected && !s.calendar.permission && s.calendar.calendars.isNotEmpty;
-    return Column(
-      children: [
-        if (!p.notifications)
-          InfoBanner(
-            icon: AppIcons.notificationsOff,
-            text: l10n.bannerNotifOff,
-            action: l10n.actionTurnOn,
-            onAction: () async {
-              await s.alarms.requestNotificationPermission();
-              await ref.read(permissionsProvider.notifier).refresh();
-            },
-          ),
-        if (p.notifications && !p.exactAlarms)
-          InfoBanner(
-            icon: AppIcons.preciseOff,
-            text: l10n.bannerExact,
-            action: l10n.actionFix,
-            onAction: s.alarms.openExactAlarmSettings,
-          ),
-        if (calendarLost)
-          InfoBanner(
-            icon: AppIcons.calendarOff,
-            text: l10n.bannerCalendarOff,
-            action: l10n.actionReconnect,
-            onAction: () => s.calendar.connect().then((_) => s.service.resync()),
-          ),
-      ],
+    // Changes after start (e.g. back from Settings) slide in and out instead of jumping.
+    return AnimatedSize(
+      duration: reduceMotion(context) ? Duration.zero : Motion.standard,
+      curve: Curves.easeOutCubic,
+      alignment: Alignment.topCenter,
+      child: Column(
+        children: [
+          if (!p.notifications)
+            InfoBanner(
+              icon: AppIcons.notificationsOff,
+              text: l10n.bannerNotifOff,
+              action: l10n.actionTurnOn,
+              onAction: () async {
+                await s.alarms.requestNotificationPermission();
+                await ref.read(permissionsProvider.notifier).refresh();
+              },
+            ),
+          if (p.notifications && !p.exactAlarms)
+            InfoBanner(
+              icon: AppIcons.preciseOff,
+              text: l10n.bannerExact,
+              action: l10n.actionFix,
+              onAction: s.alarms.openExactAlarmSettings,
+            ),
+          if (calendarLost)
+            InfoBanner(
+              icon: AppIcons.calendarOff,
+              text: l10n.bannerCalendarOff,
+              action: l10n.actionReconnect,
+              onAction: () => s.calendar.connect().then((_) => s.service.resync()),
+            ),
+        ],
+      ),
     );
   }
 }
