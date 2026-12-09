@@ -36,7 +36,7 @@ Goal: first reminder saved in **under 60 seconds**. Every step except Welcome ca
 Onboarding is **interactive and animated** — animation details in [`design-direction.md`](design-direction.md) §5.
 
 ```
-Welcome ─► Just type it ─► Nudges demo ─► Your schedule ─► Calendar (optional) ─► Pro (once) ─► Home
+Welcome ─► Just type it ─► Nudges demo ─► Your schedule ─► Calendar (optional) ─► Themes (once) ─► Home
               │ [Save this] = first reminder                                    (capture sheet open
               ▼                                                                  if nothing saved yet)
           [save] ─► Notification permission ─► Exact alarm permission ─► Battery tip (some phones)
@@ -59,7 +59,7 @@ Welcome ─► Just type it ─► Nudges demo ─► Your schedule ─► Calen
      - ⤷ Denied → continue; calendar can be enabled later in Settings (`PRM-3`)
    - **[Not now]** → continue
    - Then: **"Add birthdays from your contacts?"** (`CON-1`) — **[Add birthdays]** → explanation → *System dialog: contacts* → **review list** (`CON-3`, all selected) → **[Import]** → occasions animate into the timeline · **[Not now]** → continue
-6. **Pro, once** (PRO-9) — the Pro screen (S-70) headed *One more thing: make it yours*. ✕ (or Back) → Home; **Get Pro** → FL-20 step 4, then Home. Not shown again, nor on *Replay intro*.
+6. **Make it yours, once** (PRO-9) — the Themes screen (S-59) with **Done**. Picking a free theme applies it; a Pro theme opens its 30-second preview or Get Pro as usual (FL-20). **Done** (or Back) → Home. Not shown again, nor on *Replay intro*.
 7. **Home** — if no reminder was saved in step 2, the capture sheet opens with example chips to tap: *"Mom's birthday Oct 12"*, *"Pay rent on the 1st every month"*, *"Call mom Sunday 6pm"* → FL-2. Otherwise Home shows the saved reminder animated into place.
 8. **On first save of a reminder with alerts** (`PRM-6`) — whenever it happens (step 2 or 7):
    1. Explainer with animated ringing phone: "Allow notifications so we can remind you." **[Continue]** → *System dialog: notifications*

@@ -159,6 +159,34 @@ body { font-family: Inter; color: var(--text); background: var(--bg); position: 
 .prow .ic { width: 32px; height: 32px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 17px; }
 .prow .tx { flex: 1; } .prow .tx b { font: 500 16px Inter; display: block; } .prow .tx span { font: 400 13px Inter; color: var(--text2); }
 .prow .act { font: 600 12px Inter; color: #1F9D55; background: rgba(52,199,89,.16); border-radius: 9px; padding: 3px 8px; }
+/* Detail (S-30) and editor (S-22) */
+.dtop { position: absolute; top: 40px; left: 16px; right: 16px; height: 44px; display: flex; align-items: center; justify-content: space-between; font: 500 18px Inter; color: var(--accent); }
+.dtop .i { font-size: 21px; vertical-align: -3px; }
+.dchips { position: absolute; top: 96px; left: 20px; display: flex; gap: 8px; }
+.dchips div { font: 700 12.5px Inter; letter-spacing: .4px; padding: 6px 10px; border-radius: 10px; background: var(--pill); backdrop-filter: blur(6px); color: var(--htext); }
+.dtitle { position: absolute; top: 134px; left: 20px; right: 110px; font: 700 30px Inter; letter-spacing: -.8px; color: var(--htext); line-height: 1.1; }
+.dsub { position: absolute; top: 172px; left: 20px; font: 500 16px Inter; color: var(--htext2); }
+.dtile { position: absolute; right: 20px; top: 96px; width: 66px; height: 66px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 34px; color: #fff; box-shadow: 0 6px 16px rgba(0,0,0,.18); }
+.dstats { position: absolute; top: 222px; left: 16px; right: 16px; display: flex; gap: 8px; }
+.dstats div { flex: 1; background: var(--surface); border-radius: 18px; padding: 10px 12px; font: 400 13px Inter; color: var(--text2); border: var(--cardBorder); }
+.dstats b { display: block; font: 700 26px Inter; color: var(--text); }
+.dstats b small { font: 600 15px Inter; color: var(--text2); }
+.nud .nr { display: flex; gap: 12px; align-items: flex-start; padding: 6px 0; }
+.nud .dot { width: 20px; height: 20px; border-radius: 10px; border: 2px solid var(--k); flex: none; margin-top: 2px; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #fff; }
+.nud .nr b { font: 600 15px Inter; display: block; } .nud .nr span { font: 400 13px Inter; color: var(--text2); }
+.nud .tag { margin-left: auto; font: 600 12px Inter; border-radius: 9px; padding: 3px 8px; background: var(--fill); color: var(--text2); }
+.dbtn { position: absolute; left: 16px; right: 16px; height: 54px; border-radius: 16px; display: flex; align-items: center; justify-content: center; gap: 8px; font: 600 18px Inter; }
+.dbtn2 { position: absolute; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font: 600 16px Inter; background: var(--surface); border: var(--cardBorder); }
+.etop { position: absolute; top: 40px; left: 10px; right: 10px; height: 44px; display: flex; align-items: center; justify-content: space-between; font: 400 17px Inter; color: var(--accent); }
+.etop b { font: 600 17px Inter; color: var(--htext); }
+.etop span { background: var(--pill); backdrop-filter: blur(6px); border-radius: 16px; padding: 6px 12px; }
+.etop .sv { font-weight: 600; }
+.egroup { position: absolute; left: 16px; right: 16px; background: var(--surface); border-radius: 14px; overflow: hidden; border: var(--cardBorder); }
+.erow { display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 14px; font: 400 16px Inter; position: relative; }
+.erow + .erow::before { content: ""; position: absolute; top: 0; left: 52px; right: 0; height: .5px; background: var(--sep); }
+.erow .ic { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 16px; flex: none; }
+.erow em { margin-left: auto; font-style: normal; color: var(--text2); }
+.egh { position: absolute; left: 32px; font: 600 13px Inter; color: var(--text2); text-transform: uppercase; letter-spacing: .3px; }
 /* Medieval type */
 .medieval .greet, .medieval .sec h3, .medieval .pill { font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif; letter-spacing: .2px; }
 .medieval .greet { font-weight: 700; font-size: 31px; font-variant: small-caps; }
@@ -864,6 +892,43 @@ function places(tk, mode) {
   <div class="fab">${tk === 'medieval' ? waxSeal(p) : ''}<i class="i">&#xe3d4;</i></div>`;
 }
 
+/* ---------- Reminder detail (S-30) in the theme: scene and particles behind the header, as mockup 04 ---------- */
+function detail(tk, mode) {
+  const { th, p, kc } = themed(tk, mode);
+  const nr = (state, t, sub, tag, c) => `<div class="nr"><div class="dot" style="--k:${c};${state === 'done' ? `background:${c}` : ''}">${state === 'done' ? '<i class="i">&#xe182;</i>' : ''}</div><div><b>${t}</b><span>${sub}</span></div><div class="tag">${tag}</div></div>`;
+  return `
+  ${particles(th.particle, mode)}
+  ${scene(tk, mode, p, 270)}
+  <div class="dtop"><span><i class="i">&#xe138;</i> Schedule</span><span>Edit</span></div>
+  <div class="dchips"><div style="color:${kc.occasion}">OCCASION</div><div>PERSONAL</div></div>
+  <div class="dtile i" style="background:${kc.occasion}">&#xe276;</div>
+  <div class="dtitle">Mom's birthday</div>
+  <div class="dsub">Sat, Dec 12 · Every year</div>
+  <div class="dstats"><div><b style="color:${kc.occasion}">3</b>days to go</div><div><b>1<small>/3</small></b>nudges sent</div><div><b style="color:${p.ring}">3</b>years in a row</div></div>
+  <div class="card nud" style="top:316px"><div class="h">NUDGES<span style="color:${p.accent};font-weight:600">Change</span></div>
+    ${nr('done', '1 week before', 'Sat, Dec 5 · 9:00 AM', 'Sent', kc.occasion)}${nr('next', '1 day before', 'Fri, Dec 11 · 9:00 AM', 'Next', kc.occasion)}${nr('', 'On the day', 'Sat, Dec 12 · 9:00 AM', 'Day-of', p.text2)}</div>
+  <div class="card" style="top:526px;display:flex;gap:12px;align-items:flex-start;font:400 15px Inter;line-height:1.4"><i class="i" style="font-size:20px;color:${p.text2}">&#xe168;</i>Order flowers by Friday. Book dinner at Lola's for Sunday.</div>
+  <div class="dbtn" style="bottom:96px;background:${p.accent};color:${p.onAccent};box-shadow:0 8px 20px ${p.accentGlow}"><i class="i">&#xe182;</i>I'm prepared</div>
+  <div class="dbtn2" style="bottom:36px;left:16px;width:173px;color:${p.accent}">Reschedule</div>
+  <div class="dbtn2" style="bottom:36px;right:16px;width:173px;color:${p.text}">Skip this year</div>`;
+}
+
+/* ---------- Full editor (S-22) in the theme: a slim scene band behind the bar and title; no particles while typing ---------- */
+function editor(tk, mode) {
+  const { th, p, kc } = themed(tk, mode);
+  const row = (ic, c, t, v) => `<div class="erow"><div class="ic i" style="background:${c}">${ic}</div>${t}<em>${v}</em></div>`;
+  return `
+  ${tk === 'classic' ? '' : `<div class="scene" style="z-index:0;height:170px"><svg width="390" height="170" viewBox="0 60 390 190" preserveAspectRatio="xMidYMin slice">${uniq(SCENES[tk][mode]())}${edge(tk, mode, p.bg)}</svg></div>`}
+  <div class="etop"><span>Cancel</span><b>Edit reminder</b><span class="sv">Save</span></div>
+  <div class="egroup" style="top:100px;padding:12px 14px;background:var(--surface)"><div style="font:600 20px Inter">Mom's birthday</div><div style="font:400 14px Inter;color:${p.text2};margin-top:4px">Occasion · Personal</div></div>
+  <div class="egh" style="top:186px">When</div>
+  <div class="egroup" style="top:206px">${row('&#xe108;', '#FF3B30', 'Date', 'Sat, Dec 12')}${row('&#xe19a;', '#007AFF', 'Time', 'All day')}${row('&#xe5d6;', '#34C759', 'Repeat', 'Every year')}</div>
+  <div class="egh" style="top:370px">Alerts</div>
+  <div class="egroup" style="top:390px">${row('&#xe0ce;', '#FF9500', 'Nudges', '1 week, 1 day, on the day')}${row('&#xe0d0;', '#5856D6', 'Nag until done', 'Off')}</div>
+  <div class="egh" style="top:506px">Details</div>
+  <div class="egroup" style="top:526px">${row('&#xe4c2;', kc.occasion, 'Type', 'Occasion')}${row('&#xe2c2;', '#8E8E93', 'Context', 'Personal')}${row('&#xe168;', '#AF52DE', 'Notes', 'Order flowers…')}</div>`;
+}
+
 /* ---------- Theme picker ---------- */
 function thumb(tk) {
   const mode = THEMES[tk].light ? 'light' : 'dark';
@@ -893,6 +958,15 @@ function picker() {
     ${card('night', 'Night Sky', '<span class="pro-chip">Pro</span>')}
   </div>
   <div class="note">Ocean and Autumn are free. Pro themes are yours forever, including every new theme we add. Light and dark follow your phone.</div>`;
+}
+
+function pickFirst() {
+  const base = picker()
+    .replace('<div class="p-top"><i class="i back">&#xe138;</i><h1>Themes</h1></div>',
+      '<div class="p-top" style="height:110px;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:2px;padding:0 20px 10px"><h1 style="font-size:26px">Make it yours</h1><div style="font:400 15px Inter;color:rgba(60,60,67,.62)">Pick a look. You can change it anytime in Settings.</div></div>')
+    .replace(/<div class="note">[\s\S]*$/, '');
+  return base + `<div style="position:absolute;left:0;right:0;bottom:0;height:110px;background:linear-gradient(rgba(242,242,247,0),#F2F2F7 40%)"></div>
+    <div class="cta" style="bottom:30px">Done</div>`;
 }
 
 /* ---------- Bell costumes ---------- */
@@ -1111,7 +1185,7 @@ function launcherOnly(tk) { bare(108, 108); return icon(tk, 108).replace('viewBo
 
 const ASSET = { fan: () => fanOnly(), thumb: () => thumbOnly(T), spot: () => spotOnly(T), icon: () => iconOnly(T), launcher: () => launcherOnly(T) };
 if (ASSET[S]) document.getElementById('root').innerHTML = ASSET[S]();
-else root.innerHTML = S === 'home' ? home(T, MODE) : S === 'day' ? day(T, MODE) : S === 'month' ? month(T, MODE) : S === 'places' ? places(T, MODE) : S === 'scene' ? sceneOnly(T, MODE) : S === 'picker' ? picker() : S === 'pro' ? pro() : S === 'thanks' ? thanks()
+else root.innerHTML = S === 'home' ? home(T, MODE) : S === 'day' ? day(T, MODE) : S === 'detail' ? detail(T, MODE) : S === 'editor' ? editor(T, MODE) : S === 'pickFirst' ? pickFirst() : S === 'month' ? month(T, MODE) : S === 'places' ? places(T, MODE) : S === 'scene' ? sceneOnly(T, MODE) : S === 'picker' ? picker() : S === 'pro' ? pro() : S === 'thanks' ? thanks()
   : S === 'preview' ? preview(T, MODE) : S === 'previewEnd' ? previewEnd(T, MODE) : S === 'clear' ? clear(T, MODE) : S === 'icons' ? icons() : bells();
 </script>
 </body>

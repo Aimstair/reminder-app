@@ -321,7 +321,7 @@ Pro copy is warm and plain. No urgency words (*hurry*, *last chance*, *only toda
 |---|---|
 | Top-bar button (tooltip) | Themes |
 | All clear link | **Try a theme** |
-| Pro screen after onboarding (PRO-9) | **One more thing: make it yours** · Pay once. Pro is yours forever. |
+| Themes after onboarding (PRO-9) | **Make it yours** · Pick a look. You can change it anytime in Settings. · **Done** |
 | Settings row (not Pro) | **Reminder App Pro** · Themes, icons and every future Pro feature |
 | Settings row (Pro) | **Supporter since {month year}** |
 | Themes title | **Themes** |
