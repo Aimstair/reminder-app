@@ -319,13 +319,16 @@ Pro copy is warm and plain. No urgency words (*hurry*, *last chance*, *only toda
 
 | Where | Text |
 |---|---|
+| Top-bar button (tooltip) | Themes |
+| All clear link | **Try a theme** |
+| Pro screen after onboarding (PRO-9) | **One more thing: make it yours** · Pay once. Pro is yours forever. |
 | Settings row (not Pro) | **Reminder App Pro** · Themes, icons and every future Pro feature |
 | Settings row (Pro) | **Supporter since {month year}** |
 | Themes title | **Themes** |
-| Season card | THEME OF THE SEASON · **{Theme} is here** · button **Preview for 30 seconds** / **Use it** / **In use** |
+| Season card | THEME OF THE SEASON · **{Theme} is here** · button **Preview for 30 seconds** (Pro theme, no Pro) / **Use it** / **In use** |
 | Grid | ALL THEMES · *Free* · chip **PRO** · dashed card *More themes every season* |
-| Themes note | Pro themes are yours forever, including every new theme we add. Light and dark follow your phone. |
-| Falling effects | **Falling effects** · Snow, petals and stars on the home screen. |
+| Themes note | Ocean and Autumn are free. Pro themes are yours forever, including every new theme we add. Light and dark follow your phone. |
+| Falling effects | **Falling effects** · Snow, petals, leaves, bubbles and stars behind your views. |
 | Preview bar | **Previewing {theme}** · *Back to Classic in {n} s* · **Get Pro** |
 | Preview ended | **That was {theme}** · Keep it with Pro, along with every other theme. One payment, yours forever. · **Get Pro · {price}** · **Back to Classic** |
 | Pro screen | **Restore purchase** · **Make it yours** · Pay once. Pro is yours forever. |
@@ -336,8 +339,8 @@ Pro copy is warm and plain. No urgency words (*hurry*, *last chance*, *only toda
 | Thank you | **You're Pro. Thank you!** · Every theme is yours, today and every one we add. Pick one to start. · badge *Supporter since {month year}* · **Choose a theme** |
 | Restore | Found → thank-you sheet · *No Pro purchase on this Google account.* |
 | Errors | *Couldn't reach Google Play. Try again.* · *Google Play isn't available on this phone.* |
-| App icon page | **App icon** · Pick the icon on your home screen. Pro icons match the Pro themes. · *More soon* · **Match my theme** · The icon changes when you change themes. On some phones the home screen shortcut moves to the app drawer when the icon changes. |
-| Theme names | Classic · Christmas · Sakura · Medieval · Night Sky |
+| App icon page | **App icon** · Pick the icon on your home screen. Each theme has a matching icon. · *More soon* · **Match my theme** · The icon changes when you change themes. On some phones the home screen shortcut moves to the app drawer when the icon changes. |
+| Theme names | Classic · Ocean · Autumn · Christmas · Sakura · Medieval · Night Sky |
 
 ## 9. Errors
 

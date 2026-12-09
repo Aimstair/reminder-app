@@ -36,7 +36,7 @@ Goal: first reminder saved in **under 60 seconds**. Every step except Welcome ca
 Onboarding is **interactive and animated** — animation details in [`design-direction.md`](design-direction.md) §5.
 
 ```
-Welcome ─► Just type it ─► Nudges demo ─► Your schedule ─► Calendar (optional) ─► Home
+Welcome ─► Just type it ─► Nudges demo ─► Your schedule ─► Calendar (optional) ─► Pro (once) ─► Home
               │ [Save this] = first reminder                                    (capture sheet open
               ▼                                                                  if nothing saved yet)
           [save] ─► Notification permission ─► Exact alarm permission ─► Battery tip (some phones)
@@ -44,7 +44,7 @@ Welcome ─► Just type it ─► Nudges demo ─► Your schedule ─► Calen
 
 1. **Welcome** — app promise in one line; scattered notes gather into one list on **[Get started]**.
 2. **Just type it** — an input types *"Mom's birthday Oct 12"* by itself while chips pop in. "Try your own": the user types anything and the real parser responds live.
-   - **[Save this]** → saves it as their first reminder (triggers step 7 permissions) → continue
+   - **[Save this]** → saves it as their first reminder (triggers step 8 permissions) → continue
    - **[Next]** / **[Skip]** → continue without saving
 3. **Nudges demo** — user drags a slider through a week on a phone mockup; nudges appear at 1 week / 1 day / the day; tapping **[I'm prepared]** in the mockup removes the remaining nudges. **[Next]** / **[Skip]**
 4. **Your schedule** — pre-filled defaults, editable inline (`PRF-1`, `PRF-3`, `PRF-4`, `PRF-5`); the nag-hours slider drives a sunrise-to-night sky animation:
@@ -59,15 +59,16 @@ Welcome ─► Just type it ─► Nudges demo ─► Your schedule ─► Calen
      - ⤷ Denied → continue; calendar can be enabled later in Settings (`PRM-3`)
    - **[Not now]** → continue
    - Then: **"Add birthdays from your contacts?"** (`CON-1`) — **[Add birthdays]** → explanation → *System dialog: contacts* → **review list** (`CON-3`, all selected) → **[Import]** → occasions animate into the timeline · **[Not now]** → continue
-6. **Home** — if no reminder was saved in step 2, the capture sheet opens with example chips to tap: *"Mom's birthday Oct 12"*, *"Pay rent on the 1st every month"*, *"Call mom Sunday 6pm"* → FL-2. Otherwise Home shows the saved reminder animated into place.
-7. **On first save of a reminder with alerts** (`PRM-6`) — whenever it happens (step 2 or 6):
+6. **Pro, once** (PRO-9) — the Pro screen (S-70) headed *One more thing: make it yours*. ✕ (or Back) → Home; **Get Pro** → FL-20 step 4, then Home. Not shown again, nor on *Replay intro*.
+7. **Home** — if no reminder was saved in step 2, the capture sheet opens with example chips to tap: *"Mom's birthday Oct 12"*, *"Pay rent on the 1st every month"*, *"Call mom Sunday 6pm"* → FL-2. Otherwise Home shows the saved reminder animated into place.
+8. **On first save of a reminder with alerts** (`PRM-6`) — whenever it happens (step 2 or 7):
    1. Explainer with animated ringing phone: "Allow notifications so we can remind you." **[Continue]** → *System dialog: notifications*
       - ⤷ Denied → reminder still saved; banner on Home (FL-18 G2)
    2. If exact alarms aren't allowed (Android 12+): explainer "Allow precise timing so reminders arrive on the minute." **[Open settings]** → *System settings: Alarms & reminders* → user toggles → returns to app
       - ⤷ Not granted → inexact mode + banner (FL-18 G3)
    3. On phones known to kill background apps (Samsung, Xiaomi, OnePlus, etc.): one-time tip "Keep reminders reliable" with phone-specific steps. **[Show me]** / **[Later]** (`PRM-4`)
    4. **"Want to make sure it works?"** — **[Send test reminder]** → alert arrives in 15 s (lock the phone to try) → result ✅ / ⚠️ / ❌ with fixes (`PRM-7`) · **[Skip]**. Also available anytime in Settings → Reliability.
-8. Onboarding complete; Home in Schedule view.
+9. Onboarding complete; Home in Schedule view.
 
 ---
 
@@ -86,7 +87,7 @@ Welcome ─► Just type it ─► Nudges demo ─► Your schedule ─► Calen
 6. **[Save]** (or keyboard Enter):
    - ⤷ `title_missing` or `date_missing` → Save disabled; the missing chip pulses.
    - Saved → sheet closes → item animates into its group → snackbar "Saved · Sun, Oct 11, 6:00 PM" **[Undo]** (5 s).
-7. First-save permission steps if not yet done (FL-1 step 5).
+7. First-save permission steps if not yet done (FL-1 step 8).
 
 **Target:** simple capture (open → saved) < 3 s (D4).
 
@@ -269,7 +270,7 @@ Entry points: swipe left on a list item · **[Reschedule]** on detail · from di
 ## I. Pro & themes
 
 ### FL-20 Try a theme and buy Pro
-1. Settings → **Themes** (S-59). The season card shows the theme of the season (THM-6).
+1. **Themes** (S-59) from Settings, the 🖌 top-bar button, the bell in a view header, or *Try a theme* on All clear (THM-9). The season card shows the theme of the season (THM-6).
 2. **Preview for 30 seconds** → the whole app switches to the theme with the preview bar (S-72, THM-5). The user browses normally.
 3. Time runs out → *That was {theme}* sheet → **Get Pro** (or **Back to Classic**). ✕ or leaving the app ends the preview quietly.
 4. **Get Pro** → Pro screen (S-70): Play prices + spots left (PRO-5, PRO-6) → **Get Pro** → Google Play's purchase sheet.

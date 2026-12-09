@@ -7,7 +7,8 @@
   Render (Chrome or Edge, headless):
   chrome --headless=new --hide-scrollbars --window-size=390,844 --force-device-scale-factor=2
          --virtual-time-budget=4000 --screenshot=out.png "file:///C:/dev/reminder-app/docs/design/mockups/src/themes.html?s=home&t=christmas&m=light"
-  s=home (t=christmas|sakura|medieval|night, m=light|dark) · s=picker · s=bells
+  s=home (t=classic|ocean|autumn|christmas|sakura|medieval|night, m=light|dark) · s=picker · s=bells
+  s=day / s=month / s=places (with t, m): Day, Month and Places in the theme (THM-3, 2026-12-09)
   s=pro · s=thanks · s=preview / s=previewEnd / s=clear / s=scene (with t, m) · s=icons
   App assets (tool/themes/render_assets.sh): s=fan · s=thumb / s=spot / s=icon / s=launcher (with t)
 -->
@@ -91,6 +92,73 @@ body { font-family: Inter; color: var(--text); background: var(--bg); position: 
        box-shadow: 0 8px 20px var(--accentGlow); }
 .particles { position: absolute; inset: 0; pointer-events: none; }
 
+.tbr { display: flex; gap: 18px; align-items: center; }
+.tbr .today { font: 500 17px Inter; color: var(--accent); }
+.hbell { position: absolute; right: 22px; top: 152px; width: 50px; height: 50px; filter: drop-shadow(0 3px 4px rgba(0,0,0,.18)); }
+.hbell::after { content: ""; position: absolute; left: -6px; right: -6px; bottom: -8px; height: 8px; border-radius: 50%; background: rgba(0,0,0,.12); }
+.hbell.tap::before { content: ""; position: absolute; inset: -9px; border-radius: 50%; border: 2px solid var(--accent); opacity: .55; }
+.callout { position: absolute; font: 600 11.5px Inter; color: #fff; background: #FF3B30; border-radius: 9px; padding: 3px 8px; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,.2); }
+/* Day */
+.dhead { position: absolute; top: 98px; left: 20px; display: flex; gap: 14px; align-items: center; color: var(--htext); }
+.dhead .n { font: 700 46px Inter; letter-spacing: -1.5px; }
+.dhead b { display: block; font: 700 26px Inter; letter-spacing: -.5px; }
+.dhead span { font: 500 17px Inter; color: var(--htext2); }
+.dstats { position: absolute; top: 102px; right: 18px; display: flex; gap: 8px; }
+.dstats div { width: 62px; height: 52px; border-radius: 14px; background: var(--pill); backdrop-filter: blur(6px); text-align: center; padding-top: 6px; font: 500 11px Inter; color: var(--htext2); }
+.dstats b { display: block; font: 700 18px Inter; color: var(--htext); }
+.allday { position: absolute; top: 290px; left: 0; right: 0; height: 52px; display: flex; align-items: center; gap: 12px; padding: 0 14px;
+          border-top: .5px solid var(--sep); border-bottom: .5px solid var(--sep); background: var(--bg); }
+.allday small { font: 700 11px Inter; color: var(--text2); width: 34px; line-height: 1.1; text-align: right; }
+.allday .ov { font: 600 14px Inter; color: #FF453A; background: rgba(255,69,58,.14); border-radius: 10px; padding: 7px 12px; display: flex; gap: 6px; align-items: center; }
+.grid24 { position: absolute; top: 342px; left: 0; right: 0; bottom: 0; background: var(--bg); }
+.grid24 .h { position: absolute; left: 0; right: 0; height: 64px; }
+.grid24 .h span { position: absolute; left: 10px; top: -8px; font: 500 12px Inter; color: var(--text2); width: 44px; text-align: right; }
+.grid24 .h i { position: absolute; left: 62px; right: 0; top: 0; height: .5px; background: var(--sep); }
+.ev { position: absolute; left: 66px; right: 14px; border-radius: 10px; padding: 7px 10px; font: 600 14px Inter; border-left: 4px solid var(--k); background: color-mix(in srgb, var(--k) 16%, var(--surface)); }
+.ev small { display: block; font: 400 12px Inter; color: var(--text2); margin-top: 2px; }
+.now { position: absolute; left: 58px; right: 0; height: 2px; background: #FF3B30; }
+.now::before { content: ""; position: absolute; left: -5px; top: -4px; width: 10px; height: 10px; border-radius: 5px; background: #FF3B30; }
+/* Month */
+.mtitle { position: absolute; top: 98px; left: 20px; right: 20px; display: flex; align-items: center; color: var(--htext); }
+.mtitle b { font: 700 30px Inter; letter-spacing: -.7px; }
+.mtitle span { font: 500 20px Inter; color: var(--htext2); margin-left: 8px; }
+.mchips { position: absolute; top: 146px; left: 16px; display: flex; gap: 8px; }
+.mchips div { height: 30px; border-radius: 15px; padding: 0 12px; display: flex; align-items: center; gap: 6px; background: var(--pill); backdrop-filter: blur(6px); font: 600 13px Inter; color: var(--htext); }
+.mchips i { width: 7px; height: 7px; border-radius: 4px; display: block; }
+.mgrid { position: absolute; top: 222px; left: 12px; right: 12px; background: var(--surface); border-radius: 20px; padding: 8px 6px 6px; border: var(--cardBorder); }
+.mgrid .wd { display: grid; grid-template-columns: repeat(7, 1fr); font: 600 11px Inter; color: var(--text2); text-align: center; padding-bottom: 6px; }
+.mgrid .ds { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 2px; }
+.mgrid .d { height: 54px; text-align: center; font: 500 15px Inter; padding-top: 6px; position: relative; }
+.mgrid .d.o { color: var(--text2); opacity: .5; }
+.mgrid .d.t b { background: var(--accent); color: var(--onAccent); }
+.mgrid .d b { display: inline-flex; width: 30px; height: 30px; border-radius: 15px; align-items: center; justify-content: center; font-weight: 600; }
+.mgrid .d .dots { display: flex; gap: 3px; justify-content: center; margin-top: 2px; }
+.mgrid .d .dots i { width: 5px; height: 5px; border-radius: 3px; display: block; }
+.mlist { position: absolute; left: 16px; right: 16px; background: var(--surface); border-radius: 18px; overflow: hidden; border: var(--cardBorder); }
+/* Places */
+.map { position: absolute; left: 0; right: 0; top: 0; height: 520px; overflow: hidden; }
+.psearch { position: absolute; top: 46px; left: 14px; right: 14px; height: 44px; border-radius: 22px; background: var(--surface); display: flex; align-items: center; gap: 10px; padding: 0 14px;
+           font: 400 16px Inter; color: var(--text2); box-shadow: 0 4px 14px rgba(0,0,0,.14); }
+.psearch .i { font-size: 20px; color: var(--accent); }
+.pchips { position: absolute; top: 100px; left: 14px; display: flex; gap: 8px; }
+.pchips div { height: 32px; border-radius: 16px; padding: 0 13px; display: flex; align-items: center; background: var(--surface); font: 600 13px Inter; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+.pchips div.on { background: var(--text); color: var(--bg); }
+.psheet { position: absolute; left: 0; right: 0; top: 452px; bottom: 0; background: var(--bg); border-radius: 26px 26px 0 0; overflow: hidden; box-shadow: 0 -6px 22px rgba(0,0,0,.14); }
+.psheet .band { position: absolute; left: 0; top: 0; width: 390px; height: 150px; }
+.psheet .grab { position: absolute; top: 8px; left: 177px; width: 36px; height: 5px; border-radius: 3px; background: rgba(120,120,128,.4); z-index: 2; }
+.psheet .tt { position: absolute; top: 28px; left: 20px; font: 700 28px Inter; letter-spacing: -.6px; color: var(--htext); }
+.psheet .cnt { position: absolute; top: 40px; right: 84px; font: 500 14px Inter; color: var(--htext2); }
+.psheet .hbell { top: 18px; right: 20px; }
+.pg { position: absolute; left: 20px; right: 20px; display: flex; align-items: center; gap: 10px; }
+.pg .t { width: 26px; height: 26px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 15px; }
+.pg b { font: 700 18px Inter; color: var(--sectext); }
+.pg .n { font: 700 12px Inter; background: var(--fill); border-radius: 9px; padding: 2px 8px; color: var(--text2); }
+.pg em { margin-left: auto; font: 500 14px Inter; font-style: normal; color: var(--text2); }
+.prow { display: flex; align-items: center; gap: 12px; height: 62px; padding: 0 12px 0 14px; position: relative; }
+.prow + .prow::before { content: ""; position: absolute; top: 0; left: 58px; right: 0; height: .5px; background: var(--sep); }
+.prow .ic { width: 32px; height: 32px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 17px; }
+.prow .tx { flex: 1; } .prow .tx b { font: 500 16px Inter; display: block; } .prow .tx span { font: 400 13px Inter; color: var(--text2); }
+.prow .act { font: 600 12px Inter; color: #1F9D55; background: rgba(52,199,89,.16); border-radius: 9px; padding: 3px 8px; }
 /* Medieval type */
 .medieval .greet, .medieval .sec h3, .medieval .pill { font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif; letter-spacing: .2px; }
 .medieval .greet { font-weight: 700; font-size: 31px; font-variant: small-caps; }
@@ -104,21 +172,21 @@ body { font-family: Inter; color: var(--text); background: var(--bg); position: 
 .medieval .fab .i { position: relative; }
 
 /* ---------- Picker ---------- */
-.p-top { height: 92px; padding: 48px 16px 0; display: flex; align-items: center; gap: 8px; }
+.p-top { height: 84px; padding: 40px 16px 0; display: flex; align-items: center; gap: 8px; }
 .p-top h1 { font: 700 22px Inter; }
 .p-top .back { color: #007AFF; font-size: 24px; }
-.spot { margin: 6px 16px 0; height: 156px; border-radius: 20px; position: relative; overflow: hidden; color: #fff; }
+.spot { margin: 2px 16px 0; height: 132px; border-radius: 20px; position: relative; overflow: hidden; color: #fff; }
 .spot .txt { position: absolute; left: 16px; bottom: 14px; }
 .spot .k { font: 700 11px Inter; letter-spacing: .6px; opacity: .85; }
 .spot .h { font: 700 22px Inter; margin-top: 2px; }
 .spot .b { display: inline-flex; margin-top: 8px; gap: 6px; align-items: center; background: #fff; color: #B3122B;
            border-radius: 14px; padding: 7px 12px; font: 600 13px Inter; }
-.gh { font: 600 13px Inter; color: rgba(60,60,67,.6); text-transform: uppercase; letter-spacing: .3px; padding: 18px 32px 8px; display: flex; gap: 8px; align-items: center; }
+.gh { font: 600 13px Inter; color: rgba(60,60,67,.6); text-transform: uppercase; letter-spacing: .3px; padding: 12px 32px 6px; display: flex; gap: 8px; align-items: center; }
 .pro-chip { font: 700 10.5px Inter; letter-spacing: .4px; color: #fff; border-radius: 6px; padding: 3px 6px;
             background: linear-gradient(135deg, #F5A300, #FF7A00); text-transform: uppercase; }
-.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 16px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 16px; }
 .tc { background: #fff; border-radius: 18px; overflow: hidden; position: relative; }
-.tc .th { height: 100px; position: relative; overflow: hidden; }
+.tc .th { height: 78px; position: relative; overflow: hidden; }
 .tc .nm { padding: 9px 12px 11px; display: flex; align-items: center; justify-content: space-between; font: 600 15px Inter; }
 .tc .nm span { font: 600 11px Inter; color: rgba(60,60,67,.6); }
 .tc.sel { box-shadow: 0 0 0 3px #007AFF; }
@@ -127,10 +195,10 @@ body { font-family: Inter; color: var(--text); background: var(--bg); position: 
 .note { font: 400 13px Inter; color: rgba(60,60,67,.6); padding: 12px 32px; line-height: 1.4; }
 
 /* ---------- Bells ---------- */
-.bells h1 { font: 700 24px Inter; padding: 64px 24px 4px; }
+.bells h1 { font: 700 24px Inter; padding: 40px 24px 4px; }
 .bells p { font: 400 15px Inter; color: rgba(60,60,67,.6); padding: 0 24px 10px; }
-.bgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 8px 16px; }
-.bc { border-radius: 20px; height: 196px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.bgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 4px 16px; }
+.bc { border-radius: 20px; height: 158px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .bc b { font: 600 15px Inter; margin-top: 4px; }
 .bc span { font: 400 12px Inter; opacity: .7; margin-top: 2px; }
 
@@ -230,15 +298,16 @@ body { font-family: Inter; color: var(--text); background: var(--bg); position: 
 .card .cu .ic { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 19px; flex: none; }
 .card .cu b { font: 600 15px Inter; display: block; }
 .card .cu span { font: 400 13px Inter; color: var(--text2); }
+.clr .trylink { position: absolute; bottom: 94px; left: 0; right: 0; display: flex; gap: 6px; justify-content: center; align-items: center; font: 600 15px Inter; color: var(--accent); }
 .clr .cta { bottom: 30px; background: var(--accent); color: var(--onAccent); box-shadow: 0 8px 20px var(--accentGlow); }
 .medieval.clr h1 { font-family: 'Palatino Linotype', Palatino, serif; font-variant: small-caps; letter-spacing: .5px; }
 .medieval .stats div, .medieval .card { border: 1px solid var(--rimSoft); }
 
 /* ---------- App icons ---------- */
 .icons { background: #F2F2F7; height: 844px; }
-.icons h1 { font: 700 30px Inter; letter-spacing: -.6px; padding: 60px 20px 2px; }
+.icons h1 { font: 700 30px Inter; letter-spacing: -.6px; padding: 40px 20px 2px; }
 .icons > p { font: 400 15px Inter; color: rgba(60,60,67,.62); padding: 0 20px 14px; line-height: 1.4; }
-.igrid { margin: 0 16px; background: #fff; border-radius: 18px; padding: 16px 8px 10px; display: grid; grid-template-columns: repeat(3, 1fr); row-gap: 14px; }
+.igrid { margin: 0 16px; background: #fff; border-radius: 18px; padding: 14px 8px 8px; display: grid; grid-template-columns: repeat(3, 1fr); row-gap: 14px; }
 .igrid .c { display: flex; flex-direction: column; align-items: center; font: 500 13px Inter; color: #000; gap: 6px; position: relative; }
 .igrid .c span { font: 400 11.5px Inter; color: rgba(60,60,67,.55); margin-top: -4px; }
 .igrid .c.sel .ico { box-shadow: 0 0 0 3px #fff, 0 0 0 5.5px #007AFF; }
@@ -294,6 +363,13 @@ function bell({ size = 100, costume = null, sleepy = false, happy = false } = {}
              <rect x="47.5" y="38" width="5" height="11" rx="2" fill="#7D8693"/>
              <circle cx="31" cy="38" r="1.6" fill="#6B7380"/><circle cx="69" cy="38" r="1.6" fill="#6B7380"/>
              <path d="M50 14 Q60 0 78 4 Q66 8 62 16 Z" fill="#B3122B"/><path d="M52 13 Q58 4 70 5" stroke="#E04A5E" stroke-width="2" fill="none"/>`,
+    sailor: `<path d="M24 31 Q26 15 50 14 Q74 15 76 31 Z" fill="#FFFFFF"/><path d="M30 21 Q50 12 70 21" stroke="#DCE8F0" stroke-width="2" fill="none"/>
+             <rect x="22" y="26" width="56" height="9" rx="4.5" fill="#0B4F6C"/><rect x="22" y="30" width="56" height="2" fill="#0E6A8F"/>
+             <path d="M50 27.5 v5 M47.5 30 h5" stroke="#FFD25A" stroke-width="1.6" stroke-linecap="round"/>`,
+    beanie: `<path d="M27 34 Q27 12 50 12 Q73 12 73 34 Z" fill="#D2601A"/>
+             ${[36, 43, 50, 57, 64].map(x => `<path d="M${x} 15 Q${x - 1} 24 ${x} 32" stroke="#B24E12" stroke-width="1.6" fill="none"/>`).join('')}
+             <rect x="24" y="27" width="52" height="10" rx="5" fill="#A8461A"/><circle cx="50" cy="9" r="6.5" fill="#F7D9B5"/>
+             <path d="M74 30 Q84 24 88 32 Q82 38 74 30 Z" fill="#E8A33A"/><path d="M74 30 L85 31" stroke="#B2701E" stroke-width="1"/>`,
     night: `<path d="M27 32 Q30 10 52 10 Q72 10 80 28 Q84 40 90 44 L84 48 Q78 38 72 34 L73 34 Q50 26 27 32 Z" fill="#3B4A9C"/>
             <rect x="25" y="27" width="50" height="9" rx="4.5" fill="#E6E9FF"/>
             <path d="M87 42 l2.2 4.6 5 .6-3.7 3.4 1 5-4.5-2.5-4.5 2.5 1-5-3.7-3.4 5-.6z" fill="#FFD24A"/>
@@ -308,6 +384,33 @@ const KIND = { light: { task: '#007AFF', meeting: '#5856D6', bill: '#34C759', oc
                dark:  { task: '#0A84FF', meeting: '#5E5CE6', bill: '#30D158', occasion: '#FF375F', event: '#FF9F0A' } };
 
 const THEMES = {
+  classic: {
+    name: 'Classic', costume: null, particle: null, free: true,
+    light: { bg: '#F2F2F7', surface: '#FFFFFF', text: '#000000', text2: 'rgba(60,60,67,.6)', sep: 'rgba(60,60,67,.12)', fill: 'rgba(120,120,128,.12)',
+             accent: '#007AFF', onAccent: '#fff', onAccent2: 'rgba(255,255,255,.8)', accentGlow: 'rgba(0,122,255,.3)', htext: '#000000', htext2: 'rgba(60,60,67,.6)',
+             hdate: '#007AFF', pill: '#FFFFFF', sectext: '#000000', ring: '#34C759', cardBorder: 'none', up: ['#EEEDFF', '#5856D6'], occ: ['#FFE5EA', '#FF2D55'] },
+    dark: { bg: '#000000', surface: '#1C1C1E', text: '#FFFFFF', text2: 'rgba(235,235,245,.6)', sep: 'rgba(84,84,88,.6)', fill: 'rgba(120,120,128,.24)',
+            accent: '#0A84FF', onAccent: '#fff', onAccent2: 'rgba(255,255,255,.8)', accentGlow: 'rgba(10,132,255,.35)', htext: '#FFFFFF', htext2: 'rgba(235,235,245,.6)',
+            hdate: '#0A84FF', pill: '#1C1C1E', sectext: '#FFFFFF', ring: '#30D158', cardBorder: 'none', up: ['#1E1D3A', '#B4B2FF'], occ: ['#3A1620', '#FF8FA3'] },
+  },
+  ocean: {
+    name: 'Ocean', costume: 'sailor', particle: 'bubbles', free: true,
+    light: { bg: '#F2F8FB', surface: '#FFFFFF', text: '#0E2230', text2: 'rgba(14,34,48,.55)', sep: 'rgba(14,60,90,.1)', fill: 'rgba(0,119,182,.1)',
+             accent: '#0077B6', onAccent: '#fff', onAccent2: 'rgba(255,255,255,.8)', accentGlow: 'rgba(0,119,182,.3)', htext: '#0B2C3F', htext2: 'rgba(11,44,63,.6)',
+             hdate: '#0077B6', pill: 'rgba(255,255,255,.72)', sectext: '#0B4F6C', ring: '#00A6A6', cardBorder: 'none', up: ['#E1F1FA', '#0B4F6C'], occ: ['#FFE7E1', '#C2412D'] },
+    dark: { bg: '#06131D', surface: '#0D2130', text: '#EAF6FB', text2: 'rgba(234,246,251,.55)', sep: 'rgba(255,255,255,.08)', fill: 'rgba(72,202,228,.14)',
+            accent: '#48CAE4', onAccent: '#032030', onAccent2: 'rgba(3,32,48,.7)', accentGlow: 'rgba(72,202,228,.3)', htext: '#FFFFFF', htext2: 'rgba(255,255,255,.65)',
+            hdate: '#90E0EF', pill: 'rgba(255,255,255,.12)', sectext: '#90E0EF', ring: '#48CAE4', cardBorder: 'none', up: ['#10324A', '#9ED8F0'], occ: ['#3A1A16', '#FF9C85'] },
+  },
+  autumn: {
+    name: 'Autumn', costume: 'beanie', particle: 'leaves', free: true,
+    light: { bg: '#FBF5EE', surface: '#FFFFFF', text: '#2B1A0F', text2: 'rgba(60,35,15,.55)', sep: 'rgba(90,50,20,.1)', fill: 'rgba(210,96,26,.1)',
+             accent: '#C8551A', onAccent: '#fff', onAccent2: 'rgba(255,255,255,.8)', accentGlow: 'rgba(200,85,26,.3)', htext: '#3A1F0E', htext2: 'rgba(58,31,14,.6)',
+             hdate: '#B8461A', pill: 'rgba(255,255,255,.72)', sectext: '#8A3B12', ring: '#D98A2B', cardBorder: 'none', up: ['#F3EBDF', '#6B4A2A'], occ: ['#FBE1DA', '#B23A2A'] },
+    dark: { bg: '#140D08', surface: '#22160E', text: '#F7EADD', text2: 'rgba(247,234,221,.55)', sep: 'rgba(255,255,255,.08)', fill: 'rgba(240,140,70,.14)',
+            accent: '#F08C46', onAccent: '#2A1206', onAccent2: 'rgba(42,18,6,.7)', accentGlow: 'rgba(240,140,70,.3)', htext: '#FFFFFF', htext2: 'rgba(255,255,255,.65)',
+            hdate: '#FFC27A', pill: 'rgba(255,255,255,.12)', sectext: '#FFC27A', ring: '#F08C46', cardBorder: 'none', up: ['#2C2016', '#E8C9A0'], occ: ['#3A1A14', '#FF9C85'] },
+  },
   christmas: {
     name: 'Christmas', costume: 'santa', particle: 'snow',
     light: { bg: '#FBF7F1', surface: '#FFFFFF', text: '#1B1B1B', text2: 'rgba(40,40,40,.55)', sep: 'rgba(0,0,0,.09)', fill: 'rgba(120,100,80,.12)',
@@ -382,7 +485,55 @@ function castle(col, win) {
 
 let uid = 0;
 const uniq = svg => { const n = ++uid; return svg.replace(/id="(sky|moon)"/g, (_, k) => `id="${k}${n}"`).replace(/url\(#(sky|moon)\)/g, (_, k) => `url(#${k}${n})`); };
+function tree(x, y, s, trunk, cols) {
+  return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-2.5" y="-6" width="5" height="22" rx="2" fill="${trunk}"/>
+    <circle cx="0" cy="-20" r="16" fill="${cols[0]}"/><circle cx="-11" cy="-10" r="11" fill="${cols[1]}"/><circle cx="11" cy="-11" r="12" fill="${cols[2] || cols[0]}"/></g>`;
+}
+function waves(y, amp, len, col, op = 1) {
+  let d = `M0 ${y}`; for (let x = 0; x < 390; x += len) d += ` q${len / 4} ${-amp} ${len / 2} 0 t${len / 2} 0`;
+  return `<path d="${d} L390 214 L0 214 Z" fill="${col}" opacity="${op}"/>`;
+}
+const gull = (x, y, k = 1) => `<path d="M${x - 6 * k} ${y} q${3 * k} ${-4 * k} ${6 * k} 0 q${3 * k} ${-4 * k} ${6 * k} 0" stroke="#2A4E63" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
 const SCENES = {
+  classic: { light: () => '', dark: () => '' },
+  ocean: {
+    light: () => `
+      <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE6FA"/><stop offset="1" stop-color="#F2F8FB"/></linearGradient></defs>
+      <rect width="390" height="214" fill="url(#sky)"/>
+      <circle cx="262" cy="122" r="30" fill="#FFF3C9" opacity=".55"/><circle cx="262" cy="122" r="16" fill="#FFE39A"/>
+      <ellipse cx="200" cy="56" rx="34" ry="9" fill="#fff" opacity=".85"/><ellipse cx="222" cy="50" rx="20" ry="9" fill="#fff" opacity=".85"/>
+      ${gull(160, 92)}${gull(182, 84, .8)}
+      ${waves(150, 5, 60, '#8FD0EC')}
+      <g transform="translate(46 158)"><path d="M0 -2 L28 -2 L23 5 L4 5 Z" fill="#fff"/><path d="M13 -4 L13 -34 L27 -6 Z" fill="#fff"/><path d="M12 -4 L12 -28 L2 -6 Z" fill="#FF7A59"/><path d="M13 -34 v32" stroke="#2A4E63" stroke-width="1.2"/></g>
+      ${waves(164, 6, 72, '#4FA8D6')}${waves(178, 6, 84, '#2E8BC0')}`,
+    dark: () => `
+      <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B2540"/><stop offset="1" stop-color="#06131D"/></linearGradient></defs>
+      <rect width="390" height="214" fill="url(#sky)"/>${stars(40, 130, '#E6F6FF', 1.1)}
+      <circle cx="262" cy="118" r="28" fill="#E6F6FF" opacity=".12"/><circle cx="262" cy="118" r="13" fill="#F1FAFF"/>
+      ${waves(150, 5, 60, '#0F3550')}
+      ${[0, 1, 2, 3, 4].map(k => `<rect x="${246 - k * 3}" y="${156 + k * 9}" width="${32 + k * 6}" height="2" rx="1" fill="#E6F6FF" opacity="${.5 - k * .08}"/>`).join('')}
+      <g transform="translate(150 150)"><path d="M0 -2 L28 -2 L23 5 L4 5 Z" fill="#1C4A68"/><path d="M13 -4 L13 -34 L27 -6 Z" fill="#2A5E80"/><circle cx="8" cy="1" r="1.6" fill="#FFD27A"/></g>
+      ${waves(166, 6, 72, '#0B2C44')}${waves(180, 6, 84, '#082236')}`,
+  },
+  autumn: {
+    light: () => `
+      <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FCDDB8"/><stop offset="1" stop-color="#FBF5EE"/></linearGradient></defs>
+      <rect width="390" height="214" fill="url(#sky)"/>
+      <circle cx="250" cy="126" r="22" fill="#FFD08A" opacity=".8"/>
+      ${gull(150, 70)}${gull(172, 62, .8)}
+      <path d="M120 214 Q210 128 300 148 Q350 156 390 140 L390 214 Z" fill="#EBC08F"/>
+      <path d="M170 214 Q250 156 330 170 Q366 176 390 166 L390 214 Z" fill="#D98A4E"/>
+      ${tree(250, 150, 1, '#6B3A1E', ['#E0662B', '#F2A33A', '#C8441F'])}${tree(300, 160, .8, '#6B3A1E', ['#F2B23A', '#E07A2B'])}${tree(352, 148, 1.1, '#6B3A1E', ['#C8441F', '#E0662B', '#B2361A'])}
+      ${[[222, 176, 30], [282, 184, -20], [334, 180, 60]].map(([x, y, a]) => leafShape(x, y, a, '#C8441F', .9)).join('')}`,
+    dark: () => `
+      <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B1B33"/><stop offset="1" stop-color="#140D08"/></linearGradient></defs>
+      <rect width="390" height="214" fill="url(#sky)"/>${stars(26, 110, '#FFE9CF', 1)}
+      <circle cx="250" cy="120" r="34" fill="#FFC27A" opacity=".12"/><circle cx="250" cy="120" r="18" fill="#FFC98A"/>
+      <path d="M120 214 Q210 128 300 148 Q350 156 390 140 L390 214 Z" fill="#3A2318"/>
+      <path d="M170 214 Q250 156 330 170 Q366 176 390 166 L390 214 Z" fill="#2A180F"/>
+      ${tree(250, 150, 1, '#1E120B', ['#5A2A16', '#6E3A1A', '#4A2212'])}${tree(300, 160, .8, '#1E120B', ['#6E3A1A', '#5A2A16'])}${tree(352, 148, 1.1, '#1E120B', ['#4A2212', '#5A2A16', '#3C1C10'])}
+      <g transform="translate(206 176)"><path d="M-10 0 Q0 -12 10 0 Z" fill="#C8551A"/><rect x="-10" y="0" width="20" height="2" fill="#2A180F"/></g>`,
+  },
   christmas: {
     light: () => `
       <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCEAF4"/><stop offset="1" stop-color="#FBF7F1"/></linearGradient></defs>
@@ -489,6 +640,24 @@ function edge(tk, mode, bg) {
       <g transform="translate(195 214)"><path d="M-46 0 H46" stroke="${rim}" stroke-opacity=".35" stroke-width="1"/>
         <path d="M0 -5 L5 0 L0 5 L-5 0 Z" fill="${rim}" opacity=".55"/><circle cx="-52" cy="0" r="1.6" fill="${rim}" opacity=".45"/><circle cx="52" cy="0" r="1.6" fill="${rim}" opacity=".45"/></g>`;
   }
+  if (tk === 'classic') return '';
+  if (tk === 'ocean') {
+    // The sea meets the page in a curling wave with a line of foam.
+    let d = 'M0 250 L0 204'; for (let x = 0; x < W; x += 65) d += ` q16 -14 32 0 t33 0`;
+    d += ` L${W} 250 Z`;
+    const foam = mode === 'light' ? '#FFFFFF' : '#9ED8F0';
+    return `<path d="${d}" fill="${mode === 'light' ? '#2E8BC0' : '#0B2C44'}" transform="translate(0 -8)"/>
+      <path d="${d}" fill="${foam}" opacity="${mode === 'light' ? .9 : .35}" transform="translate(0 -3)"/>
+      <path d="${d}" fill="${bg}"/>
+      ${[[40, 214], [150, 220], [262, 212], [350, 222]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2" fill="none" stroke="${foam}" stroke-opacity=".7"/>`).join('')}`;
+  }
+  if (tk === 'autumn') {
+    // Rolling field edge with leaves scattered on it.
+    const d = 'M0 250 L0 206 Q60 192 130 200 Q200 210 270 196 Q330 186 390 198 L390 250 Z';
+    return `<path d="${d}" fill="${mode === 'light' ? '#C77B42' : '#3A2318'}" opacity=".55" transform="translate(0 -4)"/>
+      <path d="${d}" fill="${bg}"/>
+      ${[[36, 210, 40, '#D2601A'], [118, 206, -30, '#E8A33A'], [212, 214, 70, '#B2361A'], [300, 202, 10, '#E07A2B'], [362, 210, -50, '#F2B23A']].map(([x, y, a, c]) => leafShape(x, y, a, c, mode === 'light' ? .9 : .6)).join('')}`;
+  }
   // Night Sky: layered hill silhouettes that dissolve into the page under a starry fade.
   return `<defs><linearGradient id="fade${n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bg}" stop-opacity="0"/><stop offset="1" stop-color="${bg}"/></linearGradient></defs>
     <path d="M0 214 Q70 176 150 192 Q220 204 290 186 Q350 172 390 184 L390 250 L0 250 Z" fill="#0C1336" opacity=".9"/>
@@ -511,6 +680,9 @@ function waxSeal(p) {
     <path d="M18 22 Q24 14 34 13" stroke="#fff" stroke-opacity=".22" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
 }
 
+function leafShape(x, y, a, col, op = 1, k = 1) {
+  return `<g transform="translate(${x.toFixed ? x.toFixed(1) : x} ${y.toFixed ? y.toFixed(1) : y}) rotate(${a}) scale(${k})" opacity="${op}"><path d="M0 -7 Q6 -3 0 7 Q-6 -3 0 -7 Z" fill="${col}"/><path d="M0 -6 L0 8" stroke="rgba(0,0,0,.25)" stroke-width=".8"/></g>`;
+}
 /* ---------- Particles over the whole home ---------- */
 function particles(kind, mode) {
   if (!kind) return '';
@@ -526,6 +698,15 @@ function particles(kind, mode) {
   if (kind === 'stars') for (let k = 0; k < 14; k++) {
     const x = rnd() * 390, y = 230 + rnd() * 600, r = 1.6 + rnd() * 1.8;
     s += `<path d="M${x} ${y - r * 2.4} Q${x} ${y} ${x + r * 2.4} ${y} Q${x} ${y} ${x} ${y + r * 2.4} Q${x} ${y} ${x - r * 2.4} ${y} Q${x} ${y} ${x} ${y - r * 2.4} Z" fill="#C9D1FF" opacity="${(0.25 + rnd() * 0.35).toFixed(2)}"/>`;
+  }
+  if (kind === 'bubbles') for (let k = 0; k < 18; k++) {
+    const x = rnd() * 390, y = 230 + rnd() * 600, r = 2.5 + rnd() * 5, c = mode === 'light' ? '#5FB4DC' : '#9ED8F0';
+    s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${c}" fill-opacity=".08" stroke="${c}" stroke-opacity="${(0.35 + rnd() * .3).toFixed(2)}" stroke-width="1.2"/>
+      <circle cx="${(x - r * .35).toFixed(1)}" cy="${(y - r * .35).toFixed(1)}" r="${(r * .22).toFixed(1)}" fill="#fff" opacity=".6"/>`;
+  }
+  if (kind === 'leaves') for (let k = 0; k < 16; k++) {
+    const cols = mode === 'light' ? ['#D2601A', '#E8A33A', '#B2361A', '#E07A2B'] : ['#C8551A', '#D9902E', '#A8341A'];
+    s += leafShape(rnd() * 390, 180 + rnd() * 660, (rnd() * 360).toFixed(0), cols[k % cols.length], (0.45 + rnd() * 0.35).toFixed(2), 1 + rnd() * .5);
   }
   return `<svg class="particles" width="390" height="844">${s}</svg>`;
 }
@@ -545,17 +726,18 @@ function home(tk, mode) {
   const days = [['M', 7], ['T', 8], ['W', 9], ['T', 10], ['F', 11], ['S', 12], ['S', 13]];
   return `
   ${particles(th.particle, mode)}
-  <div class="scene" style="z-index:0"><svg width="390" height="250">${uniq(SCENES[tk][mode]())}${edge(tk, mode, p.bg)}</svg></div>
+  ${scene(tk, mode, p)}
   <div class="topbar"><div class="burger"><i></i><i></i><i></i></div>
     <div class="pill"><i class="i">&#xe2f2;</i>Schedule<i class="i" style="font-size:13px">&#xe136;</i></div>
-    <i class="i search">&#xe30c;</i></div>
+    <div class="tbr"><i class="i search">&#xe6f0;</i><i class="i search">&#xe30c;</i></div></div>
   <div class="datel">TUESDAY, DECEMBER 8</div>
+  <div class="hbell">${bell({ size: 50, costume: th.costume, sleepy: tk === 'night' })}</div>
   <div class="greet">Good evening</div>
   <div class="ring"><svg width="62" height="62"><circle cx="31" cy="31" r="31" fill="${p.bg}" opacity=".72"/><circle cx="31" cy="31" r="27" stroke="${mode === 'light' ? 'rgba(0,0,0,.1)' : 'rgba(255,255,255,.15)'}" stroke-width="6" fill="none"/>
     <circle cx="31" cy="31" r="27" stroke="${p.ring}" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="${ringC / 3} ${ringC}" transform="rotate(-90 31 31)"/></svg>
     <div class="lbl">2/6<small>done</small></div></div>
 
-  <div class="week">${days.map(([d, n]) => `<div class="${n === 8 ? 'sel' : ''}">${d}<b>${n}</b></div>`).join('')}</div>
+  <div class="week" style="top:212px">${days.map(([d, n]) => `<div class="${n === 8 ? 'sel' : ''}">${d}<b>${n}</b></div>`).join('')}</div>
   <div class="chips"><div class="chip on">All</div><div class="chip"><i style="background:${kc.task}"></i>Personal</div>
     <div class="chip"><i style="background:${kc.meeting}"></i>Work</div><div class="chip"><i style="background:${kc.occasion}"></i>Occasions</div></div>
 
@@ -583,6 +765,105 @@ function home(tk, mode) {
   <div class="fab">${tk === 'medieval' ? waxSeal(p) : ''}<i class="i">&#xe3d4;</i></div>`;
 }
 
+/* The header scene + edge; Classic has none (plain page), like the app. */
+function scene(tk, mode, p, h = 250) {
+  if (tk === 'classic') return '';
+  return `<div class="scene" style="z-index:0;height:${h}px"><svg width="390" height="${h}" viewBox="0 0 390 250" preserveAspectRatio="xMidYMin slice">${uniq(SCENES[tk][mode]())}${edge(tk, mode, p.bg)}</svg></div>`;
+}
+function topbar(view, icon, right) {
+  return `<div class="topbar"><div class="burger"><i></i><i></i><i></i></div>
+    <div class="pill"><i class="i">${icon}</i>${view}<i class="i" style="font-size:13px">&#xe136;</i></div>
+    <div class="tbr"><i class="i search">&#xe6f0;</i>${right}</div></div>`;
+}
+function themed(tk, mode) {
+  const th = THEMES[tk], p = th[mode]; setVars(p);
+  if (tk === 'medieval') document.body.classList.add('medieval');
+  return { th, p, kc: KIND[mode] };
+}
+
+/* ---------- Day view (S-13) in the theme: scene behind the date header, plain hour grid ---------- */
+function day(tk, mode) {
+  const { th, p, kc } = themed(tk, mode);
+  const days = [['S', 6], ['M', 7], ['T', 8], ['W', 9], ['T', 10], ['F', 11], ['S', 12]];
+  const hours = ['3 PM', '4 PM', '5 PM', '6 PM', '7 PM', '8 PM', '9 PM', '10 PM'];
+  return `
+  ${particles(th.particle, mode)}
+  ${scene(tk, mode, p)}
+  ${topbar('Day', '&#xe108;', '<span class="today">Today</span>')}
+  <div class="dhead"><div class="n">9</div><div><b>Wednesday</b><span>December 2026</span></div></div>
+  <div class="dstats"><div><b>4</b>items</div><div><b>2h</b>busy</div></div>
+  <div class="hbell">${bell({ size: 50, costume: th.costume, sleepy: tk === 'night' })}</div>
+  <div class="week" style="top:212px">${days.map(([d, n]) => `<div class="${n === 9 ? 'sel' : ''}">${d}<b>${n}</b></div>`).join('')}</div>
+  <div class="allday"><small>ALL<br>DAY</small><div class="ov"><i class="i">&#xe4e0;</i>Overdue (2)</div>
+    <div class="ov" style="color:${kc.occasion};background:${kc.occasion}22"><i class="i">&#xe276;</i>Mom's birthday</div></div>
+  <div class="grid24">${hours.map((h, k) => `<div class="h" style="top:${k * 64 + 12}px"><span>${h}</span><i></i></div>`).join('')}
+    <div class="ev" style="--k:${kc.meeting};top:${64 + 12}px;height:58px">Client call<small>4:00 – 4:45 PM</small></div>
+    <div class="ev" style="--k:${kc.task};top:${3 * 64 + 28}px;height:40px">Pick up dry cleaning</div>
+    <div class="ev" style="--k:${kc.bill};top:${5 * 64 + 12}px;height:40px">Pay electricity bill</div>
+    <div class="now" style="top:${2 * 64 + 44}px"></div></div>
+  <div class="fab">${tk === 'medieval' ? waxSeal(p) : ''}<i class="i">&#xe3d4;</i></div>`;
+}
+
+/* ---------- Month view (S-14) in the theme: scene behind the title and chips, plain grid card ---------- */
+function month(tk, mode) {
+  const { th, p, kc } = themed(tk, mode);
+  const dots = { 3: [kc.task], 8: [kc.meeting, kc.task], 9: [kc.bill, kc.task, kc.meeting], 12: [kc.event], 15: [kc.occasion], 18: [kc.task], 22: [kc.meeting], 25: [kc.occasion, kc.event], 31: [kc.bill] };
+  let cells = '';
+  for (let k = 0; k < 35; k++) {
+    const d = k - 1; const out = d < 1 || d > 31; const n = out ? (d < 1 ? 30 + d : d - 31) : d;
+    cells += `<div class="d${out ? ' o' : ''}${d === 9 ? ' t' : ''}"><b>${n}</b><div class="dots">${(out ? [] : dots[d] || []).map(c => `<i style="background:${c}"></i>`).join('')}</div></div>`;
+  }
+  return `
+  ${particles(th.particle, mode)}
+  ${scene(tk, mode, p)}
+  ${topbar('Month', '&#xe10a;', '<span class="today">Today</span>')}
+  <div class="mtitle"><b>December</b><span>2026</span></div>
+  <div class="mchips"><div><i style="background:${kc.task}"></i>14 to do</div><div><i style="background:${kc.occasion}"></i>3 occasions</div><div><i style="background:${kc.bill}"></i>2 bills</div></div>
+  <div class="hbell" style="top:136px">${bell({ size: 50, costume: th.costume, sleepy: tk === 'night' })}</div>
+  <div class="mgrid"><div class="wd">${['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(x => `<div>${x}</div>`).join('')}</div><div class="ds">${cells}</div></div>
+  <div class="sec" style="top:556px"><h3>Wednesday, Dec 9</h3><span class="n" style="color:${p.text2}">3</span></div>
+  <div class="mlist" style="top:592px">
+    <div class="item" style="--kc:${kc.bill}"><div class="c"></div><div class="tx"><div class="t">Pay electricity bill</div><div class="s"><i class="i">&#xe19a;</i>8:00 PM<span class="tag">$84.20</span></div></div></div>
+    <div class="item" style="--kc:${kc.task}"><div class="c"></div><div class="tx"><div class="t">Pick up dry cleaning</div><div class="s"><i class="i">&#xe19a;</i>6:15 PM</div></div></div>
+    <div class="item" style="--kc:${kc.meeting}"><div class="c"></div><div class="tx"><div class="t">Client call</div><div class="s"><i class="i">&#xe19a;</i>4:00 – 4:45 PM</div></div></div>
+  </div>
+  <div class="fab">${tk === 'medieval' ? waxSeal(p) : ''}<i class="i">&#xe3d4;</i></div>`;
+}
+
+/* ---------- Places (S-19) in the theme: the map stays plain; the scene band sits behind the sheet title ---------- */
+function places(tk, mode) {
+  const { th, p, kc } = themed(tk, mode);
+  const L = mode === 'light';
+  const map = `<svg width="390" height="520">
+    <rect width="390" height="520" fill="${L ? '#EEF0EC' : '#1A1D21'}"/>
+    <path d="M250 0 Q300 120 270 240 Q250 330 330 520 L390 520 L390 0 Z" fill="${L ? '#BFDDF2' : '#13283A'}"/>
+    <rect x="30" y="300" width="120" height="80" rx="18" fill="${L ? '#CFE8C6' : '#1D2B20'}"/>
+    ${[[0, 180, 390, 200], [0, 420, 390, 380], [90, 0, 120, 520], [200, 0, 170, 520]].map(([a, b, c, d]) => `<path d="M${a} ${b} L${c} ${d}" stroke="${L ? '#FFFFFF' : '#2C3238'}" stroke-width="10"/>`).join('')}
+    ${[[0, 260, 390, 250], [40, 0, 60, 520]].map(([a, b, c, d]) => `<path d="M${a} ${b} L${c} ${d}" stroke="${L ? '#FFFFFF' : '#262B31'}" stroke-width="5"/>`).join('')}
+    ${[[120, 230, 54, kc.task, '&#xe2c2;'], [214, 350, 40, '#34C759', '&#xe0b6;'], [70, 140, 36, '#FF9500', '&#xe2c4;']].map(([x, y, r, c, ic]) => `
+      <circle cx="${x}" cy="${y}" r="${r}" fill="${c}" fill-opacity=".12" stroke="${c}" stroke-width="1.5"/>
+      <circle cx="${x}" cy="${y}" r="16" fill="${c}" stroke="#fff" stroke-width="2.5"/>
+      <text x="${x}" y="${y + 6}" text-anchor="middle" font-family="Ph" font-size="17" fill="#fff">${ic}</text>`).join('')}
+    <circle cx="170" cy="290" r="8" fill="#007AFF" stroke="#fff" stroke-width="3"/><circle cx="170" cy="290" r="20" fill="#007AFF" opacity=".15"/></svg>`;
+  const prow = (ic, c, t, sub, act) => `<div class="prow"><div class="ic i" style="background:${c}22;color:${c}">${ic}</div><div class="tx"><b>${t}</b><span>${sub}</span></div>${act ? '<div class="act">Active</div>' : ''}</div>`;
+  return `
+  <div class="map">${map}</div>
+  <div class="psearch"><i class="i" style="color:${p.text2}">&#xe138;</i><span style="flex:1">Search places</span><i class="i">&#xe30c;</i></div>
+  <div class="pchips"><div class="on">All</div><div>Active now</div><div>Paused</div></div>
+  <div class="psheet">
+    <div class="band"><svg width="390" height="150" viewBox="0 70 390 180" preserveAspectRatio="xMidYMin slice">${tk === 'classic' ? '' : uniq(SCENES[tk][mode]()) + edge(tk, mode, p.bg)}</svg></div>
+    ${th.particle ? `<div style="position:absolute;inset:0;overflow:hidden">${particles(th.particle, mode).replace('height="844"', 'height="420"')}</div>` : ''}
+    <div class="grab"></div>
+    <div class="tt">Nearby</div><div class="cnt">5 reminders</div>
+    <div class="hbell">${bell({ size: 50, costume: th.costume, sleepy: tk === 'night' })}</div>
+    <div class="pg" style="top:164px"><div class="t i" style="background:${kc.task}">&#xe2c2;</div><b>Home</b><span class="n">2</span><em>0.3 km</em></div>
+    <div class="list" style="top:200px">${prow('&#xe02e;', kc.task, 'Take out the recycling', 'Arrive · Any day, 6 – 9 PM', true)}${prow('&#xe036;', kc.task, 'Lock the back door', 'Leave · Every day')}</div>
+    <div class="pg" style="top:342px"><div class="t i" style="background:#34C759">&#xe0b6;</div><b>Trader Joe's</b><span class="n">1</span><em>1.2 km</em></div>
+    <div class="list" style="top:378px">${prow('&#xe02e;', '#34C759', 'Buy oat milk', 'Arrive · Weekdays 9 AM – 5 PM')}</div>
+  </div>
+  <div class="fab">${tk === 'medieval' ? waxSeal(p) : ''}<i class="i">&#xe3d4;</i></div>`;
+}
+
 /* ---------- Theme picker ---------- */
 function thumb(tk) {
   const mode = THEMES[tk].light ? 'light' : 'dark';
@@ -604,27 +885,29 @@ function picker() {
   <div class="gh">All themes</div>
   <div class="grid">
     ${card(null, 'Classic', 'Free', true)}
+    ${card('ocean', 'Ocean', 'Free')}
+    ${card('autumn', 'Autumn', 'Free')}
     ${card('christmas', 'Christmas', '<span class="pro-chip">Pro</span>')}
     ${card('sakura', 'Sakura', '<span class="pro-chip">Pro</span>')}
     ${card('medieval', 'Medieval', '<span class="pro-chip">Pro</span>')}
     ${card('night', 'Night Sky', '<span class="pro-chip">Pro</span>')}
-    <div class="tc" style="background:transparent;border:1.5px dashed rgba(60,60,67,.25);display:flex;align-items:center;justify-content:center;text-align:center;font:500 13px Inter;color:rgba(60,60,67,.6);padding:12px">More themes<br>every season</div>
   </div>
-  <div class="note">Pro themes are yours forever, including every new theme we add. Light and dark follow your phone.</div>`;
+  <div class="note">Ocean and Autumn are free. Pro themes are yours forever, including every new theme we add. Light and dark follow your phone.</div>`;
 }
 
 /* ---------- Bell costumes ---------- */
 function bells() {
   document.documentElement.style.setProperty('--bg', '#F2F2F7');
-  const c = (cos, name, sub, bg, col, sleepy) => `<div class="bc" style="background:${bg};color:${col}">${bell({ size: 110, costume: cos, sleepy })}<b>${name}</b><span>${sub}</span></div>`;
+  const c = (cos, name, sub, bg, col, sleepy) => `<div class="bc" style="background:${bg};color:${col}">${bell({ size: 88, costume: cos, sleepy })}<b>${name}</b><span>${sub}</span></div>`;
   return `<div class="bells"><h1>Bell costumes</h1><p>The mascot dresses up for each theme: onboarding, empty states, celebrations and the theme picker.</p>
   <div class="bgrid">
     ${c(null, 'Classic', 'Free', '#FFFFFF', '#000')}
+    ${c('sailor', 'Ocean', 'Sailor cap', 'linear-gradient(#CDEBFA,#F2F8FB)', '#0B2C3F')}
+    ${c('beanie', 'Autumn', 'Knit beanie', 'linear-gradient(#FCDDB8,#FBF5EE)', '#3A1F0E')}
     ${c('santa', 'Christmas', 'Santa hat', 'linear-gradient(#0D2238,#14241C)', '#fff')}
     ${c('sakura', 'Sakura', 'Cherry blossom', 'linear-gradient(#FFE4EC,#FFF6F8)', '#3A1E2A')}
     ${c('knight', 'Medieval', 'Knight\'s helmet', 'linear-gradient(#E9DBB8,#F1E6CC)', '#2B1D0E')}
     ${c('night', 'Night Sky', 'Nightcap, sleepy', 'linear-gradient(#121C4A,#070A17)', '#fff', true)}
-    <div class="bc" style="background:linear-gradient(#FDE7EA,#FBF7F1);color:#1B1B1B">${bell({ size: 110, costume: 'santa' })}<b>All clear!</b><span>Christmas celebration</span></div>
   </div></div>`;
 }
 
@@ -744,40 +1027,48 @@ function clear(tk, mode) {
   <div class="card" style="top:582px"><div class="h">COMING UP</div>
     <div class="cu"><div class="ic i" style="background:${kc.task}22;color:${kc.task}">&#xe472;</div><div><b>Tomorrow · 3 reminders</b><span>Gym 7:00 AM · Standup 9:30 · Lunch</span></div></div>
     <div class="cu"><div class="ic i" style="background:${kc.occasion}22;color:${kc.occasion}">&#xe276;</div><div><b>Mom's birthday · in 6 days</b><span>Next nudge Sun, Dec 13</span></div></div></div>
+  <div class="trylink"><i class="i">&#xe6f0;</i>Try a theme</div>
   <div class="cta">Plan tomorrow</div>`;
 }
 
 /* ---------- App icons (Settings → Appearance → App icon) ---------- */
+/* App icons (THM-8): the simple gold bell the user chose for the launcher, on each theme's background.
+   Bell paths = android/app/src/main/res/drawable/splash_bell.xml (240 canvas). */
+const BELL_D = 'M73.8,150.8 C85,139.6 86.4,128.4 86.4,114.4 C86.4,90.6 100.4,76.6 120,76.6 C139.6,76.6 153.6,90.6 153.6,114.4 C153.6,128.4 155,139.6 166.2,150.8 Z M75.2,146.6 H164.8 A5.6,5.6 0 0 1 170.4,152.2 A5.6,5.6 0 0 1 164.8,157.8 H75.2 A5.6,5.6 0 0 1 69.6,152.2 A5.6,5.6 0 0 1 75.2,146.6 Z M113,74.5 A7,7 0 1 0 127,74.5 A7,7 0 1 0 113,74.5 Z';
+const CLAP_D = 'M109.5,162 A10.5,10.5 0 1 0 130.5,162 A10.5,10.5 0 1 0 109.5,162 Z';
+const ICON_BG = {
+  classic: ['#2F95FF', '#0062E0'], ocean: ['#1E9BD7', '#0B4F6C'], autumn: ['#E0782E', '#9C3A12'],
+  christmas: ['#1F6B45', '#0E3B26'], sakura: ['#FFC2D4', '#F27BA3'], medieval: ['#A3282A', '#6B1416'], night: ['#1D2768', '#080C24'],
+};
 function icon(tk, size) {
-  const id = 'ic' + (++uid);
-  const bg = {
-    classic: `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E8BFF"/><stop offset="1" stop-color="#0A64E8"/></linearGradient>`,
-    christmas: `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F6B45"/><stop offset="1" stop-color="#0E3B26"/></linearGradient>`,
-    sakura: `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC2D4"/><stop offset="1" stop-color="#F27BA3"/></linearGradient>`,
-    medieval: `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A3282A"/><stop offset="1" stop-color="#6B1416"/></linearGradient>`,
-    night: `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D2768"/><stop offset="1" stop-color="#080C24"/></linearGradient>`,
-  }[tk];
+  const id = 'ic' + (++uid), [a, b] = ICON_BG[tk];
   seed = 11 + tk.length;
+  const dots = (n, r0, r1, col, op) => Array.from({ length: n }, () => `<circle cx="${(rnd() * 100).toFixed(0)}" cy="${(rnd() * 100).toFixed(0)}" r="${(r0 + rnd() * r1).toFixed(1)}" fill="${col}" opacity="${op}"/>`).join('');
   const deco = {
     classic: '',
-    christmas: Array.from({ length: 14 }, () => `<circle cx="${(rnd() * 100).toFixed(0)}" cy="${(rnd() * 100).toFixed(0)}" r="${(0.8 + rnd() * 1.6).toFixed(1)}" fill="#fff" opacity=".7"/>`).join('') + `<path d="M0 88 Q30 80 55 86 Q80 92 100 84 L100 100 L0 100Z" fill="#F4F8FB"/>`,
+    ocean: `<path d="M-5 80 q9 -6 18 0 t18 0 t18 0 t18 0 t18 0 t18 0 L110 110 L-5 110 Z" fill="#fff" opacity=".18"/><path d="M-5 88 q9 -6 18 0 t18 0 t18 0 t18 0 t18 0 t18 0 L110 110 L-5 110 Z" fill="#fff" opacity=".14"/>`
+      + [[18, 30, 3], [82, 22, 2.2], [76, 64, 2.6], [24, 60, 1.8]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".9"/>`).join(''),
+    autumn: [[16, 22, 30], [84, 18, -40], [80, 74, 70], [18, 76, -20]].map(([x, y, r]) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(.75)" opacity=".75"><path d="M0 -7 Q6 -3 0 7 Q-6 -3 0 -7 Z" fill="#FFD08A"/></g>`).join(''),
+    christmas: dots(14, .8, 1.6, '#fff', .7) + `<path d="M0 88 Q30 80 55 86 Q80 92 100 84 L100 100 L0 100Z" fill="#F4F8FB"/>`,
     sakura: Array.from({ length: 7 }, () => { const x = rnd() * 100, y = rnd() * 100; return `<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="2.4" ry="3.8" fill="#fff" opacity=".7" transform="rotate(${(rnd() * 360).toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)})"/>`; }).join(''),
     medieval: `<circle cx="50" cy="50" r="44" fill="none" stroke="#E9C77A" stroke-opacity=".45" stroke-width="1.5"/>`,
-    night: Array.from({ length: 16 }, () => `<circle cx="${(rnd() * 100).toFixed(0)}" cy="${(rnd() * 100).toFixed(0)}" r="${(0.5 + rnd()).toFixed(1)}" fill="#fff" opacity=".8"/>`).join('') + `<circle cx="78" cy="22" r="9" fill="#FFE6A8"/><circle cx="83" cy="19" r="8" fill="#141C52"/>`,
+    night: dots(16, .5, 1, '#fff', .8) + `<circle cx="80" cy="20" r="7" fill="#FFE6A8"/><circle cx="84" cy="17.5" r="6.2" fill="#141C52"/>`,
   }[tk];
-  const cos = { classic: null, christmas: 'santa', sakura: 'sakura', medieval: 'knight', night: 'night' }[tk];
-  const b = bell({ size: 80, costume: cos, sleepy: tk === 'night' }).replace('<svg ', '<svg x="10" y="12" ');
-  return `<svg class="ico" width="${size}" height="${size}" viewBox="0 0 100 100"><defs>${bg}</defs><rect width="100" height="100" fill="url(#${id})"/>${deco}
-    <ellipse cx="50" cy="88" rx="26" ry="3.2" fill="#000" opacity=".16"/>${b}</svg>`;
+  const bell = `<g transform="translate(50 51) scale(.56) translate(-120 -120)"><defs><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD25A"/><stop offset="1" stop-color="#FFA81F"/></linearGradient></defs>
+    <g transform="translate(0 5)" opacity=".22"><path d="${BELL_D}" fill="#000"/><path d="${CLAP_D}" fill="#000"/></g>
+    <path d="${BELL_D}" fill="url(#${id}g)"/><path d="${CLAP_D}" fill="#FFA81F"/></g>`;
+  return `<svg class="ico" width="${size}" height="${size}" viewBox="0 0 100 100"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>
+    <rect width="100" height="100" fill="url(#${id})"/>${deco}${bell}</svg>`;
 }
 function icons() {
   const c = (tk, name, tag, sel) => `<div class="c${sel ? ' sel' : ''}">${icon(tk, 76)}${name}<span>${tag}</span></div>`;
   return `<div class="icons">
   <div class="p-top" style="padding-top:48px;height:84px"><i class="i back">&#xe138;</i><span style="font:400 17px Inter;color:#007AFF">Appearance</span></div>
   <h1 style="padding-top:2px">App icon</h1>
-  <p>Pick the icon on your home screen. Pro icons match the Pro themes.</p>
-  <div class="igrid">${c('classic', 'Classic', 'Free')}${c('christmas', 'Christmas', 'Pro', true)}${c('sakura', 'Sakura', 'Pro')}
-    ${c('medieval', 'Medieval', 'Pro')}${c('night', 'Night Sky', 'Pro')}
+  <p>Each theme has a matching icon.</p>
+  <div class="igrid">${c('classic', 'Classic', 'Free')}${c('ocean', 'Ocean', 'Free')}${c('autumn', 'Autumn', 'Free')}
+    ${c('christmas', 'Christmas', 'Pro', true)}${c('sakura', 'Sakura', 'Pro')}${c('medieval', 'Medieval', 'Pro')}
+    ${c('night', 'Night Sky', 'Pro')}
     <div class="c"><div style="width:76px;height:76px;border-radius:50%;border:1.5px dashed rgba(60,60,67,.3);display:flex;align-items:center;justify-content:center;color:rgba(60,60,67,.5);font-size:26px" class="i">&#xe3d4;</div>More soon<span>&nbsp;</span></div></div>
   <div class="set"><div class="r">Match my theme<div class="tg"></div></div></div>
   <div class="set-note">The icon changes when you change themes. On some phones the home screen shortcut moves to the app drawer when the icon changes.</div>
@@ -820,7 +1111,7 @@ function launcherOnly(tk) { bare(108, 108); return icon(tk, 108).replace('viewBo
 
 const ASSET = { fan: () => fanOnly(), thumb: () => thumbOnly(T), spot: () => spotOnly(T), icon: () => iconOnly(T), launcher: () => launcherOnly(T) };
 if (ASSET[S]) document.getElementById('root').innerHTML = ASSET[S]();
-else root.innerHTML = S === 'home' ? home(T, MODE) : S === 'scene' ? sceneOnly(T, MODE) : S === 'picker' ? picker() : S === 'pro' ? pro() : S === 'thanks' ? thanks()
+else root.innerHTML = S === 'home' ? home(T, MODE) : S === 'day' ? day(T, MODE) : S === 'month' ? month(T, MODE) : S === 'places' ? places(T, MODE) : S === 'scene' ? sceneOnly(T, MODE) : S === 'picker' ? picker() : S === 'pro' ? pro() : S === 'thanks' ? thanks()
   : S === 'preview' ? preview(T, MODE) : S === 'previewEnd' ? previewEnd(T, MODE) : S === 'clear' ? clear(T, MODE) : S === 'icons' ? icons() : bells();
 </script>
 </body>
