@@ -474,7 +474,8 @@ class InfoBanner extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.fromLTRB(Space.l, Space.s, Space.l, 0),
       child: Material(
-        color: color.withValues(alpha: 0.12),
+        // Tint over a solid surface so a theme scene never shows through the text.
+        color: Color.alphaBlend(color.withValues(alpha: 0.12), c.surface),
         borderRadius: BorderRadius.circular(Radii.row),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(Space.m, Space.s, Space.xs, Space.s),

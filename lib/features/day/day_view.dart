@@ -423,7 +423,8 @@ class _Pill extends StatelessWidget {
       height: 48,
       padding: const EdgeInsets.symmetric(horizontal: Space.xs),
       decoration: BoxDecoration(
-        color: ThemeArt.of(context).palette?.pill ?? c.bgGrouped, // on the scene (T25)
+        // On the scene (T25), over a solid surface so scene lines never cross the numbers.
+        color: Color.alphaBlend(ThemeArt.of(context).palette?.pill ?? c.bgGrouped, c.surface),
         borderRadius: BorderRadius.circular(Radii.row),
       ),
       child: Column(

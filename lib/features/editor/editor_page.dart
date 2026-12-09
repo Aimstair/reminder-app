@@ -137,7 +137,10 @@ class _EditorPageState extends ConsumerState<EditorPage> {
     // THM-3 (T34): a slim band of the theme's scene behind the bar; Cancel and Save on soft pills.
     final art = ThemeArt.of(context);
     final scene = art.sceneAsset;
-    final pill = art.palette == null ? null : TextButton.styleFrom(backgroundColor: art.palette!.pill);
+    // Solid pills so the scene never runs through the labels.
+    final pill = art.palette == null
+        ? null
+        : TextButton.styleFrom(backgroundColor: Color.alphaBlend(art.palette!.pill, c.surface));
     return Scaffold(
       appBar: AppBar(
         leadingWidth: 104,
@@ -152,7 +155,9 @@ class _EditorPageState extends ConsumerState<EditorPage> {
         flexibleSpace: scene == null
             ? null
             : Image.asset(scene, fit: BoxFit.cover, alignment: Alignment.bottomCenter, excludeFromSemantics: true),
-        bottom: scene == null ? null : const PreferredSize(preferredSize: Size.fromHeight(Space.xl), child: SizedBox()),
+        bottom: scene == null
+            ? null
+            : const PreferredSize(preferredSize: Size.fromHeight(Space.xxxl * 2), child: SizedBox()),
         actions: [
           TextButton(
             style: pill,
