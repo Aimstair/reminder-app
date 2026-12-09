@@ -17,7 +17,7 @@ purchases are never counted (PRO-10). It stores only a SHA-256 of each purchase 
 Run in a shell with `gcloud` logged in. Pick a region close to most buyers; `europe-west1` below.
 
 ```sh
-PROJECT=reminder-app-pro            # new project, linked to the Play Console's Google Cloud project
+PROJECT=reminder-app-517212         # the project RevenueCat and the Play topic live in
 REGION=europe-west1
 gcloud config set project $PROJECT
 gcloud services enable run.googleapis.com pubsub.googleapis.com firestore.googleapis.com \
@@ -40,7 +40,7 @@ URL=$(gcloud run services describe pro-ladder --region $REGION --format='value(s
 # with this project): it creates the topic here and puts its name in Play Console. Copy the topic
 # ID it shows (the last part of projects/$PROJECT/topics/<ID>) into TOPIC. Our subscription below
 # is a second subscriber on the same topic, so both receive every notification.
-TOPIC=<topic id from RevenueCat>
+TOPIC=Play-Store-Notifications   # created by RevenueCat in project reminder-app-517212
 gcloud iam service-accounts create pro-ladder-push
 PUSH_SA=pro-ladder-push@$PROJECT.iam.gserviceaccount.com
 gcloud pubsub subscriptions create play-rtdn-pro-ladder --topic $TOPIC \
