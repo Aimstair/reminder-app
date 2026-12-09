@@ -1,5 +1,5 @@
 #!/bin/bash
-# Renders the Pro theme artwork from the approved designs (docs/design/mockups/src/themes.html, T08–T18):
+# Renders the theme artwork from the approved designs (docs/design/mockups/src/themes.html, T08–T35):
 #   assets/themes/pro-fan.png              Pro screen fan of theme previews (S-70)
 #   assets/themes/thumb-{id}.png           Themes grid thumbnails (S-59), bell drawn by the app
 #   assets/themes/spot-{id}.png            Theme-of-the-season card backgrounds (S-59, THM-6)
@@ -18,7 +18,7 @@ shot() { # out w h scale query
   echo "$1"
 }
 shot "$ROOT/assets/themes/pro-fan.png" 390 250 3 "s=fan"
-for t in classic:classic christmas:christmas sakura:sakura medieval:medieval night:nightSky; do
+for t in classic:classic ocean:ocean autumn:autumn christmas:christmas sakura:sakura medieval:medieval night:nightSky; do
   IFS=: read -r html id <<<"$t"
   shot "$ROOT/assets/themes/thumb-$id.png" 174 100 3 "s=thumb&t=$html"
   shot "$ROOT/assets/themes/icon-$id.png" 100 100 3 "s=icon&t=$html"

@@ -3796,6 +3796,30 @@ abstract class AppLocalizations {
   /// **'Supporter since {month}'**
   String proSupporterSince(String month);
 
+  /// copy.md §8b All clear link (THM-9)
+  ///
+  /// In en, this message translates to:
+  /// **'Try a theme'**
+  String get themesTryLink;
+
+  /// copy.md §8b Themes after onboarding (PRO-9)
+  ///
+  /// In en, this message translates to:
+  /// **'Make it yours'**
+  String get themesFirstTitle;
+
+  /// copy.md §8b Themes after onboarding (PRO-9)
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a look. You can change it anytime in Settings.'**
+  String get themesFirstSub;
+
+  /// copy.md §8b Themes after onboarding (PRO-9)
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get themesFirstDone;
+
   /// copy.md §8b S-59 title / Settings row
   ///
   /// In en, this message translates to:
@@ -3859,7 +3883,7 @@ abstract class AppLocalizations {
   /// copy.md §8b S-59 note
   ///
   /// In en, this message translates to:
-  /// **'Pro themes are yours forever, including every new theme we add. Light and dark follow your phone.'**
+  /// **'Ocean and Autumn are free. Pro themes are yours forever, including every new theme we add. Light and dark follow your phone.'**
   String get themesNote;
 
   /// copy.md §8b PRF-15
@@ -3871,7 +3895,7 @@ abstract class AppLocalizations {
   /// copy.md §8b PRF-15
   ///
   /// In en, this message translates to:
-  /// **'Snow, petals and stars on the home screen.'**
+  /// **'Snow, petals, leaves, bubbles and stars behind your views.'**
   String get fallingEffectsDesc;
 
   /// copy.md §8b theme name
@@ -3879,6 +3903,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Classic'**
   String get themeClassic;
+
+  /// copy.md §8b theme name
+  ///
+  /// In en, this message translates to:
+  /// **'Ocean'**
+  String get themeOcean;
+
+  /// copy.md §8b theme name
+  ///
+  /// In en, this message translates to:
+  /// **'Autumn'**
+  String get themeAutumn;
 
   /// copy.md §8b theme name
   ///
@@ -4081,7 +4117,7 @@ abstract class AppLocalizations {
   /// copy.md §8b S-73
   ///
   /// In en, this message translates to:
-  /// **'Pick the icon on your home screen. Pro icons match the Pro themes.'**
+  /// **'Pick the icon on your home screen. Each theme has a matching icon.'**
   String get appIconSub;
 
   /// copy.md §8b S-73

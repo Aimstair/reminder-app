@@ -12,6 +12,7 @@ abstract final class AppIcons {
   static const IconData alerts = IconData(0xe5e8, fontFamily: 'Phosphor'); // bellRinging
   static const IconData anniversary = IconData(0xe2a8, fontFamily: 'Phosphor'); // heart
   static const IconData appearance = IconData(0xe6c8, fontFamily: 'Phosphor'); // palette
+  static const IconData paintBrush = IconData(0xe6f0, fontFamily: 'Phosphor'); // THM-9 top bar
   static const IconData attach = IconData(0xe39a, fontFamily: 'Phosphor'); // paperclip
   static const IconData file = IconData(0xe230, fontFamily: 'Phosphor'); // file
   static const IconData fileAudio = IconData(0xea20, fontFamily: 'Phosphor'); // fileAudio

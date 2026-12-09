@@ -287,7 +287,7 @@ class PlatformHostApiImpl(private val activity: Activity) : PlatformHostApi {
     // THM-8: one launcher activity-alias per icon (AndroidManifest.xml); exactly one is enabled.
     override fun setAppIcon(id: String) {
         val pm = activity.packageManager
-        val all = listOf("classic", "christmas", "sakura", "medieval", "nightSky")
+        val all = listOf("classic", "ocean", "autumn", "christmas", "sakura", "medieval", "nightSky")
         val wanted = if (id in all) id else "classic"
         fun alias(i: String) = ComponentName(activity, "${activity.packageName}.Icon${i.replaceFirstChar { it.uppercase() }}")
         val current = all.firstOrNull {

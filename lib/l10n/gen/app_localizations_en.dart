@@ -2275,6 +2275,19 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get themesTryLink => 'Try a theme';
+
+  @override
+  String get themesFirstTitle => 'Make it yours';
+
+  @override
+  String get themesFirstSub =>
+      'Pick a look. You can change it anytime in Settings.';
+
+  @override
+  String get themesFirstDone => 'Done';
+
+  @override
   String get themesTitle => 'Themes';
 
   @override
@@ -2308,16 +2321,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get themesNote =>
-      'Pro themes are yours forever, including every new theme we add. Light and dark follow your phone.';
+      'Ocean and Autumn are free. Pro themes are yours forever, including every new theme we add. Light and dark follow your phone.';
 
   @override
   String get fallingEffects => 'Falling effects';
 
   @override
-  String get fallingEffectsDesc => 'Snow, petals and stars on the home screen.';
+  String get fallingEffectsDesc =>
+      'Snow, petals, leaves, bubbles and stars behind your views.';
 
   @override
   String get themeClassic => 'Classic';
+
+  @override
+  String get themeOcean => 'Ocean';
+
+  @override
+  String get themeAutumn => 'Autumn';
 
   @override
   String get themeChristmas => 'Christmas';
@@ -2432,7 +2452,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appIconSub =>
-      'Pick the icon on your home screen. Pro icons match the Pro themes.';
+      'Pick the icon on your home screen. Each theme has a matching icon.';
 
   @override
   String get appIconMoreSoon => 'More soon';

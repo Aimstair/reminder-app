@@ -5,6 +5,8 @@
 /// swipe left = Reschedule.
 library;
 
+import 'package:go_router/go_router.dart';
+
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -251,7 +253,9 @@ class _Header extends ConsumerWidget {
               ],
             ),
           ),
-          if (total > 0) ...[const SizedBox(width: Space.m), _ProgressRing(done: done, total: total)],
+          const SizedBox(width: Space.s),
+          HeaderBell(label: l10n.themesTitle, onTap: () => context.push('/themes')), // THM-9
+          if (total > 0) ...[const SizedBox(width: Space.s), _ProgressRing(done: done, total: total)],
         ],
       ),
     );
@@ -346,7 +350,7 @@ class _WeekStrip extends ConsumerWidget {
                       scale: 0.92,
                       onTap: () => ref.read(homeProvider.notifier).openDay(day),
                       child: Container(
-                        height: 72,
+                        height: 58, // DS19: as the mockups
                         decoration: BoxDecoration(
                           color: isToday ? c.accent : Colors.transparent,
                           borderRadius: BorderRadius.circular(Radii.card),

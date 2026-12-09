@@ -1,4 +1,4 @@
-/// Behind the Schedule view when a Pro theme is on (THM-3, designs T01–T07): the header scene with
+/// Behind a themed view (THM-3, designs T01–T07, T19–T35): the header scene with
 /// its themed edge, which scrolls away with the list, and the falling particles (THM-4, PRF-15).
 library;
 
@@ -53,7 +53,8 @@ class ThemeBackdrop extends StatelessWidget {
   }
 }
 
-/// Snow falls, petals drift and spin, stars twinkle in place (designs T01–T07). Positions are a pure
+/// Snow falls, petals drift and spin, stars twinkle in place, bubbles rise, leaves drift down and
+/// turn (THM-4, designs T01–T07, T19–T22). Positions are a pure
 /// function of time, so nothing is allocated per frame.
 class ParticleField extends StatefulWidget {
   const ParticleField({super.key, required this.kind, required this.dark});
@@ -95,6 +96,8 @@ class _ParticleFieldState extends State<ParticleField> with SingleTickerProvider
       Particle.snow => 26,
       Particle.petals => 18,
       Particle.stars => 14,
+      Particle.bubbles => 16,
+      Particle.leaves => 14,
       Particle.none => 0,
     };
     return List.generate(
@@ -105,21 +108,29 @@ class _ParticleFieldState extends State<ParticleField> with SingleTickerProvider
         size: switch (kind) {
           Particle.snow => between(1.4, 4.0),
           Particle.stars => between(1.6, 3.4),
+          Particle.bubbles => between(2.5, 6.0),
+          Particle.leaves => between(1.0, 1.5),
           _ => 1,
         },
         opacity: switch (kind) {
           Particle.snow => between(0.35, 0.8),
           Particle.petals => between(0.45, 0.85),
+          Particle.bubbles => between(0.35, 0.65),
+          Particle.leaves => between(0.45, 0.8),
           _ => between(0.25, 0.6),
         },
         speed: switch (kind) {
           Particle.snow => between(18, 40),
           Particle.petals => between(14, 28),
+          Particle.bubbles => -between(10, 22), // rising slowly
+          Particle.leaves => between(16, 30),
           _ => 0,
         },
         sway: switch (kind) {
           Particle.snow => between(6, 14),
           Particle.petals => between(16, 28),
+          Particle.bubbles => between(4, 9),
+          Particle.leaves => between(18, 32),
           _ => 0,
         },
         freq: between(0.3, 0.8),
@@ -162,8 +173,17 @@ class _ParticlePainter extends CustomPainter {
   Color get _color => switch (kind) {
     Particle.snow => dark ? const Color(0xFFFFFFFF) : const Color(0xFFB8CCDD),
     Particle.petals => dark ? const Color(0xFFFF9BBE) : const Color(0xFFFFA6C1),
+    Particle.bubbles => dark ? const Color(0xFF9ED8F0) : const Color(0xFF5FB4DC),
     _ => const Color(0xFFC9D1FF),
   };
+
+  static const _leafLight = [Color(0xFFD2601A), Color(0xFFE8A33A), Color(0xFFB2361A), Color(0xFFE07A2B)];
+  static const _leafDark = [Color(0xFFC8551A), Color(0xFFD9902E), Color(0xFFA8341A)];
+  static final _leaf = Path()
+    ..moveTo(0, -7)
+    ..quadraticBezierTo(6, -3, 0, 7)
+    ..quadraticBezierTo(-6, -3, 0, -7)
+    ..close();
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -171,10 +191,10 @@ class _ParticlePainter extends CustomPainter {
     final paint = Paint()..isAntiAlias = true;
     final base = _color;
     final h = size.height + 20; // fall from just above the top to just below the bottom
-    for (final f in flakes) {
+    for (final (i, f) in flakes.indexed) {
       final sway = math.sin(t * f.freq + f.phase) * f.sway;
       final x = f.x * size.width + sway;
-      final y = (f.y * h + t * f.speed) % h - 10;
+      final y = (f.y * h + t * f.speed) % h - 10; // % keeps rising bubbles in range too
       switch (kind) {
         case Particle.snow:
           paint.color = base.withValues(alpha: f.opacity);
@@ -200,6 +220,34 @@ class _ParticlePainter extends CustomPainter {
             ..quadraticBezierTo(cx, cy, cx, cy - r)
             ..close();
           canvas.drawPath(p, paint);
+        case Particle.bubbles:
+          // Outlined bubble with a small highlight (T19).
+          final o = Offset(x, y);
+          canvas
+            ..drawCircle(o, f.size, Paint()..color = base.withValues(alpha: 0.08))
+            ..drawCircle(
+              o,
+              f.size,
+              Paint()
+                ..color = base.withValues(alpha: f.opacity)
+                ..style = PaintingStyle.stroke
+                ..strokeWidth = 1.2,
+            )
+            ..drawCircle(
+              o.translate(-f.size * 0.35, -f.size * 0.35),
+              f.size * 0.22,
+              Paint()..color = const Color(0x99FFFFFF),
+            );
+        case Particle.leaves:
+          final cols = dark ? _leafDark : _leafLight;
+          paint.color = cols[i % cols.length].withValues(alpha: f.opacity);
+          canvas
+            ..save()
+            ..translate(x, y)
+            ..rotate(f.phase + t * f.freq * 1.2)
+            ..scale(f.size)
+            ..drawPath(_leaf, paint)
+            ..restore();
         case Particle.none:
       }
     }

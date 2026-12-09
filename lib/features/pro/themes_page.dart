@@ -1,5 +1,6 @@
 /// S-59 Themes (design T08): theme of the season (THM-6), every theme as a card (THM-1, THM-7), the
-/// falling-effects switch (PRF-15). Pushed from Settings → Themes.
+/// falling-effects switch (PRF-15). Pushed from Settings → Themes and the ways in of THM-9; once after
+/// onboarding as *Make it yours* with Done (PRO-9, design T35).
 library;
 
 import 'package:flutter/material.dart';
@@ -19,7 +20,13 @@ import '../../ui/widgets.dart';
 import 'pro_common.dart';
 
 class ThemesPage extends ConsumerWidget {
-  const ThemesPage({super.key});
+  const ThemesPage({super.key, this.firstRun = false, this.captureAfter = false});
+
+  /// PRO-9: shown once after onboarding — header, no note or switch, Done pinned at the bottom.
+  final bool firstRun;
+
+  /// FL-1 step 7: Home opens the capture sheet when no reminder was saved during onboarding.
+  final bool captureAfter;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -27,44 +34,52 @@ class ThemesPage extends ConsumerWidget {
     final c = AppColors.of(context);
     final text = Theme.of(context).textTheme;
     final chosen = ref.watch(chosenThemeProvider);
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.themesTitle)),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(Space.l, Space.s, Space.l, Space.xxxl),
-        children: [
-          FadeSlideIn(child: _SeasonCard(season: seasonTheme(DateTime.now()))),
-          GroupCaption(l10n.themesAll, inset: Space.l),
-          FadeSlideIn(
-            index: 1,
-            child: GridView.count(
-              crossAxisCount: 2,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              mainAxisSpacing: Space.m,
-              crossAxisSpacing: Space.m,
-              childAspectRatio: 174 / 138,
+    void done() => context.go(captureAfter ? '/?capture=1' : '/');
+    final list = ListView(
+      padding: EdgeInsets.fromLTRB(Space.l, firstRun ? Space.xl : Space.s, Space.l, firstRun ? Space.l : Space.xxxl),
+      children: [
+        if (firstRun)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(Space.xs, 0, Space.xs, Space.l),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                for (final id in ThemeId.values)
-                  _ThemeCard(
-                    id: id,
-                    selected: id == chosen,
-                    onTap: () => chooseTheme(context, ref, id, onThemes: true),
-                  ),
-                DashedOutline(
-                  child: Center(
-                    child: Padding(
-                      padding: const EdgeInsets.all(Space.m),
-                      child: Text(
-                        l10n.themesMore,
-                        textAlign: TextAlign.center,
-                        style: text.bodyMedium?.copyWith(fontWeight: FontWeight.w500),
-                      ),
-                    ),
-                  ),
-                ),
+                Text(l10n.themesFirstTitle, style: text.displaySmall),
+                const SizedBox(height: Space.xs),
+                Text(l10n.themesFirstSub, style: text.bodyMedium),
               ],
             ),
           ),
+        FadeSlideIn(child: _SeasonCard(season: seasonTheme(DateTime.now()))),
+        GroupCaption(l10n.themesAll, inset: Space.l),
+        FadeSlideIn(
+          index: 1,
+          child: GridView.count(
+            crossAxisCount: 2,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            mainAxisSpacing: Space.m,
+            crossAxisSpacing: Space.m,
+            childAspectRatio: 174 / 138,
+            children: [
+              for (final id in ThemeId.values)
+                _ThemeCard(id: id, selected: id == chosen, onTap: () => chooseTheme(context, ref, id, onThemes: true)),
+              DashedOutline(
+                child: Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(Space.m),
+                    child: Text(
+                      l10n.themesMore,
+                      textAlign: TextAlign.center,
+                      style: text.bodyMedium?.copyWith(fontWeight: FontWeight.w500),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        if (!firstRun) ...[
           Padding(
             padding: const EdgeInsets.fromLTRB(Space.l, Space.l, Space.l, Space.xl),
             child: Text(l10n.themesNote, style: text.bodySmall),
@@ -86,6 +101,38 @@ class ThemesPage extends ConsumerWidget {
             ),
           ),
         ],
+      ],
+    );
+    if (!firstRun) {
+      return Scaffold(
+        appBar: AppBar(title: Text(l10n.themesTitle)),
+        body: list,
+      );
+    }
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) done();
+      },
+      child: Scaffold(
+        body: SafeArea(bottom: false, child: list),
+        bottomNavigationBar: SafeArea(
+          top: false,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(Space.l, Space.s, Space.l, Space.m),
+            child: SizedBox(
+              height: 56,
+              child: FilledButton(
+                style: FilledButton.styleFrom(
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.card + 4)),
+                  textStyle: text.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+                ),
+                onPressed: done,
+                child: Text(l10n.themesFirstDone),
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }

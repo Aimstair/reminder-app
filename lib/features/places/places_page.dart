@@ -14,6 +14,7 @@ import 'package:go_router/go_router.dart';
 import 'package:maplibre_gl/maplibre_gl.dart';
 import 'package:reminder_core/reminder_core.dart';
 
+import '../../app/pro_providers.dart';
 import '../../app/providers.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../native/place_gateway.dart';
@@ -22,6 +23,8 @@ import '../../ui/bell.dart';
 import '../../ui/format.dart';
 import '../../ui/icons.dart';
 import '../../ui/motion.dart';
+import '../../ui/themes.dart';
+import '../../ui/theme_backdrop.dart';
 import '../../ui/tokens.dart';
 import '../../ui/widgets.dart';
 import 'place_form.dart';
@@ -262,6 +265,33 @@ class _PlacesPageState extends ConsumerState<PlacesPage> with WidgetsBindingObse
                 snapSizes: const [0.5],
                 builder: (context, scroll) => _Sheet(
                   scroll: scroll,
+                  particles: ref.watch(fallingEffectsProvider),
+                  header: places.isEmpty
+                      ? null
+                      : Padding(
+                          padding: const EdgeInsets.fromLTRB(Space.xl, Space.s, Space.l, Space.s),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  l10n.placesNearby,
+                                  style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                                    color: ThemeArt.of(context).palette?.headerText,
+                                    fontFamily: ThemeArt.of(context).headingFamily,
+                                  ),
+                                ),
+                              ),
+                              Text(
+                                l10n.placesReminderCount(count),
+                                style: Theme.of(context).textTheme.bodyMedium
+                                    ?.copyWith(color: ThemeArt.of(context).palette?.headerText.withValues(alpha: 0.7)),
+                              ),
+                              const SizedBox(width: Space.s),
+                              // THM-9
+                              HeaderBell(label: l10n.themesTitle, size: 40, onTap: () => context.push('/themes')),
+                            ],
+                          ),
+                        ),
                   children: [
                     if (places.isEmpty)
                       EmptyState(
@@ -273,17 +303,6 @@ class _PlacesPageState extends ConsumerState<PlacesPage> with WidgetsBindingObse
                         onAction: () => _add(found: _hit),
                       )
                     else ...[
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(Space.xl, Space.s, Space.xl, 0),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.baseline,
-                          textBaseline: TextBaseline.alphabetic,
-                          children: [
-                            Expanded(child: Text(l10n.placesNearby, style: Theme.of(context).textTheme.headlineMedium)),
-                            Text(l10n.placesReminderCount(count), style: Theme.of(context).textTheme.bodyMedium),
-                          ],
-                        ),
-                      ),
                       ..._banners(l10n, status, geo),
                       for (final p in shown) ...[
                         _PlaceHeader(
@@ -757,14 +776,26 @@ Future<void> deletePlaceWithUndo(BuildContext context, WidgetRef ref, Place p) a
   );
 }
 
+/// The list sheet. With a theme (THM-3, T29–T30) a band of the scene sits behind the grabber and the
+/// *Nearby* title and scrolls with the list; particles fall over the sheet, never over the map (THM-4).
 class _Sheet extends StatelessWidget {
-  const _Sheet({required this.scroll, required this.children});
+  const _Sheet({required this.scroll, required this.children, this.header, this.particles = true});
   final ScrollController scroll;
+  final Widget? header;
+  final bool particles;
   final List<Widget> children;
 
   @override
   Widget build(BuildContext context) {
     final c = AppColors.of(context);
+    final art = ThemeArt.of(context);
+    final scene = art.sceneAsset;
+    final top = Column(
+      children: [
+        const Center(child: SheetGrabber()),
+        ?header,
+      ],
+    );
     return DecoratedBox(
       decoration: BoxDecoration(
         color: c.bgGrouped,
@@ -775,12 +806,41 @@ class _Sheet extends StatelessWidget {
       ),
       child: ClipRRect(
         borderRadius: const BorderRadius.vertical(top: Radius.circular(Radii.sheet)),
-        child: ListView(
-          controller: scroll,
-          padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),
+        child: Stack(
           children: [
-            const Center(child: SheetGrabber()),
-            ...children,
+            ListView(
+              controller: scroll,
+              padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),
+              children: [
+                if (scene == null)
+                  top
+                else
+                  Stack(
+                    children: [
+                      // The lower part of the scene, with its edge, behind the title.
+                      Positioned.fill(
+                        child: Image.asset(
+                          scene,
+                          fit: BoxFit.fitWidth,
+                          alignment: Alignment.bottomCenter,
+                          excludeFromSemantics: true,
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: Space.xxl),
+                        child: top,
+                      ),
+                    ],
+                  ),
+                ...children,
+              ],
+            ),
+            if (particles && art.particle != Particle.none && !reduceMotion(context))
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: ParticleField(kind: art.particle, dark: art.dark),
+                ),
+              ),
           ],
         ),
       ),

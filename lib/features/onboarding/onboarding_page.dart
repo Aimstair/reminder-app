@@ -58,7 +58,8 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
       context.pop();
       return;
     }
-    context.go(_savedFirst ? '/' : '/?capture=1'); // FL-1 step 6
+    // FL-1 step 6 / PRO-9: the Themes screen once (Make it yours), then Home (step 7).
+    context.go(_savedFirst ? '/themes?first=1' : '/themes?first=1&capture=1');
   }
 
   @override

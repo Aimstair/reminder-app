@@ -18,6 +18,8 @@ import 'thanks_sheet.dart';
 
 String themeName(AppLocalizations l10n, ThemeId id) => switch (id) {
   ThemeId.classic => l10n.themeClassic,
+  ThemeId.ocean => l10n.themeOcean,
+  ThemeId.autumn => l10n.themeAutumn,
   ThemeId.christmas => l10n.themeChristmas,
   ThemeId.sakura => l10n.themeSakura,
   ThemeId.medieval => l10n.themeMedieval,

@@ -10,12 +10,15 @@ import 'package:go_router/go_router.dart';
 import 'package:reminder_core/reminder_core.dart';
 
 import '../../app/home_shell.dart' show HomeShell;
+import '../../app/pro_providers.dart';
 import '../../app/providers.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../ui/art.dart';
 import '../../ui/format.dart';
 import '../../ui/icons.dart';
 import '../../ui/motion.dart';
+import '../../ui/theme_backdrop.dart';
+import '../../ui/themes.dart';
 import '../../ui/tokens.dart';
 import '../../ui/widgets.dart';
 import '../actions/occurrence_actions.dart';
@@ -103,8 +106,9 @@ class DetailPage extends ConsumerWidget {
     final yearly = (r.rrule ?? '').contains('FREQ=YEARLY');
     final doneCount = d.doneKeys.length;
 
-    return Scaffold(
-      backgroundColor: c.bgGrouped,
+    final theme = ThemeArt.of(context);
+    final page = Scaffold(
+      backgroundColor: theme.themed ? Colors.transparent : c.bgGrouped,
       body: CustomScrollView(
         slivers: [
           // Banner and stat cards in one box so the cards paint over the banner's bottom edge.
@@ -265,6 +269,20 @@ class DetailPage extends ConsumerWidget {
       ),
       bottomNavigationBar: _Actions(data: d, state: state, overdue: overdue),
     );
+    if (!theme.themed) return page;
+    return Stack(
+      children: [
+        Positioned.fill(child: ColoredBox(color: c.bgGrouped)),
+        // THM-4: particles behind the cards.
+        if (ref.watch(fallingEffectsProvider) && theme.particle != Particle.none && !reduceMotion(context))
+          Positioned.fill(
+            child: IgnorePointer(
+              child: ParticleField(kind: theme.particle, dark: theme.dark),
+            ),
+          ),
+        page,
+      ],
+    );
   }
 
   /// Change the alert plan from the Nudges card (S-21g); repeating items keep it for the series.
@@ -332,30 +350,69 @@ class _Banner extends ConsumerWidget {
     final line = r.rrule == null ? when : '$when · ${f.repeat(r.rrule, r.repeatMode)}';
     final art = r.kind == Kind.occasion ? AppIcons.giftSolid : glyphIcon(glyphFor(r));
     final top = MediaQuery.paddingOf(context).top;
+    // THM-3 (T32–T33): with a theme the scene replaces the tint and a small type tile the big art.
+    final theme = ThemeArt.of(context);
+    final scene = theme.sceneAsset;
+    final pal = theme.palette;
+    final ink = pal?.headerText;
     // The whole tinted area (status bar included) clips the decoration, so the circle is cut only by
     // the banner's own edges.
     return ClipRect(
       child: Container(
-        color: Color.alphaBlend(color.withValues(alpha: dark ? 0.24 : 0.14), c.surface),
+        color: scene != null ? null : Color.alphaBlend(color.withValues(alpha: dark ? 0.24 : 0.14), c.surface),
         padding: const EdgeInsets.only(bottom: Space.xxxl + Space.l),
         child: Stack(
           clipBehavior: Clip.none, // the outer ClipRect cuts the circle at the banner edges
           children: [
-            // Soft circle with the item's art centered in it, on the right.
-            Positioned(
-              right: -36,
-              top: top + 36,
-              child: Container(
-                width: 188,
-                height: 188,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(color: color.withValues(alpha: 0.12), shape: BoxShape.circle),
-                child: Padding(
-                  padding: const EdgeInsets.only(right: 24),
-                  child: Floating(child: Icon(art, size: 84, color: color)),
+            if (scene != null) ...[
+              Positioned(
+                left: 0,
+                right: 0,
+                top: -top,
+                bottom: -(Space.xxxl + Space.l),
+                child: Image.asset(
+                  scene,
+                  fit: BoxFit.cover,
+                  alignment: Alignment.bottomCenter,
+                  excludeFromSemantics: true,
                 ),
               ),
-            ),
+              Positioned(
+                right: Space.l,
+                top: top + 56,
+                child: Container(
+                  width: 64,
+                  height: 64,
+                  decoration: BoxDecoration(
+                    color: color,
+                    borderRadius: BorderRadius.circular(Radii.card),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.18),
+                        blurRadius: 14,
+                        offset: const Offset(0, 5),
+                      ),
+                    ],
+                  ),
+                  child: Icon(art, size: 32, color: Colors.white),
+                ),
+              ),
+            ] else
+              // Soft circle with the item's art centered in it, on the right.
+              Positioned(
+                right: -36,
+                top: top + 36,
+                child: Container(
+                  width: 188,
+                  height: 188,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(color: color.withValues(alpha: 0.12), shape: BoxShape.circle),
+                  child: Padding(
+                    padding: const EdgeInsets.only(right: 24),
+                    child: Floating(child: Icon(art, size: 84, color: color)),
+                  ),
+                ),
+              ),
             SafeArea(
               bottom: false,
               child: Column(
@@ -409,13 +466,18 @@ class _Banner extends ConsumerWidget {
                           ],
                         ),
                         const SizedBox(height: Space.m),
-                        Text(r.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: text.headlineLarge),
+                        Text(
+                          r.title,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: text.headlineLarge?.copyWith(color: ink, fontFamily: theme.headingFamily),
+                        ),
                         const SizedBox(height: Space.xs),
                         Text(
                           line,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: text.bodyLarge?.copyWith(color: deep),
+                          style: text.bodyLarge?.copyWith(color: ink?.withValues(alpha: 0.75) ?? deep),
                         ),
                       ],
                     ),

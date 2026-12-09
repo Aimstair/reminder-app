@@ -7,6 +7,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:reminder_core/reminder_core.dart';
 
 import '../../app/pro_providers.dart';
@@ -302,19 +303,32 @@ class AllClearPage extends ConsumerWidget {
         top: false,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(Space.l, Space.s, Space.l, Space.m),
-          child: SizedBox(
-            height: 56,
-            child: FilledButton(
-              style: FilledButton.styleFrom(
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.card + 4)),
-                textStyle: text.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // THM-9: a quiet way into Themes (design T23).
+              TextButton.icon(
+                onPressed: () => context.push('/themes'),
+                icon: const Icon(AppIcons.paintBrush, size: 18),
+                label: Text(l10n.themesTryLink),
+                style: TextButton.styleFrom(textStyle: text.titleSmall),
               ),
-              onPressed: () {
-                Navigator.pop(context);
-                ref.read(homeProvider.notifier).openDay(addDays(today, 1));
-              },
-              child: Text(l10n.actionPlanTomorrow),
-            ),
+              const SizedBox(height: Space.xs),
+              SizedBox(
+                height: 56,
+                child: FilledButton(
+                  style: FilledButton.styleFrom(
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.card + 4)),
+                    textStyle: text.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+                  ),
+                  onPressed: () {
+                    Navigator.pop(context);
+                    ref.read(homeProvider.notifier).openDay(addDays(today, 1));
+                  },
+                  child: Text(l10n.actionPlanTomorrow),
+                ),
+              ),
+            ],
           ),
         ),
       ),

@@ -73,9 +73,11 @@ class _HomeShellState extends ConsumerState<HomeShell> {
     final today = ref.watch(todayProvider);
     final notifier = ref.read(homeProvider.notifier);
     final schedule = home.view == HomeView.schedule;
-    // THM-3: on the Schedule view a Pro theme draws its scene behind a see-through top bar.
+    // A new view starts with its scene at the top.
+    ref.listen(homeProvider.select((h) => h.view), (_, _) => _scroll.value = 0);
+    // THM-3: Schedule, Day and Month draw the theme's scene behind a see-through top bar.
     final art = ThemeArt.of(context);
-    final backdrop = schedule && art.themed;
+    final backdrop = art.themed;
     final c = AppColors.of(context);
     final barIcon = backdrop ? art.palette?.headerText : null;
 
@@ -97,6 +99,12 @@ class _HomeShellState extends ConsumerState<HomeShell> {
         centerTitle: true,
         title: _ViewPill(view: home.view, onSelected: notifier.setView),
         actions: [
+          // THM-9: the paintbrush opens Themes from every view.
+          IconButton(
+            tooltip: l10n.themesTitle,
+            icon: Icon(AppIcons.paintBrush, color: barIcon),
+            onPressed: () => context.push('/themes'),
+          ),
           if (schedule) ...[
             IconButton(
               tooltip: l10n.topSearch,
@@ -120,7 +128,10 @@ class _HomeShellState extends ConsumerState<HomeShell> {
         top: false,
         child: NotificationListener<ScrollNotification>(
           onNotification: (n) {
-            if (schedule && n.depth == 0 && n.metrics.axis == Axis.vertical) _scroll.value = n.metrics.pixels;
+            // The scene scrolls away with Schedule's list and Month's page; Day's header stays put.
+            if (!(home.view == HomeView.day) && n.depth == 0 && n.metrics.axis == Axis.vertical) {
+              _scroll.value = n.metrics.pixels;
+            }
             return false;
           },
           child: Column(

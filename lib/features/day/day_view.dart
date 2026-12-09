@@ -5,6 +5,8 @@
 /// (VW-9), tap an empty slot to capture there (VW-8). The grid is reused by 3 Day / Week in v1.2.
 library;
 
+import 'package:go_router/go_router.dart';
+
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -15,6 +17,8 @@ import '../../app/providers.dart';
 import '../../data/prefs_repository.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../ui/format.dart';
+import '../../ui/themes.dart';
+import '../../ui/bell.dart';
 import '../../ui/icons.dart';
 import '../../ui/motion.dart';
 import '../../ui/tokens.dart';
@@ -51,9 +55,11 @@ class _DayViewState extends ConsumerState<DayView> {
       final index = _origin + date.difference(_base).inDays;
       if (_pages.hasClients && _pages.page?.round() != index) _pages.jumpToPage(index);
     });
-    // White page like the mockup (Notion-style grid), not the grouped gray.
+    // White page like the mockup (Notion-style grid), not the grouped gray. With a theme the header
+    // sits on the scene and only the grid below gets the page color (THM-3, T25).
+    final themed = ThemeArt.of(context).themed;
     return ColoredBox(
-      color: AppColors.of(context).surface,
+      color: themed ? Colors.transparent : AppColors.of(context).surface,
       child: PageView.builder(
         controller: _pages,
         onPageChanged: (i) => ref.read(homeProvider.notifier).setDate(addDays(_base, i - _origin)),
@@ -115,115 +121,126 @@ class _DayPageState extends ConsumerState<_DayPage> {
     final nowWall = instantToWall(DateTime.now().toUtc(), ref.watch(prefsProvider).deviceTimeZone);
     final nowMinutes = nowWall.hour * 60 + nowWall.minute;
 
+    final themed = ThemeArt.of(context).themed;
     return Column(
       children: [
         _Header(day: day, items: all.length, busyMinutes: _busyMinutes(timed, day)),
         _DayStrip(selected: day),
         if (isToday) const DigestBar(),
-        if (allDay.isNotEmpty || overdue.isNotEmpty)
-          Container(
-            decoration: BoxDecoration(
-              border: Border(
-                top: BorderSide(color: c.separator.withValues(alpha: 0.5), width: 0.5),
-                bottom: BorderSide(color: c.separator.withValues(alpha: 0.5), width: 0.5),
-              ),
-            ),
-            padding: const EdgeInsets.fromLTRB(Space.s, Space.s, Space.l, Space.s),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
+        Expanded(
+          child: ColoredBox(
+            color: themed ? c.surface : Colors.transparent,
+            child: Column(
               children: [
-                SizedBox(
-                  width: _gutter - Space.s,
-                  child: Padding(
-                    padding: const EdgeInsets.only(top: 6),
-                    child: Text(
-                      l10n.allDay.toUpperCase().replaceFirst(' ', '\n'),
-                      textAlign: TextAlign.right,
-                      style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, height: 1.1),
-                    ),
-                  ),
-                ),
-                const SizedBox(width: Space.s),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Wrap(
-                        spacing: Space.s,
-                        runSpacing: Space.s,
-                        children: [
-                          if (overdue.isNotEmpty)
-                            _AllDayChip(
-                              label: l10n.overdueCount(overdue.length),
-                              icon: AppIcons.error,
-                              color: c.danger,
-                              onTap: () => setState(() => _overdueOpen = !_overdueOpen),
-                            ),
-                          for (final i in allDay)
-                            _AllDayChip(
-                              label: i.reminder.title,
-                              icon: glyphIcon(glyphFor(i.reminder)),
-                              color: i.overdue ? c.danger : c.kind(i.reminder.kind),
-                              done: i.resolved,
-                              onTap: () => openDetail(context, i.reminder, i.occurrenceKey),
-                            ),
-                        ],
+                if (allDay.isNotEmpty || overdue.isNotEmpty)
+                  Container(
+                    decoration: BoxDecoration(
+                      border: Border(
+                        top: BorderSide(color: c.separator.withValues(alpha: 0.5), width: 0.5),
+                        bottom: BorderSide(color: c.separator.withValues(alpha: 0.5), width: 0.5),
                       ),
-                      if (_overdueOpen)
-                        Padding(
-                          padding: const EdgeInsets.only(top: Space.s),
-                          child: Wrap(
-                            spacing: Space.s,
-                            runSpacing: Space.s,
+                    ),
+                    padding: const EdgeInsets.fromLTRB(Space.s, Space.s, Space.l, Space.s),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SizedBox(
+                          width: _gutter - Space.s,
+                          child: Padding(
+                            padding: const EdgeInsets.only(top: 6),
+                            child: Text(
+                              l10n.allDay.toUpperCase().replaceFirst(' ', '\n'),
+                              textAlign: TextAlign.right,
+                              style: Theme.of(context).textTheme.labelSmall
+                                  ?.copyWith(fontWeight: FontWeight.w700, height: 1.1),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: Space.s),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              for (final o in overdue)
-                                _AllDayChip(
-                                  label: o.reminder.title,
-                                  icon: glyphIcon(glyphFor(o.reminder)),
-                                  color: c.danger,
-                                  onTap: () => openDetail(context, o.reminder, o.occurrenceKey),
+                              Wrap(
+                                spacing: Space.s,
+                                runSpacing: Space.s,
+                                children: [
+                                  if (overdue.isNotEmpty)
+                                    _AllDayChip(
+                                      label: l10n.overdueCount(overdue.length),
+                                      icon: AppIcons.error,
+                                      color: c.danger,
+                                      onTap: () => setState(() => _overdueOpen = !_overdueOpen),
+                                    ),
+                                  for (final i in allDay)
+                                    _AllDayChip(
+                                      label: i.reminder.title,
+                                      icon: glyphIcon(glyphFor(i.reminder)),
+                                      color: i.overdue ? c.danger : c.kind(i.reminder.kind),
+                                      done: i.resolved,
+                                      onTap: () => openDetail(context, i.reminder, i.occurrenceKey),
+                                    ),
+                                ],
+                              ),
+                              if (_overdueOpen)
+                                Padding(
+                                  padding: const EdgeInsets.only(top: Space.s),
+                                  child: Wrap(
+                                    spacing: Space.s,
+                                    runSpacing: Space.s,
+                                    children: [
+                                      for (final o in overdue)
+                                        _AllDayChip(
+                                          label: o.reminder.title,
+                                          icon: glyphIcon(glyphFor(o.reminder)),
+                                          color: c.danger,
+                                          onTap: () => openDetail(context, o.reminder, o.occurrenceKey),
+                                        ),
+                                    ],
+                                  ),
                                 ),
                             ],
                           ),
                         ),
-                    ],
+                      ],
+                    ),
+                  ),
+                // Hourly grid
+                Expanded(
+                  child: SingleChildScrollView(
+                    controller: _scroll,
+                    child: SizedBox(
+                      height: 24 * _hourHeight + Space.l,
+                      child: LayoutBuilder(
+                        builder: (context, box) => Stack(
+                          clipBehavior: Clip.none,
+                          children: [
+                            // Like iOS Calendar: the hour label next to the now pill is hidden.
+                            for (var h = 0; h < 24; h++)
+                              _HourLine(hour: h, hideLabel: isToday && (nowMinutes - h * 60).abs() < 16),
+                            // Empty-slot taps → capture at that time (VW-8, CAP-11 locked).
+                            Positioned.fill(
+                              left: _gutter,
+                              child: GestureDetector(
+                                behavior: HitTestBehavior.translucent,
+                                onTapUp: (d) {
+                                  final mins = ((d.localPosition.dy / _hourHeight) * 60 ~/ 30) * 30;
+                                  showCaptureSheet(
+                                    context,
+                                    at: DateTime.utc(day.year, day.month, day.day, mins ~/ 60, mins % 60),
+                                  );
+                                },
+                              ),
+                            ),
+                            ..._blocks(context, timed, box.maxWidth - _gutter - Space.l),
+                            if (isToday) _NowLine(zone: ref.watch(prefsProvider).deviceTimeZone),
+                          ],
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               ],
-            ),
-          ),
-        // Hourly grid
-        Expanded(
-          child: SingleChildScrollView(
-            controller: _scroll,
-            child: SizedBox(
-              height: 24 * _hourHeight + Space.l,
-              child: LayoutBuilder(
-                builder: (context, box) => Stack(
-                  clipBehavior: Clip.none,
-                  children: [
-                    // Like iOS Calendar: the hour label next to the now pill is hidden.
-                    for (var h = 0; h < 24; h++)
-                      _HourLine(hour: h, hideLabel: isToday && (nowMinutes - h * 60).abs() < 16),
-                    // Empty-slot taps → capture at that time (VW-8, CAP-11 locked).
-                    Positioned.fill(
-                      left: _gutter,
-                      child: GestureDetector(
-                        behavior: HitTestBehavior.translucent,
-                        onTapUp: (d) {
-                          final mins = ((d.localPosition.dy / _hourHeight) * 60 ~/ 30) * 30;
-                          showCaptureSheet(
-                            context,
-                            at: DateTime.utc(day.year, day.month, day.day, mins ~/ 60, mins % 60),
-                          );
-                        },
-                      ),
-                    ),
-                    ..._blocks(context, timed, box.maxWidth - _gutter - Space.l),
-                    if (isToday) _NowLine(zone: ref.watch(prefsProvider).deviceTimeZone),
-                  ],
-                ),
-              ),
             ),
           ),
         ),
@@ -329,6 +346,8 @@ class _Header extends ConsumerWidget {
     final f = Fmt.of(context);
     final text = Theme.of(context).textTheme;
     final busy = busyMinutes < 60 ? l10n.minutesShort(busyMinutes) : l10n.hoursShort((busyMinutes / 60).round());
+    final art = ThemeArt.of(context);
+    final pal = art.palette;
     return Padding(
       padding: const EdgeInsets.fromLTRB(Space.l, Space.m, Space.l, Space.s),
       child: Row(
@@ -344,15 +363,33 @@ class _Header extends ConsumerWidget {
                 children: [
                   SizedBox(
                     width: 48,
-                    child: Text('${day.day}', maxLines: 1, style: text.displayLarge?.copyWith(height: 1)),
+                    child: Text(
+                      '${day.day}',
+                      maxLines: 1,
+                      style: text.displayLarge?.copyWith(
+                        height: 1,
+                        color: pal?.headerText,
+                        fontFamily: art.headingFamily,
+                      ),
+                    ),
                   ),
                   const SizedBox(width: Space.m),
                   Flexible(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(f.weekdayLong(day), style: text.titleLarge, maxLines: 1, overflow: TextOverflow.ellipsis),
-                        Text(f.monthYear(day), style: text.bodyMedium, maxLines: 1, overflow: TextOverflow.ellipsis),
+                        Text(
+                          f.weekdayLong(day),
+                          style: text.titleLarge?.copyWith(color: pal?.headerText, fontFamily: art.headingFamily),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        Text(
+                          f.monthYear(day),
+                          style: text.bodyMedium?.copyWith(color: pal?.headerText.withValues(alpha: 0.7)),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ],
                     ),
                   ),
@@ -360,6 +397,8 @@ class _Header extends ConsumerWidget {
               ),
             ),
           ),
+          HeaderBell(label: l10n.themesTitle, size: 40, onTap: () => context.push('/themes')), // THM-9
+          const SizedBox(width: Space.xs),
           _Pill(value: '$items', label: l10n.statItems(items)),
           const SizedBox(width: Space.s),
           _Pill(value: busy, label: l10n.statBusy),
@@ -383,7 +422,10 @@ class _Pill extends StatelessWidget {
       width: 60,
       height: 48,
       padding: const EdgeInsets.symmetric(horizontal: Space.xs),
-      decoration: BoxDecoration(color: c.bgGrouped, borderRadius: BorderRadius.circular(Radii.row)),
+      decoration: BoxDecoration(
+        color: ThemeArt.of(context).palette?.pill ?? c.bgGrouped, // on the scene (T25)
+        borderRadius: BorderRadius.circular(Radii.row),
+      ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [

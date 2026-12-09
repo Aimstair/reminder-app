@@ -10,6 +10,7 @@ import 'package:reminder_core/reminder_core.dart';
 import '../../app/providers.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../ui/format.dart';
+import '../../ui/themes.dart';
 import '../../ui/tokens.dart';
 import '../../ui/widgets.dart';
 import '../../native/platform_gateway.dart';
@@ -133,14 +134,28 @@ class _EditorPageState extends ConsumerState<EditorPage> {
     final text = Theme.of(context).textTheme;
     final valid = _title.text.trim().isNotEmpty;
 
+    // THM-3 (T34): a slim band of the theme's scene behind the bar; Cancel and Save on soft pills.
+    final art = ThemeArt.of(context);
+    final scene = art.sceneAsset;
+    final pill = art.palette == null ? null : TextButton.styleFrom(backgroundColor: art.palette!.pill);
     return Scaffold(
       appBar: AppBar(
-        leadingWidth: 96,
-        leading: TextButton(onPressed: () => Navigator.pop(context), child: Text(l10n.actionCancel)),
-        title: Text(l10n.editorTitle),
+        leadingWidth: 104,
+        leading: Padding(
+          padding: const EdgeInsets.only(left: Space.s),
+          child: Center(
+            child: TextButton(style: pill, onPressed: () => Navigator.pop(context), child: Text(l10n.actionCancel)),
+          ),
+        ),
+        title: Text(l10n.editorTitle, style: TextStyle(color: art.palette?.headerText)),
         centerTitle: true,
+        flexibleSpace: scene == null
+            ? null
+            : Image.asset(scene, fit: BoxFit.cover, alignment: Alignment.bottomCenter, excludeFromSemantics: true),
+        bottom: scene == null ? null : const PreferredSize(preferredSize: Size.fromHeight(Space.xl), child: SizedBox()),
         actions: [
           TextButton(
+            style: pill,
             onPressed: valid
                 ? () {
                     _saved = true;
@@ -149,6 +164,7 @@ class _EditorPageState extends ConsumerState<EditorPage> {
                 : null,
             child: Text(l10n.actionSave, style: const TextStyle(fontWeight: FontWeight.w600)),
           ),
+          const SizedBox(width: Space.s),
         ],
       ),
       body: SafeArea(

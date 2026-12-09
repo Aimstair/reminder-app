@@ -1,4 +1,4 @@
-/// S-73 App icon (design T18; THM-8, PRF-16): Classic and one icon per Pro theme, Match my theme,
+/// S-73 App icon (design T18; THM-8, PRF-16): one icon per theme (Classic, Ocean, Autumn free), Match my theme,
 /// and a home-screen preview. Pushed from Settings → Views & appearance.
 library;
 

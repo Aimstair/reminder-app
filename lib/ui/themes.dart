@@ -1,18 +1,20 @@
-/// Pro themes (THM-1–8, DS18): palettes, header art, bell costumes and particles per theme.
-/// Designs: docs/design/themes/ (T01–T18); colors copied from docs/design/mockups/src/themes.html.
+/// Themes (THM-1–9, DS18): palettes, header art, bell costumes and particles per theme.
+/// Designs: docs/design/themes/ (T01–T35); colors copied from docs/design/mockups/src/themes.html.
 library;
 
 import 'package:flutter/material.dart';
 
-/// THM-1: Classic is free; the others need Pro.
+/// THM-1: Classic, Ocean and Autumn are free; the others need Pro.
 enum ThemeId {
   classic,
+  ocean,
+  autumn,
   christmas,
   sakura,
   medieval,
   nightSky;
 
-  bool get isPro => this != classic;
+  bool get isPro => this != classic && this != ocean && this != autumn;
 
   /// THM-2: Night Sky ignores the Light setting.
   bool get darkOnly => this == nightSky;
@@ -20,9 +22,9 @@ enum ThemeId {
   static ThemeId parse(String? s) => values.firstWhere((t) => t.name == s, orElse: () => classic);
 }
 
-enum Particle { none, snow, petals, stars }
+enum Particle { none, snow, petals, stars, bubbles, leaves }
 
-enum Costume { none, santa, sakura, knight, nightcap }
+enum Costume { none, santa, sakura, knight, nightcap, sailor, beanie }
 
 /// One theme in one brightness. Classic has no palette (the app's normal tokens apply).
 @immutable
@@ -76,6 +78,8 @@ class ThemeArt extends ThemeExtension<ThemeArt> {
     ThemeId.christmas => Particle.snow,
     ThemeId.sakura => Particle.petals,
     ThemeId.nightSky => Particle.stars,
+    ThemeId.ocean => Particle.bubbles, // THM-4
+    ThemeId.autumn => Particle.leaves,
     _ => Particle.none,
   };
 
@@ -91,6 +95,8 @@ class ThemeArt extends ThemeExtension<ThemeArt> {
     ThemeId.sakura => Costume.sakura,
     ThemeId.medieval => Costume.knight,
     ThemeId.nightSky => Costume.nightcap,
+    ThemeId.ocean => Costume.sailor,
+    ThemeId.autumn => Costume.beanie,
     ThemeId.classic => Costume.none,
   };
 
@@ -106,12 +112,74 @@ ThemePalette? paletteOf(ThemeId id, Brightness brightness) {
   final dark = brightness == Brightness.dark || id.darkOnly;
   return switch (id) {
     ThemeId.classic => null,
+    ThemeId.ocean => dark ? _oceanDark : _oceanLight,
+    ThemeId.autumn => dark ? _autumnDark : _autumnLight,
     ThemeId.christmas => dark ? _christmasDark : _christmasLight,
     ThemeId.sakura => dark ? _sakuraDark : _sakuraLight,
     ThemeId.medieval => dark ? _medievalDark : _medievalLight,
     ThemeId.nightSky => _night,
   };
 }
+
+const _oceanLight = ThemePalette(
+  bg: Color(0xFFF2F8FB),
+  surface: Color(0xFFFFFFFF),
+  text: Color(0xFF0E2230),
+  text2: Color(0x8C0E2230),
+  separator: Color(0x1A0E3C5A),
+  accent: Color(0xFF0077B6),
+  onAccent: Color(0xFFFFFFFF),
+  headerText: Color(0xFF0B2C3F),
+  headerDate: Color(0xFF0077B6),
+  pill: Color(0xB8FFFFFF),
+  sectionText: Color(0xFF0B4F6C),
+  ring: Color(0xFF00A6A6),
+);
+
+const _oceanDark = ThemePalette(
+  bg: Color(0xFF06131D),
+  surface: Color(0xFF0D2130),
+  text: Color(0xFFEAF6FB),
+  text2: Color(0x8CEAF6FB),
+  separator: Color(0x14FFFFFF),
+  accent: Color(0xFF48CAE4),
+  onAccent: Color(0xFF032030),
+  headerText: Color(0xFFFFFFFF),
+  headerDate: Color(0xFF90E0EF),
+  pill: Color(0x1FFFFFFF),
+  sectionText: Color(0xFF90E0EF),
+  ring: Color(0xFF48CAE4),
+);
+
+const _autumnLight = ThemePalette(
+  bg: Color(0xFFFBF5EE),
+  surface: Color(0xFFFFFFFF),
+  text: Color(0xFF2B1A0F),
+  text2: Color(0x8C3C230F),
+  separator: Color(0x1A5A3214),
+  accent: Color(0xFFC8551A),
+  onAccent: Color(0xFFFFFFFF),
+  headerText: Color(0xFF3A1F0E),
+  headerDate: Color(0xFFB8461A),
+  pill: Color(0xB8FFFFFF),
+  sectionText: Color(0xFF8A3B12),
+  ring: Color(0xFFD98A2B),
+);
+
+const _autumnDark = ThemePalette(
+  bg: Color(0xFF140D08),
+  surface: Color(0xFF22160E),
+  text: Color(0xFFF7EADD),
+  text2: Color(0x8CF7EADD),
+  separator: Color(0x14FFFFFF),
+  accent: Color(0xFFF08C46),
+  onAccent: Color(0xFF2A1206),
+  headerText: Color(0xFFFFFFFF),
+  headerDate: Color(0xFFFFC27A),
+  pill: Color(0x1FFFFFFF),
+  sectionText: Color(0xFFFFC27A),
+  ring: Color(0xFFF08C46),
+);
 
 const _christmasLight = ThemePalette(
   bg: Color(0xFFFBF7F1),
@@ -225,6 +293,8 @@ ThemeId seasonTheme(DateTime d) {
   final md = d.month * 100 + d.day;
   if (md >= 1201 || md <= 106) return ThemeId.christmas;
   if (md >= 315 && md <= 430) return ThemeId.sakura;
+  if (md >= 501 && md <= 614) return ThemeId.ocean;
   if (md >= 615 && md <= 831) return ThemeId.nightSky;
+  if (md >= 901 && md <= 1130) return ThemeId.autumn;
   return ThemeId.medieval;
 }

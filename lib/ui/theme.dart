@@ -26,23 +26,23 @@ TextStyle _ios(double size, double lineHeight, FontWeight weight, Color color) =
   leadingDistribution: TextLeadingDistribution.even,
 );
 
-/// iOS text styles (HIG, Large/default Dynamic Type size) mapped onto Material's slots:
-/// Large Title 34 · Title 1 28 · Title 2 22 · Title 3 20 · Headline 17 semibold · Body 17 ·
-/// Callout 16 · Subheadline 15 · Footnote 13 · Caption 12 · Caption 2 11.
+/// iOS text styles (HIG) one step smaller, to match the approved mockups (DS19), mapped onto
+/// Material's slots: Large Title 31 · Title 1 26 · Title 2 21 · Title 3 18 · Headline 16 semibold ·
+/// Body 16 · Subheadline 14 · Footnote 13 · Caption 12.
 TextTheme _textTheme(AppColors c) => TextTheme(
-  displayLarge: _ios(34, 41, FontWeight.w700, c.textPrimary), // Large Title
-  displayMedium: _ios(34, 41, FontWeight.w700, c.textPrimary),
-  displaySmall: _ios(34, 41, FontWeight.w700, c.textPrimary),
-  headlineLarge: _ios(28, 34, FontWeight.w700, c.textPrimary), // Title 1
-  headlineMedium: _ios(22, 28, FontWeight.w700, c.textPrimary), // Title 2
-  headlineSmall: _ios(20, 25, FontWeight.w600, c.textPrimary), // Title 3
-  titleLarge: _ios(22, 28, FontWeight.w700, c.textPrimary), // Title 2
-  titleMedium: _ios(17, 22, FontWeight.w600, c.textPrimary), // Headline
-  titleSmall: _ios(15, 20, FontWeight.w600, c.textPrimary), // Subheadline, semibold
-  bodyLarge: _ios(17, 22, FontWeight.w400, c.textPrimary), // Body
-  bodyMedium: _ios(15, 20, FontWeight.w400, c.textSecondary), // Subheadline
+  displayLarge: _ios(31, 38, FontWeight.w700, c.textPrimary), // Large Title
+  displayMedium: _ios(31, 38, FontWeight.w700, c.textPrimary),
+  displaySmall: _ios(31, 38, FontWeight.w700, c.textPrimary),
+  headlineLarge: _ios(26, 32, FontWeight.w700, c.textPrimary), // Title 1
+  headlineMedium: _ios(21, 26, FontWeight.w700, c.textPrimary), // Title 2
+  headlineSmall: _ios(18, 23, FontWeight.w600, c.textPrimary), // Title 3
+  titleLarge: _ios(21, 26, FontWeight.w700, c.textPrimary), // Title 2
+  titleMedium: _ios(16, 21, FontWeight.w600, c.textPrimary), // Headline
+  titleSmall: _ios(14, 19, FontWeight.w600, c.textPrimary), // Subheadline, semibold
+  bodyLarge: _ios(16, 21, FontWeight.w400, c.textPrimary), // Body
+  bodyMedium: _ios(14, 19, FontWeight.w400, c.textSecondary), // Subheadline
   bodySmall: _ios(13, 18, FontWeight.w400, c.textSecondary), // Footnote
-  labelLarge: _ios(15, 20, FontWeight.w600, c.textPrimary), // small buttons, chips
+  labelLarge: _ios(14, 19, FontWeight.w600, c.textPrimary), // small buttons, chips
   labelMedium: _ios(12, 16, FontWeight.w500, c.textSecondary), // Caption 1
   labelSmall: _ios(12, 16, FontWeight.w500, c.textSecondary),
 );

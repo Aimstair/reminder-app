@@ -3,6 +3,7 @@
 /// date (VW-8), swipe between months (VW-9). Also the S-18 mini month picker.
 library;
 
+import 'package:go_router/go_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -12,6 +13,8 @@ import '../../app/providers.dart';
 import '../../data/prefs_repository.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../ui/format.dart';
+import '../../ui/themes.dart';
+import '../../ui/bell.dart';
 import '../../ui/tokens.dart';
 import '../actions/occurrence_actions.dart';
 import '../../ui/widgets.dart';
@@ -101,9 +104,12 @@ class _MonthPage extends ConsumerWidget {
     final meetings = inMonth.where((i) => i.reminder.kind == Kind.meeting).length;
     final dayItems = selected == null ? const <DayItem>[] : (byDay[selected] ?? const <DayItem>[]);
     final notifier = ref.read(homeProvider.notifier);
+    // THM-3 (T27): with a theme the title and summary sit on the scene and the grid becomes a card.
+    final art = ThemeArt.of(context);
+    final pal = art.palette;
 
     return ColoredBox(
-      color: c.surface,
+      color: pal == null ? c.surface : Colors.transparent,
       child: CustomScrollView(
         slivers: [
           // October 2026  ‹ ›
@@ -124,17 +130,22 @@ class _MonthPage extends ConsumerWidget {
                         overflow: TextOverflow.ellipsis,
                         TextSpan(
                           text: f.month(month),
-                          style: text.displaySmall,
+                          style: text.displaySmall?.copyWith(color: pal?.headerText, fontFamily: art.headingFamily),
                           children: [
                             TextSpan(
                               text: ' ${month.year}',
-                              style: text.titleLarge?.copyWith(color: c.textSecondary, fontWeight: FontWeight.w500),
+                              style: text.titleLarge?.copyWith(
+                                color: pal?.headerText.withValues(alpha: 0.6) ?? c.textSecondary,
+                                fontWeight: FontWeight.w500,
+                              ),
                             ),
                           ],
                         ),
                       ),
                     ),
                   ),
+                  HeaderBell(label: l10n.themesTitle, size: 40, onTap: () => context.push('/themes')), // THM-9
+                  const SizedBox(width: Space.s),
                   _RoundButton(
                     icon: AppIcons.previous,
                     tooltip: MaterialLocalizations.of(context).previousMonthTooltip,
@@ -181,53 +192,58 @@ class _MonthPage extends ConsumerWidget {
             ),
           ),
           SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: Space.s),
-              child: Row(
-                children: [
-                  for (var i = 0; i < 7; i++)
-                    Expanded(
-                      child: Text(
-                        f.weekdayShort(days[i]).toUpperCase(),
-                        textAlign: TextAlign.center,
-                        style: text.labelMedium?.copyWith(color: c.textSecondary, fontWeight: FontWeight.w600),
-                      ),
-                    ),
-                ],
-              ),
-            ),
-          ),
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(Space.s, Space.xs, Space.s, Space.m),
+            child: _GridCard(
+              on: pal != null,
               child: Column(
                 children: [
-                  for (var w = 0; w < 6; w++)
-                    // Day number, dots and a label with room above and below, so the label
-                    // doesn't touch the next row's separator.
-                    Container(
-                      height: 76,
-                      decoration: BoxDecoration(
-                        border: Border(top: BorderSide(color: c.separator.withValues(alpha: 0.4), width: 0.5)),
-                      ),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          for (var d = 0; d < 7; d++)
-                            Expanded(
-                              child: _Cell(
-                                day: days[w * 7 + d],
-                                inMonth: days[w * 7 + d].month == month.month,
-                                today: days[w * 7 + d] == today,
-                                selected: days[w * 7 + d] == selected,
-                                items: byDay[days[w * 7 + d]] ?? const [],
-                                onTap: () => notifier.setDate(days[w * 7 + d]), // VW-8: select, list below
-                                onLongPress: () => showCaptureSheet(context, day: days[w * 7 + d]),
-                              ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: Space.s),
+                    child: Row(
+                      children: [
+                        for (var i = 0; i < 7; i++)
+                          Expanded(
+                            child: Text(
+                              f.weekdayShort(days[i]).toUpperCase(),
+                              textAlign: TextAlign.center,
+                              style: text.labelMedium?.copyWith(color: c.textSecondary, fontWeight: FontWeight.w600),
                             ),
-                        ],
-                      ),
+                          ),
+                      ],
                     ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(Space.s, Space.xs, Space.s, Space.m),
+                    child: Column(
+                      children: [
+                        for (var w = 0; w < 6; w++)
+                          // Day number, dots and a label with room above and below, so the label
+                          // doesn't touch the next row's separator.
+                          Container(
+                            height: 76,
+                            decoration: BoxDecoration(
+                              border: Border(top: BorderSide(color: c.separator.withValues(alpha: 0.4), width: 0.5)),
+                            ),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                for (var d = 0; d < 7; d++)
+                                  Expanded(
+                                    child: _Cell(
+                                      day: days[w * 7 + d],
+                                      inMonth: days[w * 7 + d].month == month.month,
+                                      today: days[w * 7 + d] == today,
+                                      selected: days[w * 7 + d] == selected,
+                                      items: byDay[days[w * 7 + d]] ?? const [],
+                                      onTap: () => notifier.setDate(days[w * 7 + d]), // VW-8: select, list below
+                                      onLongPress: () => showCaptureSheet(context, day: days[w * 7 + d]),
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -687,6 +703,27 @@ class _MiniMonthState extends ConsumerState<_MiniMonth> {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// THM-3 (T27): on a theme the weekday row and grid sit on a rounded card above the scene.
+class _GridCard extends StatelessWidget {
+  const _GridCard({required this.on, required this.child});
+  final bool on;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!on) return child;
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: Space.m),
+      padding: const EdgeInsets.only(top: Space.s),
+      decoration: BoxDecoration(
+        color: AppColors.of(context).surface,
+        borderRadius: BorderRadius.circular(Radii.card + 2),
+      ),
+      child: child,
     );
   }
 }

@@ -84,10 +84,12 @@ final fallingEffectsProvider = Provider<bool>(
   (ref) => ref.watch(prefsRepoProvider).flag(PrefKeys.fallingEffects, fallback: true),
 );
 
-/// THM-8 / PRF-16: the launcher icon. Pro icons need Pro (PRO-7); a preview never changes it (THM-5).
+/// THM-8 / PRF-16: the launcher icon. Classic, Ocean and Autumn icons are free; Pro icons need Pro
+/// (PRO-7); a preview never changes it (THM-5).
 final appIconProvider = Provider<ThemeId>((ref) {
-  if (!ref.watch(proProvider)) return ThemeId.classic;
   final repo = ref.watch(prefsRepoProvider);
-  if (repo.flag(PrefKeys.iconMatchesTheme, fallback: true)) return ref.watch(chosenThemeProvider);
-  return ThemeId.parse(repo.string(PrefKeys.appIcon));
+  final id = repo.flag(PrefKeys.iconMatchesTheme, fallback: true)
+      ? ref.watch(chosenThemeProvider)
+      : ThemeId.parse(repo.string(PrefKeys.appIcon));
+  return id.isPro && !ref.watch(proProvider) ? ThemeId.classic : id;
 });

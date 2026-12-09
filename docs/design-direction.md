@@ -20,6 +20,7 @@ The look, feel, and motion of the app. Screens are listed in [`screens.md`](scre
 | DS12 | Mockup over earlier text | Where the mockups show more than the written patterns, **build to the mockups**: Month view = type dots + one short label + selected-day list (`VW-8`, `VW-10` updated); **All clear is a full screen** (stats, Today in review, Coming up, Plan tomorrow, share), not a pop-up | 2026-10-08 |
 | DS16 | Cards per subtype | User request: the Schedule home cards follow the mockup and change with the subtype (`SUB-1`, `VW-15`): meeting tile by video/phone/in person with a Join button for video links; occasion color + illustration per Birthday (gift), Anniversary (hearts), Holiday (tree / champagne / star), Memorial (lotus), Other (confetti) — built from filled Phosphor icons, no image assets. Ticking a row bursts and folds away (`VW-16`). Month summary chips: icon + count. | 2026-10-09 |
 | DS15 | Graphics on every screen | After device review ("screens are only text and choices — add graphics"): **page heroes** on settings, Completed and Search (a floating gradient glyph badge in a soft glow with drifting accent dots, plus one line of copy); a **Settings header card** with the bell; **picture pickers** for theme (mini phone screens) and start view (mini Schedule/Day/Month); **icon tiles** on every choice list (repeat, nag, late alerts) with a check that pops in; a **type badge** on the capture input and editor that changes with the type; the capture details **slide in while the sheet grows** instead of appearing at once. All drawn with widgets in `lib/ui/art.dart` — no image assets, follows light/dark, holds still under Reduce Motion. | 2026-10-08 |
+| DS19 | Text matches the mockups | Device check on a Galaxy A73 (384 × 853 dp, default zoom and font size): the iOS sizes drew text 8–12 % bigger than the approved mockups. User chose to match the mockups: every style one step smaller (Large title 31, Body 16, …) and the Schedule week strip 56 dp tall. System font size still scales it. | 2026-12-10 |
 | DS14 | More life, closer to iOS | After device review ("too bland", "make it feel made by Apple"): the **iOS type scale** (sizes, weights, line heights) with SF-like size-dependent tracking on Inter; **iOS page transitions** (slide + parallax, edge swipe back); **bouncing scroll**, no Material ripples (cells turn grey while pressed); **press feedback** (shrink + dim) on cards and buttons; **selection highlights slide** to the new choice (filter chips, segmented controls, day strips, month selection); views cross-fade; lists and cards **ease in** staggered; illustrations **float** gently. Layout: **fixed heights** for rows, cards, pills and chips, single-line text that **truncates**, even 12/16 spacing, separators aligned with the text. All of it off under Reduce Motion. | 2026-10-08 |
 | DS17 | Places look | User request (2026-10-11): place screens follow the same calm iOS forms, icon tiles and banner headers as the rest (mockups 11–14). **Map** = MapLibre + OpenFreeMap with a muted custom style (`assets/map/`, built by `docs/design/map-style/build-styles.mjs`) (light: pale grey land, white roads, soft blue water, POI labels off; dark: near-black land, dark grey roads), so the colored pins carry the color. **Pin** = 36 dp round badge in the place color with a white Phosphor icon, white 2 dp ring and soft shadow; count bubble top-right; green active-now dot bottom-right. **Radius circle** = place color at 12% fill, 1.5 dp edge at 60%. Bottom sheet = the standard sheet (24 radius, grabber) with inset groups. | 2026-10-11 |
 | DS18 | Pro themes | D1 (2026-12-08): opt-in Pro themes — **Christmas, Sakura, Medieval, Night Sky** at launch. Each: colors (light + dark; Night Sky dark only), header art, bell costume, gentle particles (off with Reduce Motion or a switch), themed completion moment and empty states, matching app icon. Art drawn in code like the bell. **Readability rule:** reminder rows stay on plain cards with the standard type colors; art only in the header, backgrounds and empty states. The free default stays the calm Classic look (DS10). Draft samples in `docs/design/themes/` (source `mockups/src/themes.html`); approved 2026-12-09 as T01–T18 (`mockups/README.md`) | 2026-12-08 |
@@ -187,16 +188,16 @@ Values follow Apple's system palette closely so the app feels familiar to Apple-
 All text/background pairs must meet WCAG AA contrast (4.5:1 body, 3:1 large text); type colors are never the only signal — each type also has an icon.
 
 ### Typography (Inter, sizes in sp — scale with system font size)
-iOS text styles at the default Dynamic Type size (DS14). Line height in brackets; tracking from Inter's dynamic-metrics formula (tighter as text gets bigger).
+iOS text styles (DS14), set one step smaller to match the approved mockups on a ~384 dp Android phone (DS19). Line height in brackets; tracking from Inter's dynamic-metrics formula (tighter as text gets bigger).
 | Style | Size / weight | Use |
 |---|---|---|
-| Large title | 34 (41) / Bold | Screen titles (Good morning, October, Just type it.) |
-| Title 1 | 28 (34) / Bold | Detail title, drawer title |
-| Title 2 | 22 (28) / Bold | Sheet and panel headers |
-| Title 3 | 20 (25) / Semibold–Bold | Schedule group headers |
-| Headline | 17 (22) / Semibold | Buttons, emphasized row titles |
-| Body | 17 (22) / Regular | Row titles, input text, form values |
-| Subheadline | 15 (20) / Regular | Times, metadata, chips (semibold) |
+| Large title | 31 (38) / Bold | Screen titles (Good morning, October, Just type it.) |
+| Title 1 | 26 (32) / Bold | Detail title, drawer title |
+| Title 2 | 21 (26) / Bold | Sheet and panel headers |
+| Title 3 | 18 (23) / Semibold–Bold | Schedule group headers, week-strip numbers |
+| Headline | 16 (21) / Semibold | Buttons, emphasized row titles |
+| Body | 16 (21) / Regular | Row titles, input text, form values |
+| Subheadline | 14 (19) / Regular | Times, metadata, chips (semibold) |
 | Footnote | 13 (18) / Regular | Hints, group captions (uppercase) |
 | Caption | 12 (16) / Medium | Grid labels, badges |
 

@@ -77,6 +77,15 @@ GoRouter buildRouter(PrefsRepository prefs) => GoRouter(
         ),
       ),
     ),
+    // S-59 from the top-bar paintbrush, a view's bell and All clear (THM-9); ?first=1 once after
+    // onboarding (PRO-9), then Home (with the capture sheet when ?capture=1).
+    GoRoute(
+      path: '/themes',
+      builder: (_, state) => ThemesPage(
+        firstRun: state.uri.queryParameters['first'] == '1',
+        captureAfter: state.uri.queryParameters['capture'] == '1',
+      ),
+    ),
     GoRoute(path: '/search', builder: (_, _) => const SearchPage()),
     GoRoute(path: '/completed', builder: (_, _) => const CompletedPage()),
     GoRoute(path: '/places', pageBuilder: (_, state) => zoomPage(state, const PlacesPage())), // S-19

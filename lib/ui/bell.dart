@@ -308,6 +308,71 @@ class _BellPainter extends CustomPainter {
             )..layout()).paint(canvas, Offset(x, y));
           }
         }
+      case Costume.sailor: // Ocean (T19, T09)
+        canvas
+          ..drawPath(
+            Path()
+              ..moveTo(24, 31)
+              ..quadraticBezierTo(26, 15, 50, 14)
+              ..quadraticBezierTo(74, 15, 76, 31)
+              ..close(),
+            fill(0xFFFFFFFF),
+          )
+          ..drawPath(
+            Path()
+              ..moveTo(30, 21)
+              ..quadraticBezierTo(50, 12, 70, 21),
+            Paint()
+              ..color = const Color(0xFFDCE8F0)
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 2,
+          )
+          ..drawRRect(RRect.fromLTRBR(22, 26, 78, 35, const Radius.circular(4.5)), fill(0xFF0B4F6C))
+          ..drawRect(const Rect.fromLTRB(22, 30, 78, 32), fill(0xFF0E6A8F))
+          ..drawPath(
+            Path()
+              ..moveTo(50, 27.5)
+              ..lineTo(50, 32.5)
+              ..moveTo(47.5, 30)
+              ..lineTo(52.5, 30),
+            Paint()
+              ..color = const Color(0xFFFFD25A)
+              ..style = PaintingStyle.stroke
+              ..strokeCap = StrokeCap.round
+              ..strokeWidth = 1.6,
+          );
+      case Costume.beanie: // Autumn (T21, T09)
+        final rib = Paint()
+          ..color = const Color(0xFFB24E12)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.6;
+        canvas.drawPath(
+          Path()
+            ..moveTo(27, 34)
+            ..quadraticBezierTo(27, 12, 50, 12)
+            ..quadraticBezierTo(73, 12, 73, 34)
+            ..close(),
+          fill(0xFFD2601A),
+        );
+        for (final x in [36.0, 43.0, 50.0, 57.0, 64.0]) {
+          canvas.drawPath(
+            Path()
+              ..moveTo(x, 15)
+              ..quadraticBezierTo(x - 1, 24, x, 32),
+            rib,
+          );
+        }
+        canvas
+          ..drawRRect(RRect.fromLTRBR(24, 27, 76, 37, const Radius.circular(5)), fill(0xFFA8461A))
+          ..drawCircle(const Offset(50, 9), 6.5, fill(0xFFF7D9B5))
+          ..drawPath(
+            Path()
+              ..moveTo(74, 30)
+              ..quadraticBezierTo(84, 24, 88, 32)
+              ..quadraticBezierTo(82, 38, 74, 30)
+              ..close(),
+            fill(0xFFE8A33A),
+          );
       case Costume.none:
     }
     canvas.restore();
@@ -419,4 +484,41 @@ class _BellPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_BellPainter old) => old.t != t || old.mood != mood || old.dark != dark || old.costume != costume;
+}
+
+/// THM-9: the small bell in a view header. A tap rings it briefly, then [onTap] opens Themes.
+class HeaderBell extends StatefulWidget {
+  const HeaderBell({super.key, required this.onTap, required this.label, this.size = 44});
+  final VoidCallback onTap;
+
+  /// Screen-reader label ("Themes").
+  final String label;
+  final double size;
+
+  @override
+  State<HeaderBell> createState() => _HeaderBellState();
+}
+
+class _HeaderBellState extends State<HeaderBell> {
+  bool _ringing = false;
+
+  Future<void> _tap() async {
+    if (_ringing) return;
+    setState(() => _ringing = true);
+    await Future<void>.delayed(const Duration(milliseconds: 450));
+    if (!mounted) return;
+    setState(() => _ringing = false);
+    widget.onTap();
+  }
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    label: widget.label,
+    child: GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: _tap,
+      child: Bell(size: widget.size, mood: _ringing ? BellMood.ringing : BellMood.calm),
+    ),
+  );
 }

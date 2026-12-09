@@ -16,6 +16,20 @@ void main() {
     expect(ThemeId.values.where((t) => t.isPro), hasLength(4));
   });
 
+  test('THM-1 Ocean and Autumn are free, with their own scene, costume and particles', () {
+    for (final (id, costume, particle) in [
+      (ThemeId.ocean, Costume.sailor, Particle.bubbles),
+      (ThemeId.autumn, Costume.beanie, Particle.leaves),
+    ]) {
+      expect(id.isPro, isFalse);
+      final art = buildTheme(Brightness.dark, id).extension<ThemeArt>()!;
+      expect(art.themed, isTrue);
+      expect(art.sceneAsset, 'assets/themes/${id.name}-dark.png');
+      expect(art.costume, costume);
+      expect(art.particle, particle);
+    }
+  });
+
   test('THM-2 Night Sky is dark even in the light theme', () {
     final t = buildTheme(Brightness.light, ThemeId.nightSky);
     expect(t.brightness, Brightness.dark);

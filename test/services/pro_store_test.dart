@@ -47,8 +47,13 @@ void main() {
       expect(seasonTheme(DateTime(2027, 1, 7)), ThemeId.medieval);
       expect(seasonTheme(DateTime(2027, 3, 15)), ThemeId.sakura);
       expect(seasonTheme(DateTime(2027, 4, 30)), ThemeId.sakura);
+      expect(seasonTheme(DateTime(2027, 3, 14)), ThemeId.medieval);
+      expect(seasonTheme(DateTime(2027, 5, 1)), ThemeId.ocean);
+      expect(seasonTheme(DateTime(2027, 6, 14)), ThemeId.ocean);
       expect(seasonTheme(DateTime(2027, 6, 15)), ThemeId.nightSky);
-      expect(seasonTheme(DateTime(2027, 9, 1)), ThemeId.medieval);
+      expect(seasonTheme(DateTime(2027, 8, 31)), ThemeId.nightSky);
+      expect(seasonTheme(DateTime(2027, 9, 1)), ThemeId.autumn);
+      expect(seasonTheme(DateTime(2027, 11, 30)), ThemeId.autumn);
     });
   });
 }

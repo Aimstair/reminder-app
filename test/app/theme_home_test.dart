@@ -17,7 +17,12 @@ import 'package:reminder_app/ui/themes.dart';
 import '../services/reminder_service_test.dart' show FakeGateway;
 import 'home_flow_test.dart' show settleUntil;
 
-Future<AppDatabase> _pumpHome(WidgetTester tester, {required bool pro, String theme = 'christmas'}) async {
+Future<AppDatabase> _pumpHome(
+  WidgetTester tester, {
+  required bool pro,
+  String theme = 'christmas',
+  Map<String, Object> prefs = const {},
+}) async {
   tester.view.physicalSize = const Size(1080, 2400);
   tester.view.devicePixelRatio = 2.625;
   addTearDown(tester.view.reset);
@@ -29,6 +34,9 @@ Future<AppDatabase> _pumpHome(WidgetTester tester, {required bool pro, String th
     await s.prefs.set('notif_asked', true);
     await s.prefs.set(PrefKeys.proOwned, pro);
     await s.prefs.set(PrefKeys.appTheme, theme);
+    for (final e in prefs.entries) {
+      await s.prefs.set(e.key, e.value);
+    }
     return s;
   }))!;
   await tester.pumpWidget(
@@ -93,6 +101,52 @@ void main() {
     final container = ProviderScope.containerOf(tester.element(find.byType(ThemesPage)));
     expect(container.read(chosenThemeProvider), ThemeId.medieval);
     expect(find.byType(ProPage), findsNothing);
+    await _close(tester, db);
+  });
+
+  testWidgets('THM-1 a free theme (Ocean) shows its scene without Pro', (tester) async {
+    final db = await _pumpHome(tester, pro: false, theme: 'ocean');
+    expect(find.image(const AssetImage('assets/themes/ocean-light.png')), findsOneWidget);
+    await _close(tester, db);
+  });
+
+  testWidgets('THM-8 a free icon (Autumn) is kept without Pro', (tester) async {
+    final db = await _pumpHome(tester, pro: false, theme: 'autumn');
+    final container = ProviderScope.containerOf(tester.element(find.byType(Scaffold).first));
+    expect(container.read(appIconProvider), ThemeId.autumn);
+    await _close(tester, db);
+  });
+
+  testWidgets('THM-8 a Pro icon picked by hand falls back to Classic without Pro', (tester) async {
+    final db = await _pumpHome(
+      tester,
+      pro: false,
+      theme: 'classic',
+      prefs: {PrefKeys.iconMatchesTheme: false, PrefKeys.appIcon: 'sakura'},
+    );
+    final container = ProviderScope.containerOf(tester.element(find.byType(Scaffold).first));
+    expect(container.read(appIconProvider), ThemeId.classic);
+    await _close(tester, db);
+  });
+
+  testWidgets('THM-9 the top-bar paintbrush opens Themes', (tester) async {
+    final db = await _pumpHome(tester, pro: false, theme: 'classic');
+    await tester.tap(find.byTooltip('Themes'));
+    await settleUntil(tester, () => find.byType(ThemesPage).evaluate().isNotEmpty);
+    expect(find.text('Make it yours'), findsNothing);
+    await _close(tester, db);
+  });
+
+  testWidgets('PRO-9 after onboarding: Themes as Make it yours, Done goes Home', (tester) async {
+    final db = await _pumpHome(tester, pro: false, theme: 'classic');
+    GoRouter.of(tester.element(find.byType(Scaffold).first)).go('/themes?first=1');
+    await settleUntil(tester, () => find.byType(ThemesPage).evaluate().isNotEmpty);
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.text('Make it yours'), findsOneWidget);
+    expect(find.byType(ProPage), findsNothing);
+    await tester.tap(find.text('Done'));
+    await settleUntil(tester, () => find.byType(ThemesPage).evaluate().isEmpty);
+    expect(find.text('Nothing to remember… yet'), findsOneWidget);
     await _close(tester, db);
   });
 

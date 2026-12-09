@@ -15,6 +15,7 @@ import '../../app/providers.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../ui/format.dart';
 import '../../ui/icons.dart';
+import '../../ui/themes.dart';
 import '../../ui/tokens.dart';
 import '../../ui/widgets.dart';
 import '../actions/occurrence_actions.dart';
@@ -226,13 +227,28 @@ class _Banner extends ConsumerWidget {
     final deep = Color.lerp(color, dark ? Colors.white : Colors.black, 0.3)!;
     final top = MediaQuery.paddingOf(context).top;
     final p = place;
+    // THM-3: with a theme its scene replaces the tint behind the header (the map circle stays).
+    final scene = ThemeArt.of(context).sceneAsset;
     return ClipRect(
       child: Container(
-        color: Color.alphaBlend(color.withValues(alpha: dark ? 0.24 : 0.14), c.surface),
+        color: scene != null ? null : Color.alphaBlend(color.withValues(alpha: dark ? 0.24 : 0.14), c.surface),
         padding: const EdgeInsets.only(bottom: Space.xxxl + Space.l),
         child: Stack(
           clipBehavior: Clip.none,
           children: [
+            if (scene != null)
+              Positioned(
+                left: 0,
+                right: 0,
+                top: -top,
+                bottom: -(Space.xxxl + Space.l),
+                child: Image.asset(
+                  scene,
+                  fit: BoxFit.cover,
+                  alignment: Alignment.bottomCenter,
+                  excludeFromSemantics: true,
+                ),
+              ),
             if (p != null)
               Positioned(
                 right: -40,
