@@ -50,8 +50,7 @@ dependencies:
   sentry_flutter: 9.30.1
   url_launcher: 6.3.3
   maplibre_gl: ^0.27.1
-  in_app_purchase: ^3.3.1
-
+  purchases_flutter: ^12.1.0
 dev_dependencies:
   flutter_test:
     sdk: flutter

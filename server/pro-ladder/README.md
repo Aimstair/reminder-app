@@ -35,14 +35,15 @@ gcloud run deploy pro-ladder --source . --region $REGION --service-account $RUN_
   --allow-unauthenticated --max-instances 2 --memory 256Mi
 URL=$(gcloud run services describe pro-ladder --region $REGION --format='value(status.url)')
 
-# Pub/Sub topic for Play notifications + a push subscription with an OIDC token.
-gcloud pubsub topics create play-rtdn
-gcloud pubsub topics add-iam-policy-binding play-rtdn \
-  --member=serviceAccount:google-play-developer-notifications@system.gserviceaccount.com \
-  --role=roles/pubsub.publisher
+# Play allows ONE notification topic per app, and RevenueCat needs it too. Connect RevenueCat
+# first (RevenueCat → app → Google Play → "Connect to Google Real-Time Developer Notifications"
+# with this project): it creates the topic here and puts its name in Play Console. Copy the topic
+# ID it shows (the last part of projects/$PROJECT/topics/<ID>) into TOPIC. Our subscription below
+# is a second subscriber on the same topic, so both receive every notification.
+TOPIC=<topic id from RevenueCat>
 gcloud iam service-accounts create pro-ladder-push
 PUSH_SA=pro-ladder-push@$PROJECT.iam.gserviceaccount.com
-gcloud pubsub subscriptions create play-rtdn-push --topic play-rtdn \
+gcloud pubsub subscriptions create play-rtdn-pro-ladder --topic $TOPIC \
   --push-endpoint=$URL/pubsub --push-auth-service-account=$PUSH_SA --push-auth-token-audience=$URL/pubsub \
   --ack-deadline=60 --min-retry-delay=30s --max-retry-delay=600s
 gcloud run services update pro-ladder --region $REGION \
@@ -51,9 +52,9 @@ gcloud run services update pro-ladder --region $REGION \
 
 Then:
 
-1. **Play Console → Monetize → Monetization setup → Real-time developer notifications:** topic
-   `projects/$PROJECT/topics/play-rtdn`, notifications for *subscriptions, voided purchases and all
-   one-time products*. Press **Send test notification** — the service answers 204.
+1. **Play Console → Monetize → Monetization setup → Real-time developer notifications:** check the
+   topic is the one RevenueCat set, with notifications for *all one-time products*. Press **Send test
+   notification** — RevenueCat shows it as received and this service's log shows a 204.
 2. **Owner e-mail on a failed raise:** Cloud Logging → create a log-based alert on
    `resource.type="cloud_run_revision" AND severity>=ERROR AND jsonPayload.message="PRICE RAISE FAILED"`
    with an e-mail notification channel. Pub/Sub redelivers the notification, so the raise retries too.
