@@ -2,7 +2,7 @@
 import { google } from 'googleapis';
 import { priceFor } from './ladder';
 
-export const PACKAGE = process.env.PACKAGE_NAME ?? 'app.aimstair.reminder_app';
+export const PACKAGE = process.env.PACKAGE_NAME ?? 'com.aimteralabs.reminderapp'; // Play application ID (product-decisions.md)
 export const PRODUCT = 'pro_lifetime';
 
 const auth = new google.auth.GoogleAuth({ scopes: ['https://www.googleapis.com/auth/androidpublisher'] });
