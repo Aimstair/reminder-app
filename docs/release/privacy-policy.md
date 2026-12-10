@@ -1,6 +1,6 @@
 # Reminder App — Privacy Policy
 
-*Effective: October 12, 2026* · Published at https://aimstair.app/reminderapp/privacy
+*Effective: October 12, 2026* · Published at https://reminderapp.live/privacy
 
 Reminder App ("the app") is made by Aimtera Labs ("we"). This policy explains what the app does with your information. The short version: **your reminders stay on your phone.** The app has no account and no server of ours that stores your data.
 

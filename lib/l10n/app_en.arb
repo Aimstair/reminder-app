@@ -490,7 +490,7 @@
   "@statOnArrive": {"description":"copy.md §6 place detail — stat card label (trigger)"},
   "statOnLeave": "on leaving",
   "@statOnLeave": {"description":"copy.md §6 place detail — stat card label (trigger)"},
-  "statOnBoth": "arrive or leave",
+  "statOnBoth": "both ways",
   "@statOnBoth": {"description":"copy.md §6 place detail — stat card label (trigger)"},
   "nudgesTitle": "Nudges",
   "@nudgesTitle": {"description":"copy.md §6 detail — card caption"},

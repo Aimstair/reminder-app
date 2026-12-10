@@ -241,7 +241,7 @@ Saved snackbar: "Saved · rings at {place}" — **Undo**
 **Stat cards (detail, place detail, All clear):** a short value with a lowercase label right under it. Values are only numbers, times, amounts or distances; a state is shown as a symbol with its word as the label (✓ *done* · ⚠ *overdue* · 🕒 *open* · 💤 *snoozed* · 🎁 *prepared* · ⏭ *skipped* · ⌛ *over*), so nothing truncates. Amounts drop whole cents and go compact from 10,000 (*$1,200* · *₱12K*); times draw AM/PM smaller.
 - Detail card 1: *{n} days to go* · *{n} days late* (overdue) · *{n} days ago* (past, not overdue) · today: the time + *today*, or **Today** + *all day*.
 - Detail card 2: *{x}/{n} nudges sent* · bills: amount + *amount* · no alerts: 🔕 *no nudges*.
-- Place detail card 1: ✓ *done* · {time} *rang* · ⏸ *paused* · ⚠ *no access* · ● **Active** *watching* · ⌛ *waiting*. Card 3: {distance} *from you*, or when the phone's location is unknown the trigger: *on arrival* · *on leaving* · *arrive or leave*.
+- Place detail card 1: ✓ *done* · {time} *rang* · ⏸ *paused* · ⚠ *no access* · ● **Active** *watching* · ⌛ *waiting*. Card 3: {distance} *from you*, or when the phone's location is unknown the trigger: *on arrival* · *on leaving* · *both ways*.
 **Calendar event detail:** "From {calendar name}" · **Remind me**
 **Remind me picker:** 10 min before · 1 hour before · 1 day before · Custom…
 

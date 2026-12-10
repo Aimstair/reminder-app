@@ -2425,7 +2425,7 @@ abstract class AppLocalizations {
   /// copy.md §6 place detail — stat card label (trigger)
   ///
   /// In en, this message translates to:
-  /// **'arrive or leave'**
+  /// **'both ways'**
   String get statOnBoth;
 
   /// copy.md §6 detail — card caption

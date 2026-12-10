@@ -4,6 +4,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:reminder_core/reminder_core.dart';
@@ -82,85 +83,105 @@ class _HomeShellState extends ConsumerState<HomeShell> {
     final c = AppColors.of(context);
     final barIcon = backdrop ? art.palette?.headerText : null;
 
-    final scaffold = Scaffold(
-      backgroundColor: backdrop ? Colors.transparent : null,
-      appBar: AppBar(
-        backgroundColor: backdrop
-            ? WidgetStateColor.resolveWith(
-                (s) => s.contains(WidgetState.scrolledUnder) ? c.bgGrouped : Colors.transparent,
-              )
-            : null,
-        leading: Builder(
-          builder: (context) => IconButton(
-            tooltip: MaterialLocalizations.of(context).openAppDrawerTooltip,
-            icon: Icon(AppIcons.menu, color: barIcon),
-            onPressed: () => Scaffold.of(context).openDrawer(),
-          ),
+    final base = Theme.of(context);
+    final sheets = base.bottomSheetTheme;
+    // The banner toast uses Scaffold.bottomSheet: keep that slot see-through so only the card shows;
+    // modal sheets (capture, menus) keep their own surface.
+    final scaffold = Theme(
+      data: base.copyWith(
+        bottomSheetTheme: sheets.copyWith(
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          modalBackgroundColor: sheets.modalBackgroundColor ?? sheets.backgroundColor,
+          modalElevation: sheets.modalElevation ?? sheets.elevation,
         ),
-        centerTitle: true,
-        title: _ViewPill(view: home.view, onSelected: notifier.setView),
-        actions: [
-          // THM-9: the paintbrush opens Themes from every view.
-          IconButton(
-            tooltip: l10n.themesTitle,
-            icon: Icon(AppIcons.paintBrush, color: barIcon),
-            onPressed: () => context.push('/themes'),
-          ),
-          if (schedule) ...[
-            IconButton(
-              tooltip: l10n.topSearch,
-              icon: Icon(AppIcons.search, color: barIcon),
-              onPressed: () => context.push('/search'),
-            ),
-          ] else
-            Padding(
-              padding: const EdgeInsets.only(right: Space.s),
-              // iOS Calendar style: a plain accent "Today" in the bar.
-              child: TextButton(
-                style: TextButton.styleFrom(textStyle: Theme.of(context).textTheme.titleMedium),
-                onPressed: notifier.today, // VW-9
-                child: Text(l10n.topToday, maxLines: 1),
-              ),
-            ),
-        ],
       ),
-      drawer: const _Drawer(),
-      body: SafeArea(
-        top: false,
-        child: NotificationListener<ScrollNotification>(
-          onNotification: (n) {
-            // The scene scrolls away with Schedule's list and Month's page; Day's header stays put.
-            if (!(home.view == HomeView.day) && n.depth == 0 && n.metrics.axis == Axis.vertical) {
-              _scroll.value = n.metrics.pixels;
-            }
-            return false;
-          },
-          child: Column(
-            children: [
-              const _Banners(),
-              // Views cross-fade with a small slide in the direction of the menu order.
-              Expanded(
-                child: SwapFade(
-                  slide: const Offset(0, 0.015),
-                  child: KeyedSubtree(
-                    key: ValueKey(home.view),
-                    child: switch (home.view) {
-                      HomeView.schedule => const SchedulePage(),
-                      HomeView.day => const DayView(),
-                      HomeView.month => const MonthView(),
-                    },
-                  ),
+      child: Scaffold(
+        backgroundColor: backdrop ? Colors.transparent : null,
+        appBar: AppBar(
+          // A transparent bar over a scene: pick status-bar icons from the scene's text color, so light
+          // scenes (Autumn, Ocean) get dark icons.
+          systemOverlayStyle: barIcon == null
+              ? null
+              : (barIcon.computeLuminance() < 0.5 ? SystemUiOverlayStyle.dark : SystemUiOverlayStyle.light),
+          backgroundColor: backdrop
+              ? WidgetStateColor.resolveWith(
+                  (s) => s.contains(WidgetState.scrolledUnder) ? c.bgGrouped : Colors.transparent,
+                )
+              : null,
+          leading: Builder(
+            builder: (context) => IconButton(
+              tooltip: MaterialLocalizations.of(context).openAppDrawerTooltip,
+              icon: Icon(AppIcons.menu, color: barIcon),
+              onPressed: () => Scaffold.of(context).openDrawer(),
+            ),
+          ),
+          centerTitle: true,
+          title: _ViewPill(view: home.view, onSelected: notifier.setView),
+          actions: [
+            // THM-9: the paintbrush opens Themes from every view.
+            IconButton(
+              tooltip: l10n.themesTitle,
+              icon: Icon(AppIcons.paintBrush, color: barIcon),
+              onPressed: () => context.push('/themes'),
+            ),
+            if (schedule) ...[
+              IconButton(
+                tooltip: l10n.topSearch,
+                icon: Icon(AppIcons.search, color: barIcon),
+                onPressed: () => context.push('/search'),
+              ),
+            ] else
+              Padding(
+                padding: const EdgeInsets.only(right: Space.s),
+                // iOS Calendar style: a plain accent "Today" in the bar.
+                child: TextButton(
+                  style: TextButton.styleFrom(textStyle: Theme.of(context).textTheme.titleMedium),
+                  onPressed: notifier.today, // VW-9
+                  child: Text(l10n.topToday, maxLines: 1),
                 ),
               ),
-            ],
+          ],
+        ),
+        drawer: const _Drawer(),
+        body: SafeArea(
+          top: false,
+          child: NotificationListener<ScrollNotification>(
+            onNotification: (n) {
+              // The scene scrolls away with Schedule's list and Month's page; Day's header stays put.
+              if (!(home.view == HomeView.day) && n.depth == 0 && n.metrics.axis == Axis.vertical) {
+                _scroll.value = n.metrics.pixels;
+              }
+              return false;
+            },
+            child: Column(
+              children: [
+                // Views cross-fade with a small slide in the direction of the menu order.
+                Expanded(
+                  child: SwapFade(
+                    slide: const Offset(0, 0.015),
+                    child: KeyedSubtree(
+                      key: ValueKey(home.view),
+                      child: switch (home.view) {
+                        HomeView.schedule => const SchedulePage(),
+                        HomeView.day => const DayView(),
+                        HomeView.month => const MonthView(),
+                      },
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        tooltip: l10n.newReminder,
-        onPressed: () =>
-            showCaptureSheet(context, day: home.view == HomeView.schedule || home.date == today ? null : home.date),
-        child: const Icon(AppIcons.add, size: 30),
+        // S-10: banners float as a persistent toast at the bottom; the [+] button rides above it.
+        bottomSheet: const _Banners(),
+        floatingActionButton: FloatingActionButton(
+          tooltip: l10n.newReminder,
+          onPressed: () =>
+              showCaptureSheet(context, day: home.view == HomeView.schedule || home.date == today ? null : home.date),
+          child: const Icon(AppIcons.add, size: 30),
+        ),
       ),
     );
     if (!backdrop) return scaffold;
@@ -278,11 +299,13 @@ class _Banners extends ConsumerWidget {
     return AnimatedSize(
       duration: reduceMotion(context) ? Duration.zero : Motion.standard,
       curve: Curves.easeOutCubic,
-      alignment: Alignment.topCenter,
+      alignment: Alignment.bottomCenter,
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
           if (!p.notifications)
             InfoBanner(
+              floating: true,
               icon: AppIcons.notificationsOff,
               text: l10n.bannerNotifOff,
               action: l10n.actionTurnOn,
@@ -293,6 +316,7 @@ class _Banners extends ConsumerWidget {
             ),
           if (p.notifications && !p.exactAlarms)
             InfoBanner(
+              floating: true,
               icon: AppIcons.preciseOff,
               text: l10n.bannerExact,
               action: l10n.actionFix,
@@ -301,6 +325,7 @@ class _Banners extends ConsumerWidget {
           // UPD-2, UPD-3
           if (update is UpdateAvailable)
             InfoBanner(
+              floating: true,
               tone: BannerTone.info,
               icon: AppIcons.importFile,
               text: l10n.bannerUpdate,
@@ -311,6 +336,7 @@ class _Banners extends ConsumerWidget {
             ),
           if (update is UpdateReady)
             InfoBanner(
+              floating: true,
               tone: BannerTone.info,
               icon: AppIcons.importFile,
               text: l10n.bannerUpdateReady,
@@ -319,6 +345,7 @@ class _Banners extends ConsumerWidget {
             ),
           if (calendarLost)
             InfoBanner(
+              floating: true,
               icon: AppIcons.calendarOff,
               text: l10n.bannerCalendarOff,
               action: l10n.actionReconnect,

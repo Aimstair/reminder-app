@@ -462,8 +462,12 @@ class InfoBanner extends StatelessWidget {
     this.icon,
     this.onDismiss,
     this.dismissLabel,
+    this.floating = false,
   });
   final String text;
+
+  /// Toast style (S-10): lifted with a shadow, no top gap.
+  final bool floating;
   final String? action;
   final VoidCallback? onAction;
 
@@ -478,8 +482,12 @@ class InfoBanner extends StatelessWidget {
     final c = AppColors.of(context);
     final color = tone == BannerTone.warning ? c.warning : c.accent;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(Space.l, Space.s, Space.l, 0),
+      padding: floating
+          ? const EdgeInsets.fromLTRB(Space.l, 0, Space.l, Space.s)
+          : const EdgeInsets.fromLTRB(Space.l, Space.s, Space.l, 0),
       child: Material(
+        elevation: floating ? 6 : 0,
+        shadowColor: Colors.black.withValues(alpha: 0.25),
         // Tint over a solid surface so a theme scene never shows through the text.
         color: Color.alphaBlend(color.withValues(alpha: 0.12), c.surface),
         borderRadius: BorderRadius.circular(Radii.row),
@@ -619,38 +627,46 @@ class FormRow extends StatelessWidget {
                 IconTile(icon: icon!, color: color ?? c.accent, size: 30, filled: true),
                 const SizedBox(width: 14), // label starts at 12 + 30 + 14 = 56 = InsetGroup indent
               ],
-              // Label fills the left; the value sits against the chevron, capped at half the screen, so
-              // every row's chevron lands on the same edge and long values truncate.
+              // Label and value share one line when both fit; otherwise the value moves under the label so
+              // nothing important is cut off (long labels, long values, larger text).
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      label,
+                child: LayoutBuilder(
+                  builder: (context, box) {
+                    final labelStyle = text.bodyLarge?.copyWith(color: destructive ? c.danger : null);
+                    final valueStyle = text.bodyLarge?.copyWith(color: flagged ? c.warning : c.textSecondary);
+                    final scaler = MediaQuery.textScalerOf(context);
+                    double width(String s, TextStyle? st) => (TextPainter(
+                      text: TextSpan(text: s, style: st),
+                      textDirection: Directionality.of(context),
+                      textScaler: scaler,
                       maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: text.bodyLarge?.copyWith(color: destructive ? c.danger : null),
-                    ),
-                    if (subtitle != null)
-                      Text(subtitle!, style: text.bodySmall, maxLines: 2, overflow: TextOverflow.ellipsis),
-                  ],
+                    )..layout()).width;
+                    final inline =
+                        value == null ||
+                        width(label, labelStyle) + Space.s + width(value!, valueStyle) <= box.maxWidth &&
+                            (subtitle == null || width(value!, valueStyle) <= box.maxWidth * 0.4);
+                    final labelColumn = Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(label, style: labelStyle),
+                        if (subtitle != null) Text(subtitle!, style: text.bodySmall),
+                        if (!inline) ...[const SizedBox(height: Space.xs / 2), Text(value!, style: valueStyle)],
+                      ],
+                    );
+                    if (!inline || value == null) return labelColumn;
+                    return Row(
+                      children: [
+                        Expanded(child: labelColumn),
+                        Padding(
+                          padding: const EdgeInsets.only(left: Space.s),
+                          child: Text(value!, textAlign: TextAlign.end, maxLines: 1, style: valueStyle),
+                        ),
+                      ],
+                    );
+                  },
                 ),
               ),
-              if (value != null)
-                ConstrainedBox(
-                  constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.5),
-                  child: Padding(
-                    padding: const EdgeInsets.only(left: Space.s),
-                    child: Text(
-                      value!,
-                      textAlign: TextAlign.end,
-                      overflow: TextOverflow.ellipsis,
-                      maxLines: 1,
-                      style: text.bodyLarge?.copyWith(color: flagged ? c.warning : c.textSecondary),
-                    ),
-                  ),
-                ),
               if (trailing != null)
                 trailing!
               else if (onTap != null) ...[

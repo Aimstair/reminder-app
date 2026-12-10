@@ -1413,7 +1413,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statOnLeave => 'on leaving';
 
   @override
-  String get statOnBoth => 'arrive or leave';
+  String get statOnBoth => 'both ways';
 
   @override
   String get nudgesTitle => 'Nudges';

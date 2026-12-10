@@ -5,7 +5,7 @@ Everything needed to publish the 14-day closed test. Work through it top to bott
 ## 0. Before uploading
 
 - [ ] **Back up the upload key** — `C:\Users\Eric\.keys\reminder-app-upload.jks` + `reminder-app-upload.properties` (passwords). Put both in a password manager or encrypted drive. If they're lost, Play support can reset the upload key, but it takes days.
-- [ ] **Privacy policy page** — upload `docs/release/privacy-policy.html` to https://aimstair.app/reminderapp/privacy
+- [ ] **Privacy policy page** — upload `docs/release/privacy-policy.html` to https://reminderapp.live/privacy
 
 ## 1. Build
 
@@ -70,7 +70,7 @@ Play Console → *Create app*: name **Reminder App** · App · Free · accept de
 
 | Section | Answer |
 |---|---|
-| Privacy policy | `https://aimstair.app/reminderapp/privacy` |
+| Privacy policy | `https://reminderapp.live/privacy` |
 | Ads | **No, my app does not contain ads** (no ad SDK in the build) |
 | Advertising ID | **No** (the merged manifest has no `AD_ID` permission) |
 | App access | All functionality available without special access (no login) |
