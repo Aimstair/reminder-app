@@ -300,7 +300,9 @@ class PlatformHostApiImpl(
         val pm = activity.packageManager
         val all = listOf("classic", "ocean", "autumn", "christmas", "sakura", "medieval", "nightSky")
         val wanted = if (id in all) id else "classic"
-        fun alias(i: String) = ComponentName(activity, "${activity.packageName}.Icon${i.replaceFirstChar { it.uppercase() }}")
+        // The aliases live in the code namespace (app.aimstair.reminder_app), not under the Play application ID.
+        val ns = activity.javaClass.name.substringBeforeLast('.')
+        fun alias(i: String) = ComponentName(activity.packageName, "$ns.Icon${i.replaceFirstChar { it.uppercase() }}")
         val current = all.firstOrNull {
             val s = pm.getComponentEnabledSetting(alias(it))
             s == PackageManager.COMPONENT_ENABLED_STATE_ENABLED ||
