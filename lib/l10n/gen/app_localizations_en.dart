@@ -577,6 +577,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bannerCalendarOff => 'Calendar access was turned off.';
 
   @override
+  String get bannerUpdate => 'A new version is available.';
+
+  @override
+  String get bannerUpdateReady => 'Update downloaded — restart to finish.';
+
+  @override
+  String get actionUpdate => 'Update';
+
+  @override
+  String get actionRestart => 'Restart';
+
+  @override
   String get actionReconnect => 'Reconnect';
 
   @override

@@ -196,6 +196,8 @@ Calendars section is collapsed by default; when some are filtered out it shows "
 | G3 | Reminders may arrive up to 10 minutes late. | Fix |
 | G4 | Calendar access was turned off. | Reconnect |
 | G10 | Your phone may be delaying reminders. | Show me how |
+| G11 | A new version is available. | Update · ✕ (`UPD-2`) |
+| G12 | Update downloaded — restart to finish. | Restart (`UPD-3`) |
 
 ### Digest card (S-41)
 - Title: **Your day** · Dismiss: **Dismiss**

@@ -1102,6 +1102,30 @@ abstract class AppLocalizations {
   /// **'Calendar access was turned off.'**
   String get bannerCalendarOff;
 
+  /// No description provided for @bannerUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'A new version is available.'**
+  String get bannerUpdate;
+
+  /// No description provided for @bannerUpdateReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Update downloaded — restart to finish.'**
+  String get bannerUpdateReady;
+
+  /// No description provided for @actionUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get actionUpdate;
+
+  /// No description provided for @actionRestart.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart'**
+  String get actionRestart;
+
   /// No description provided for @actionReconnect.
   ///
   /// In en, this message translates to:

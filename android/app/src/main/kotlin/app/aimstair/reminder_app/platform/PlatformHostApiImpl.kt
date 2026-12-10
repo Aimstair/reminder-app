@@ -31,7 +31,10 @@ object PendingLaunch {
 }
 
 /** Dart → Kotlin platform calls (pigeons/platform_api.dart). */
-class PlatformHostApiImpl(private val activity: Activity) : PlatformHostApi {
+class PlatformHostApiImpl(
+    private val activity: Activity,
+    private val updater: AppUpdater,
+) : PlatformHostApi {
     private val resolver get() = activity.contentResolver
 
     private var permissionResult: CompletableDeferred<Boolean>? = null
@@ -285,6 +288,14 @@ class PlatformHostApiImpl(private val activity: Activity) : PlatformHostApi {
         "${Build.MANUFACTURER} ${Build.MODEL} · Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})"
 
     // THM-8: one launcher activity-alias per icon (AndroidManifest.xml); exactly one is enabled.
+    // ---- app updates (UPD-1–3) ----
+
+    override suspend fun checkUpdate(): String = updater.check()
+
+    override suspend fun startUpdate(): Boolean = updater.start()
+
+    override fun completeUpdate() = updater.complete()
+
     override fun setAppIcon(id: String) {
         val pm = activity.packageManager
         val all = listOf("classic", "ocean", "autumn", "christmas", "sakura", "medieval", "nightSky")

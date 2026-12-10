@@ -460,10 +460,16 @@ class InfoBanner extends StatelessWidget {
     this.onAction,
     this.tone = BannerTone.warning,
     this.icon,
+    this.onDismiss,
+    this.dismissLabel,
   });
   final String text;
   final String? action;
   final VoidCallback? onAction;
+
+  /// Shows a ✕ (e.g. UPD-2); [dismissLabel] is its tooltip.
+  final VoidCallback? onDismiss;
+  final String? dismissLabel;
   final BannerTone tone;
   final IconData? icon;
 
@@ -487,6 +493,12 @@ class InfoBanner extends StatelessWidget {
                 child: Text(text, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: c.textPrimary)),
               ),
               if (action != null) TextButton(onPressed: onAction, child: Text(action!)),
+              if (onDismiss != null)
+                IconButton(
+                  onPressed: onDismiss,
+                  tooltip: dismissLabel,
+                  icon: Icon(AppIcons.close, size: 18, color: c.textSecondary),
+                ),
             ],
           ),
         ),

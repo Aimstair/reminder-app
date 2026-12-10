@@ -8,6 +8,7 @@ import 'package:reminder_app/features/pro/pro_page.dart';
 import 'package:reminder_app/features/pro/themes_page.dart';
 import 'package:reminder_app/app/app_services.dart';
 import 'package:reminder_app/app/providers.dart';
+import 'package:reminder_app/app/update_provider.dart';
 import 'package:reminder_app/data/app_database.dart';
 import 'package:reminder_app/data/prefs_repository.dart';
 import 'package:reminder_app/main.dart';
@@ -162,6 +163,16 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.byType(ThemeBackdrop), findsNothing);
+    await _close(tester, db);
+  });
+
+  testWidgets('UPD-3 a downloaded update shows the Restart banner on Schedule', (tester) async {
+    final db = await _pumpHome(tester, pro: false, theme: 'classic');
+    final container = ProviderScope.containerOf(tester.element(find.byType(Scaffold).first));
+    container.read(updateProvider.notifier).downloaded();
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.text('Update downloaded — restart to finish.'), findsOneWidget);
+    expect(find.text('Restart'), findsOneWidget);
     await _close(tester, db);
   });
 }

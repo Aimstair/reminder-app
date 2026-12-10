@@ -21,6 +21,7 @@ import '../ui/tokens.dart';
 import '../ui/widgets.dart';
 import 'pro_providers.dart';
 import 'providers.dart';
+import 'update_provider.dart';
 import '../ui/icons.dart';
 import '../ui/motion.dart';
 
@@ -271,6 +272,7 @@ class _Banners extends ConsumerWidget {
     final p = ref.watch(permissionsProvider);
     final s = ref.read(servicesProvider);
     ref.watch(calendarRemindersProvider);
+    final update = ref.watch(updateProvider);
     final calendarLost = s.calendar.connected && !s.calendar.permission && s.calendar.calendars.isNotEmpty;
     // Changes after start (e.g. back from Settings) slide in and out instead of jumping.
     return AnimatedSize(
@@ -295,6 +297,25 @@ class _Banners extends ConsumerWidget {
               text: l10n.bannerExact,
               action: l10n.actionFix,
               onAction: s.alarms.openExactAlarmSettings,
+            ),
+          // UPD-2, UPD-3
+          if (update is UpdateAvailable)
+            InfoBanner(
+              tone: BannerTone.info,
+              icon: AppIcons.importFile,
+              text: l10n.bannerUpdate,
+              action: l10n.actionUpdate,
+              onAction: ref.read(updateProvider.notifier).start,
+              onDismiss: ref.read(updateProvider.notifier).dismiss,
+              dismissLabel: l10n.actionDismiss,
+            ),
+          if (update is UpdateReady)
+            InfoBanner(
+              tone: BannerTone.info,
+              icon: AppIcons.importFile,
+              text: l10n.bannerUpdateReady,
+              action: l10n.actionRestart,
+              onAction: ref.read(updateProvider.notifier).restart,
             ),
           if (calendarLost)
             InfoBanner(

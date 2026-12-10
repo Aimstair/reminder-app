@@ -11,6 +11,7 @@ import 'package:maplibre_gl/maplibre_gl.dart';
 import 'app/app_services.dart';
 import 'app/pro_providers.dart';
 import 'app/providers.dart';
+import 'app/update_provider.dart';
 import 'app/router.dart';
 import 'data/prefs_repository.dart';
 import 'features/actions/occurrence_actions.dart';
@@ -64,6 +65,8 @@ class _ReminderAppState extends ConsumerState<ReminderApp> {
       _subs
         ..add(p.launchActions.listen(_launch))
         ..add(p.sharedText.listen(_shared));
+      // UPD-3: the flexible update finished downloading.
+      p.updateDownloaded.listen((_) => ref.read(updateProvider.notifier).downloaded());
       // THM-8: keep the launcher icon in step with Pro, the theme and PRF-16.
       ref.listenManual(appIconProvider, (_, id) => p.setAppIcon(id.name).catchError((_) {}), fireImmediately: true);
     }
@@ -89,6 +92,7 @@ class _ReminderAppState extends ConsumerState<ReminderApp> {
       ..invalidate(nowProvider)
       ..invalidate(missedCountProvider);
     await ref.read(permissionsProvider.notifier).refresh();
+    unawaited(ref.read(updateProvider.notifier).check()); // UPD-1
     await _travelPrompt();
   }
 

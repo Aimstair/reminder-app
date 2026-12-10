@@ -318,6 +318,13 @@ Reminders that ring when you **arrive at** or **leave** a place instead of at a 
 - **PRM-10** **No background location:** place reminders still save but can't fire. The Places screen shows a banner ("Place reminders need location access set to "Allow all the time".") and each reminder shows *Waiting for location access*. Settings → Reliability lists it with **[Fix]**. Same for **approximate location only** ("Turn on Precise location so arrivals are noticed") and **location services off** ("Location is off — place reminders are paused.").
 - **PRM-11** Location is used only on the phone to watch the saved places; it is never stored as a history or sent anywhere. Place search and map tiles send the search text and the map area to Google (no reminder content) — stated in the privacy policy.
 
+## 10b. App updates (`UPD`)
+
+- **UPD-1** On app open and whenever the user comes back to the app (after onboarding), the app asks Google Play whether a newer version is available, using Play's In-App Updates in the **flexible** style. Only copies installed from Play can ask; if Play can't be reached or the copy wasn't installed from Play, nothing is shown.
+- **UPD-2** **Newer version available:** a banner on the home views (G11) *A new version is available.* — **Update** · ✕. **Update** opens Play's own confirmation; the download then runs in the background while the app stays usable. ✕ hides the banner for that version only (by version code); a later version shows it again. Never a full screen or a pop-up, and never during onboarding.
+- **UPD-3** **Update downloaded:** the banner changes to (G12) *Update downloaded — restart to finish.* — **Restart**. Restart lets Play install it and reopen the app. It stays until the update is installed (Play may also install it on its own while the app is in the background).
+- **UPD-4** Play learns only the installed app version — nothing about reminders. Alarms survive the update: they are registered again when Android reports the app was replaced (`MY_PACKAGE_REPLACED`), as after a reboot.
+
 ## 11. Data lifecycle (`DAT`)
 
 - **DAT-1** **Delete** is a soft delete (`deleted_at` set): hidden immediately, 5-second Undo snackbar, purged after 30 days. (Keeps v1.1 sync simple — deletions can be synced.)
@@ -418,6 +425,7 @@ D1 (2026-12-08/09). Pro Lifetime is a one-time purchase; everything in v1.0 stay
 
 | Date | Rule(s) | Decision |
 |---|---|---|
+| 2026-12-10 | `UPD-1–4` | User asked for an in-app update prompt: Play In-App Updates, **flexible** style only (banner + background download + Restart), dismissible per version. No forced full-screen update. New library `com.google.android.play:app-update` (architecture.md §3). |
 | 2026-12-09 | D1 | User follow-up: the screen shown once after onboarding is the **Themes screen** (*Make it yours*, Done), not the Pro screen (PRO-9); the theme scene also appears on **reminder/event detail and the full editor** (THM-3). Designs T32–T35. |
 | 2026-12-09 | D1 | User decisions on making themes easier to find: **THM-9** ways in (top-bar paintbrush, tap the bell, *Try a theme* on All clear); **PRO-9** now allows the Pro screen **once, right after onboarding** (*One more thing: make it yours*), new installs only; **two new free themes, Ocean and Autumn** (THM-1), with free matching icons (THM-8) and seasons (THM-6: Ocean May 1 – Jun 14, Autumn Sep 1 – Nov 30); **Day, Month and Places get the header scene and particles** (THM-3, THM-4), never over the map or grids. All app icons start from the user's chosen simple gold bell (`tool/app_icon/bell_glyph.dart`), which replaces the bell-mascot launcher icon; Android 12+ splash shows that bell ringing once. |
 | 2026-12-09 | D1 | Specified Pro & themes: rules `PRO-1–10`, `THM-1–8`, settings `PRF-14–16`; screens S-59, S-70–S-73 and the Settings Pro row; flow FL-20; copy §8b. Season dates (THM-6), what a theme leaves unchanged (THM-3: type colors, notifications, widget) and "no pushy selling" (PRO-9) chosen by Claude to match D1 — change on request. Designs T01–T18 approved. |

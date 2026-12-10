@@ -36,6 +36,7 @@ class PlatformGateway implements PlatformFlutterApi {
   final PlatformHostApi _api;
   final _shared = StreamController<String>.broadcast();
   final _actions = StreamController<String>.broadcast();
+  final _updateDownloaded = StreamController<void>.broadcast();
   bool _listening = false;
 
   /// Registers for pushes from Kotlin (app already running). Call once the binding is ready.
@@ -60,8 +61,23 @@ class PlatformGateway implements PlatformFlutterApi {
   @override
   void onSharedText(String text) => _shared.add(text);
 
+  /// UPD-3: a flexible update finished downloading while the app runs.
+  Stream<void> get updateDownloaded {
+    listen();
+    return _updateDownloaded.stream;
+  }
+
   @override
   void onLaunchAction(String action) => _actions.add(action);
+
+  @override
+  void onUpdateDownloaded() => _updateDownloaded.add(null);
+
+  // ---- app updates (UPD-1–3) ----
+
+  Future<String> checkUpdate() => _api.checkUpdate();
+  Future<bool> startUpdate() => _api.startUpdate();
+  Future<void> completeUpdate() => _api.completeUpdate();
 
   // ---- calendar ----
 

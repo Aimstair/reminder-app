@@ -123,6 +123,17 @@ abstract class PlatformHostApi {
   /// THM-8: switch the launcher icon to [id] (`classic`, `christmas`, `sakura`, `medieval`,
   /// `nightSky`) by enabling its activity-alias. No-op when it's already the one in use.
   void setAppIcon(String id);
+
+  /// UPD-1: ask Play for a newer version. `none`, `available:<versionCode>` or `downloaded`.
+  @async
+  String checkUpdate();
+
+  /// UPD-2: start Play's flexible update (Play shows its own confirmation). False if it couldn't start.
+  @async
+  bool startUpdate();
+
+  /// UPD-3: install the downloaded update and restart the app.
+  void completeUpdate();
 }
 
 @FlutterApi()
@@ -130,4 +141,7 @@ abstract class PlatformFlutterApi {
   void onSharedText(String text);
 
   void onLaunchAction(String action);
+
+  /// UPD-3: a flexible update finished downloading.
+  void onUpdateDownloaded();
 }

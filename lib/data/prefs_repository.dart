@@ -55,6 +55,7 @@ abstract final class PrefKeys {
   static const firstDoneShown = 'first_done_shown';
   static const lastTest = 'last_test_result'; // PRM-7
   static const batteryTipDismissed = 'battery_tip_dismissed'; // PRM-4
+  static const updateDismissed = 'update_dismissed'; // UPD-2: version codes the user closed
 }
 
 class PrefsRepository {

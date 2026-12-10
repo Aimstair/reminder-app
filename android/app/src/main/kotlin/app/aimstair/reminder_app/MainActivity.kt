@@ -7,6 +7,7 @@ import app.aimstair.reminder_app.alarms.AlarmHostApiImpl
 import app.aimstair.reminder_app.alarms.Notifications
 import app.aimstair.reminder_app.places.PlaceHostApi
 import app.aimstair.reminder_app.places.PlaceHostApiImpl
+import app.aimstair.reminder_app.platform.AppUpdater
 import app.aimstair.reminder_app.platform.PendingLaunch
 import app.aimstair.reminder_app.platform.PlatformFlutterApi
 import app.aimstair.reminder_app.platform.PlatformHostApi
@@ -21,15 +22,18 @@ class MainActivity : FlutterActivity() {
     private var platform: PlatformHostApiImpl? = null
     private var places: PlaceHostApiImpl? = null
     private var flutterApi: PlatformFlutterApi? = null
+    private var updater: AppUpdater? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         Notifications.ensureChannels(this)
         val messenger = flutterEngine.dartExecutor.binaryMessenger
         AlarmHostApi.setUp(messenger, AlarmHostApiImpl(this))
-        platform = PlatformHostApiImpl(this).also { PlatformHostApi.setUp(messenger, it) }
-        places = PlaceHostApiImpl(this).also { PlaceHostApi.setUp(messenger, it) } // LOC-13, PRM-9
         flutterApi = PlatformFlutterApi(messenger)
+        // UPD-3: tell Dart when a flexible update has finished downloading.
+        val updates = AppUpdater(this) { deliver { api -> api.onUpdateDownloaded() } }.also { updater = it }
+        platform = PlatformHostApiImpl(this, updates).also { PlatformHostApi.setUp(messenger, it) }
+        places = PlaceHostApiImpl(this).also { PlaceHostApi.setUp(messenger, it) } // LOC-13, PRM-9
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -67,6 +71,11 @@ class MainActivity : FlutterActivity() {
     private fun deliver(block: suspend (PlatformFlutterApi) -> Unit) {
         val api = flutterApi ?: return
         CoroutineScope(Dispatchers.Main).launch { runCatching { block(api) } }
+    }
+
+    override fun onDestroy() {
+        updater?.dispose()
+        super.onDestroy()
     }
 
     @Deprecated("Deprecated in Java")

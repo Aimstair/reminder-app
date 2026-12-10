@@ -69,4 +69,6 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
     // LOC-13: geofencing + fused location (own Kotlin, architecture.md §3)
     implementation("com.google.android.gms:play-services-location:21.3.0")
+    // UPD-1–3: Play In-App Updates, flexible style (architecture.md §3)
+    implementation("com.google.android.play:app-update:2.1.0")
 }

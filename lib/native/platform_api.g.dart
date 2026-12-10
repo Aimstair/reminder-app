@@ -695,6 +695,65 @@ class PlatformHostApi {
     )
     ;
   }
+
+  /// UPD-1: ask Play for a newer version. `none`, `available:<versionCode>` or `downloaded`.
+  Future<String> checkUpdate() async {
+    final pigeonVar_channelName = 'dev.flutter.pigeon.reminder_app.PlatformHostApi.checkUpdate$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
+    return pigeonVar_replyValue! as String;
+  }
+
+  /// UPD-2: start Play's flexible update (Play shows its own confirmation). False if it couldn't start.
+  Future<bool> startUpdate() async {
+    final pigeonVar_channelName = 'dev.flutter.pigeon.reminder_app.PlatformHostApi.startUpdate$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
+    return pigeonVar_replyValue! as bool;
+  }
+
+  /// UPD-3: install the downloaded update and restart the app.
+  Future<void> completeUpdate() async {
+    final pigeonVar_channelName = 'dev.flutter.pigeon.reminder_app.PlatformHostApi.completeUpdate$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+
+    _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+  }
 }
 
 abstract class PlatformFlutterApi {
@@ -703,6 +762,9 @@ abstract class PlatformFlutterApi {
   void onSharedText(String text);
 
   void onLaunchAction(String action);
+
+  /// UPD-3: a flexible update finished downloading.
+  void onUpdateDownloaded();
 
   static void setUp(PlatformFlutterApi? api, {
     BinaryMessenger? binaryMessenger, 
@@ -743,6 +805,25 @@ abstract class PlatformFlutterApi {
           final String arg_action = args[0]! as String;
           try {
             api.onLaunchAction(arg_action);
+            return wrapResponse(empty: true);
+          } on PlatformException catch (e) {
+            return wrapResponse(error: e);
+          }          catch (e) {
+            return wrapResponse(error: PlatformException(code: 'error', message: e.toString()));
+          }
+        });
+      }
+    }
+    {
+      final pigeonVar_channel = BasicMessageChannel<Object?>(
+          'dev.flutter.pigeon.reminder_app.PlatformFlutterApi.onUpdateDownloaded$messageChannelSuffix', pigeonChannelCodec,
+          binaryMessenger: binaryMessenger);
+      if (api == null) {
+        pigeonVar_channel.setMessageHandler(null);
+      } else {
+        pigeonVar_channel.setMessageHandler((Object? message) async {
+          try {
+            api.onUpdateDownloaded();
             return wrapResponse(empty: true);
           } on PlatformException catch (e) {
             return wrapResponse(error: e);
